@@ -1,0 +1,46 @@
+# Reproducing the public evidence, without a cluster
+
+Run from this directory with ordinary Python 3.9+ and the standard library (tested with Python 3.12.16 under Linux); no network, compiler, package install or GPU is required for the following two acceptance checks.
+
+```sh
+python3 -B check_evidence.py
+python3 -B check_evidence.py --receipts
+```
+
+The default check verifies the allowlisted file inventory, two rational evaluations of the sufficient n≥500 threshold margin 5723/204250, literal fixture enumeration at n=4, P=8 (822 outcomes; covariance 82/1233), and agreement between two stored finite-count representations across 49 fixed-score strata and seven mixtures for n=4 through 10. For the two disjoint fixtures at n=7, it checks the exact probabilities before and after conditioning also on the first fixture being drawn: 5/6 → 4048/4815 at P=13; 2/3 → 121408885/182975158 at P=14. The fixed common score is part of the condition. The data do not estimate real-match probabilities. Run without Python optimization flags; the historical scripts use assertions.
+
+The receipts option also checks every one of the 701 width-39 and 775 width-41 n=14 computation records for expected coverage and weights, reconstructs the corrected integer from width 39 (17 fields and a holdout), and tests the separate four width-41 residues. Result:
+
+```
+a(14) = 22252127440922723671484140835914794066918317347642809342617636913730129
+L=41 residues, modulus: remainder = 65437:10942  60271:21323  59123:31523  58549:51535
+```
+
+**What this does not reproduce.** These receipt audits do not evaluate the ~45.36B + ~79.16B represented phase multisets anew, establish the truth of the stored modular residues, or formally prove the analytic theorems. Widths 39 and 41 have different grids, primes and field arithmetic but share traversal and weighting logic; width 41 is not another exact integer reconstruction. The team-action checks (A2 and A6) use a different combinatorial representation. File hashes prove identity, not truth or priority. The n=500 arithmetic is a check of the proof's finite estimates; the proof itself is in the paper. The historical V4 Lean work covers selected finite statements and conditional CRT; no claim of full Lean correctness for the n=14 residues or asymptotic analysis. This is a selected research evidence kit, not the complete private development history.
+
+| Material | Path | Optional deeper check or interpretation |
+|---|---|---|
+| Exact count series (1–13) and score histogram | `v4/A2_Direct/SERIES_1_TO_13.txt`, `v4/A1_Score_Histogram/score_distribution.csv` | Archived data, not a full 1–13 production rerun. See n=14 JSON for the next term. |
+| Marked exact score counts; independently fixed fixtures | `v5/A3/conditional.csv`, `v5/A3/mixture.csv`; `v5/Root/cov_n*.csv`, `v5/Root/covariance_dp.cpp` | Marked tables reach n=11. Independent fixed-fixtures tables here cover n=4..10 only. A reproducible stand-alone example: on GNU C++17/Linux, compile `g++ -O2 -std=c++17 v5/Root/covariance_dp.cpp -o league_cov_example` then run `./league_cov_example 7` in a separate writable copy (do not add a binary to the audited evidence tree).; columns are n, score, outcomes, one specified draw, both specified draws, visited states. |
+| n=14 exact arithmetic, supporting code and receipts | `v5/A1/EXACT14.json`, `v5/A1/L39_shards/`, `v5/A2/L41_four/`, `v5/Root/audit_n14.py`, `v5/Root/audit_l41.py` | The original width-39 JSON includes a *looser* historical upper bound. Root's 17+1 reconstruction instead reads the sharper bound from `v5/A6/bound14.log`. All 18 corrected field residues agree. |
+| Width-39 correction and 17-field bound | `v5/A6/no_draw.py`, `crt_bound.py`, `tail_max.csv`, `tail_max.cpp` (all under `v5/A6/`) | `python3 -B v5/A6/no_draw.py` calculates the no-draw factor at n=12; `python3 -B v5/A6/crt_bound.py 14` uses the table of terminal exact maxima, not a new terminal C++ run. |
+| Residues of unrelated permutation-action checks | `v5/A2/prime-witnesses.txt`, `general14mod{4,9}.log`, `n14mod{25,49}.log`, `v5/A6/axis7.py` | Receipt check compares the reported residues to a(14); it does not generate the group action data. Partial modulus checks are not a second full tally. |
+| Finite sign certificate and literal witnesses | `v6/A2/certificate.py`; `v6/A4/A2_cross_rational.py`, `exhaustive_schedule_generator.py`, `A2_cross_check.py`, `A2_cross_check.log` (last three in `v6/A4/`) | `python3 -B v6/A4/A2_cross_check.py 4 5` optionally repeats both complete small cases (n5: 97304, 238080 forward/reverse double-switch witnesses, covariance 737/48652). The separate n=6 test checks 36 descriptors only. |
+
+For a deliberately expensive independent rerun of the **production implementations**, use a separate writable copy, an x86‑64 CPU with AVX-512F/BW, and GNU C++17. Do not mix kernel reruns with the immutable receipt-audit copy. For L39, start with an empty or absent `v5/A1/L39_shards/`; compile in `v5/A1/`: `g++ -O3 -march=native -std=c++17 v5_small.cpp -o v5_small`. Then `python3 -B run.py --test` before `python3 -B run.py --workers 5`. For L41, start with an empty or absent `v5/A2/L41_four/`; in `v5/A2/`, `g++ -O3 -march=native -std=c++17 n14_l41.cpp -o n14_l41`, then `python3 -B run41.py --run` (single-writer POSIX). These are opt-in, not part of the fresh public checks. A nonempty receipt directory resumes existing work rather than generating a fresh run. The terminal bound, group congruences and proof should also be inspected, not inferred from a checker exit code.
+
+All included historical computational files are byte-for-byte selections of the preserved research archives. The new README, exact inventory and wrapper do not change the research kernels or data. No private reviewer transcript or executable binary is included.
+
+## Additional finite and source checks
+
+* `extensions/GENERAL_K_NOTE.md`: finite labelled-witness proof for strict negative disjoint-match covariance at fixed score k(n−1)+2 whenever n≥2048 k²; single-round n≥72, double-round n≥500 from V6. No optimality claim. `extensions/check_endpoints.py` evaluates the three exact threshold calculations; `extensions/A1_crosscheck_A2.py` replays 664 marked inverse witnesses, including 366 higher-multiplicity pairs. The separate earlier profile-conditioned proof regression is supplementary; neither samples the whole schedule population nor certifies the theorem by itself.
+* `external/SOURCES.md` and `external/verify_comparison.py`: attributed transcriptions of previously deposited numerical facts, pinned public source links and comparison scope. Exact external 11/11 and 12/12 common-score rows, the external n=13 histogram **sum** vs our archived L38 total, and the separately reported n=14 total agree. Earlier matching public results mean no count-priority claim. No external code or privately supplied posts are included or executed.
+* `v4/Root/limit_covariance_certificate.py` and its archived log certify rational sign intervals of the interior coefficients; `v5/A5/certify_sparse_signs.py --max-r 24 --marked v5/A3` checks the reported sparse coefficient intervals R=2..24 and marked finite R=1 data. Both standard-library checks are part of the public validation; the intervals supplement the analytic proof, not replace it.
+* `v4/A4_Analysis/edgeworth_order2.py --depth 3` and `v4/A6_Independent/edgeworth_depth.py 3` are the two symbolic generators for the 21 rational coefficients, with original `edgeworth_order3.log` and `edgeworth3.log` outputs respectively. Their stored rational coefficients are compared by the default check. To freshly evaluate both, prepare SymPy and mpmath in your Python environment (the release machine has SymPy 1.14.0 and mpmath 1.3.0), then `python3 -B check_evidence.py --symbolic`. This checks algebraic coefficients, not the analytic remainder proof.
+* `v4/A5_Certificate/BUILD_README.md` describes the optional pinned Lean/mathlib rebuild of 14 included source modules, along with the preserved V4 replay log, the exact original build script and resource summary. The default checker does not install dependencies or rebuild them. This is selected historical formalization, not a formal proof of the new sign theorem.
+
+The default standard-library verifier additionally runs the new endpoint and witness checks, the external deposited-data comparator, and the two numerical sign certificates, and compares the two archived rational coefficient tables. Use `--receipts` for the n=14 full receipt comparison also; `--symbolic` is an independent optional flag.
+
+## Provenance
+
+The `v4/`, `v5/` and `v6/` files were positively selected from the frozen mathematical research archives; no historical code or receipt values were changed. `extensions/` contains newly derived finite-switch arguments and fixture checks from the final release review. The public comparator uses independently transcribed, attributed facts from the permanent public links in `external/SOURCES.md`, not copied third-party code. The public release proof text, new validators, and guide were prepared for this release. No personal instructions, raw AI review transcripts, unrelated data, binary executable or nested private archive is included. File-level identity is documented in `EVIDENCE.sha256`; earlier development archives remain private.

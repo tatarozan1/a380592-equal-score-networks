@@ -1,0 +1,169 @@
+\section{Exact minimal period and conditional modes}\label{sec:minperiod}
+The period claim of Theorem~\ref{thm:general} can be made exact. In its notation set $g=\gcd(n,b)$, $\gamma=\beta/b=(3w^2-b^2)/[6(3w^2+b^2)]\in[1/12,1/6)$, and $q_g=e^{-2\pi^2kg^2/9}$. Gaussian periodization gives
+\[
+ \mathcal C_n=gK\Theta(q_g,g[\gamma-k(n-1)/3]),\qquad
+ \Theta(q,x)=1+2\sum_{m\ge1}q^{m^2}\cos(2\pi m x).
+\]
+\begin{theorem}[Minimal scalar period]\label{thm:minperiod}
+The minimal positive integer period of $\mathcal C_n$ is $b$ if $3\mid b$ or $3\mid k$, and $3b$ otherwise. In particular 3--1--0 scoring with $3\nmid k$ has three genuinely distinct constants. The conclusion does not assert that the centered support law itself has that minimal period, nor that all classes for $b>1$ give different constants.
+\end{theorem}
+\begin{proof}
+Since $q_g\le8^{-g^2}$, the bound $|g\Theta(q_g,x)-g|\le2g q_g/(1-q_g)\le2/7$ separates the intervals associated with distinct integer $g$. Any period $t$ must preserve $g$, hence $b\mid t$ by taking $n\equiv0\pmod b$. If $3\mid b$, the already established period $\mathrm{lcm}(3,b)=b$ is minimal. If $3\mid k$, shifting $n$ by $b$ changes the argument by an integer and again gives $b$.
+
+Otherwise restrict to $n\equiv1\pmod b$ so $g=1$. The possible arguments modulo one are $\gamma,\gamma+1/3,\gamma-1/3$, with distinct circular distances from zero ($\gamma<1/6$, $\gamma+1/3\in[5/12,1/2)$, and $1/3-\gamma>1/6$). The function $\Theta(q,x)$ strictly decreases for $0<x<1/2$ when $q\le1/8$: in its derivative the first harmonic dominates, since for $0<\theta<\pi$, $|\sin(m\theta)|\le m\sin\theta$ and
+\[
+ \sum_{m\ge2}m^2q^{m^2-1}\le\frac{4q^3}{1-4q^3}<1.
+\]
+The value of $q_1$ satisfies this bound as $2\pi^2/9>\log8$. Evenness and periodicity therefore distinguish all three arguments. A period multiple of $b$ must also preserve $n\bmod3$ on this subsequence; hence $3b\mid t$. The known upper period $3b$ proves equality.
+\end{proof}
+
+For the original scoring and $k=2$ legs, convergence in total variation on each fixed shifted lattice gives a more tangible three-cycle: the limiting Gaussian has a unique largest and second largest mass, and both gaps to their next ranks are fixed positive constants. The eventual mode, runner-up, and limiting mass ratio are therefore exactly:
+\begin{center}\small
+\begin{tabular}{l r r l}
+\toprule
+Teams & Mode & Runner-up & Mode/runner-up\\\midrule
+$3j$ & $8j-3$ & $8j-2$ & $e^{81/56}$\\
+$3j+1$ & $8j$ & $8j-1$ & $e^{87/56}$\\
+$3j+2$ & $8j+3$ & $8j+2$ & $e^{3/56}$\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed the discrete weights are proportional to $e^{-9(P-\eta_n+\beta)^2/4}$; the centered Gaussian's distances to the nearest integer are $5/28,13/84,41/84$, respectively. The ratio to the next nearest integer is $\exp[(9/4)(1-2|\eta_n-\beta-P_{\rm mode}|)]$. This striking near tie in the third residue class is an eventual statement, not a guarantee for every small $n$.
+
+\section{Uniform relative large deviations in the score interior}\label{sec:ld}
+In the general nonbalanced model of Section~\ref{sec:general}, set
+\[
+ p=\frac{P-k(n-1)d}{kb(n-1)},\qquad q=1-2p,\qquad \mathcal H(p)=-2p\log p-q\log q.
+\]
+Use the following explicitly tilted constants:
+\begin{align*}
+ V_p&=p(w^2+b^2)/2-b^2p^2,&\sigma_p^2&=kb^2pq,\\
+ \lambda_{n,p}&=k(nV_p-b^2pq),&G_{n,p}&=[\sqrt n(2\pi\lambda_{n,p})^{(n-1)/2}]^{-1},\\
+ D_p&=bpq[b^2(1-4p)+3w^2]/4,&\beta_p&=bpq[b^2(1-4p)+w^2]/(4V_p),\\
+ A_4&=2pq(1-12pq)b^4,&B_4&=12pq(1-4p)b^2w^2,\\
+ C_4&=2p(1-6p)w^4,&K_p&=\exp\left(\frac{3A_4+B_4+3C_4}{192kV_p^2}-\frac{D_p^2}{12kV_p^3}\right).
+\end{align*}
+Write $f_{\sigma_p}$ for the centered normal density of variance $\sigma_p^2$.
+\begin{theorem}[Macroscopic interior local large deviations]\label{thm:ld}
+For every fixed compact interval $I\subset(0,1/2)$, uniformly over integer $P\in\mathcal L_n$ with $p\in I$,
+\[
+ \boxed{A(n,P)=e^{M\mathcal H(p)}G_{n,p}\,bK_p f_{\sigma_p}(\beta_p)(1+O_I(n^{-1})).}
+\]
+In particular every lattice score in such an interior interval is attainable for sufficiently large $n$, uniformly in $P$. From the central law, the exact conditional point probability on equality has the same determinant ratio and the exponential rate $\log3-\mathcal H(p)=2p\log(3p)+q\log(3q)$ at speed $M$, uniformly there. If $x=P-\eta_n=o(n^{1/3})$ on the permitted lattice, the formula matches the central lattice density with relative error $O((1+|x|^3)/n)$. No shrinking neighborhoods of the endpoints $p=0,1/2$ are covered.
+\end{theorem}
+
+\paragraph{New uniformity argument.} Direct moment expansion for the tilted centered three-valued projection $bqv+wz,-2bpv,bqv-wz$ (weights $p,q,p$) gives cubic coefficients $D_p, E_p=3bpq[b^2(1-4p)-w^2]/4$ in $a^3+c^3,a^2c+ac^2$. The quartic form in $v,z$ has coefficients $A_4,B_4,C_4$ above. In $(a,c)$ its pure quartic, mixed cubic and biquadratic coefficients are respectively $U=(A_4+B_4+C_4)/16$, $X=(A_4-C_4)/4$, $F=(6A_4-2B_4+6C_4)/16$. Therefore the same Gaussian-Hermite calculation gives $\beta_p=(3D_p+E_p)/(6V_p)$ and $\log K_p=(3U+F/2)/(24 kV_p^2)-D_p^2/(12kV_p^3)$. The covariance and compatible-pair geometry remain as before, now uniformly on $I$. However the fourth cumulant need not be negative (all three coefficients in $v,z$ can be positive at $p=1/10$). Merely appealing to the earlier negative-quartic domination would be invalid.
+
+We instead prove a truncated exponential envelope. Let $m$ coordinates be inside a small fixed cube of radius $\delta$ around a diagonal saddle; $t_i=u_i+s/m$, $u=(Z-\bar Z\mathbf1)/\sqrt{\lambda_{m,p}}$. Analyticity and the even real logarithm give residual log bound $\Re L_m\le C m\sum |t_i|^4$. For any fixed $B>0$, and sufficiently small $\delta$ uniformly on $I$,
+\begin{equation}\label{eq:quarticcut}
+ \mathbb E[\mathbf1_{\max|t_i|\le\delta}e^{Bm\sum |t_i|^4}]
+ \le C_B e^{8B\delta^2 s^2}.
+\end{equation}
+Indeed the cube forces $|s|\le m\delta,\,|u_i|\le2\delta$. Separate the scalar contribution using $(u_i+s/m)^4\le8(u_i^4+(s/m)^4)$. By independence of $\bar Z$ and residuals, restrict additionally to $|\bar Z|\le1$ and divide by its positive bounded-below probability. There $|Z_i|\le C\delta\sqrt m+1$ and $8Bm\sum u_i^4\le C'+(C_1/m)\sum Z_i^4$. The product of independent truncated one-variable expectations is bounded: choose $\delta$ so $C_1Z^4/m\le Z^2/4$ on the cutoff for large $m$, then each expectation is at most $1+(C_1/m)\mathbb E[Z^4e^{Z^2/4}]=1+O(1/m)$. Their product is $O(1)$. The scalar factor is bounded by the right side of~\eqref{eq:quarticcut}. Thus no global exponential moment of a positive quartic polynomial is assumed.
+
+This envelope controls both the inside integral and the good-good factors in the outer localization argument. In the latter case integration in $s$ restores a Gaussian, and the good-coordinate integral is at most a constant times $J_{m,p}$, not a factor exponential in $m$. The cross-neighborhood and triple decay, still uniform by compactness of positive probabilities, then give the same $O(G_{n,p}e^{-cn})$ far error. Inside the cube, cubic and quartic Hermite expansions and the signed fifth and absolute sixth estimates remain uniform in $p$ since cumulants are smooth and the orthogonal eigenvalue remains of order $n$. For the exponential comparison use $|e^L-e^{X_0}(1+L-X_0)|\le \tfrac12 |L-X_0|^2e^{\max(\Re L,\Re X_0)}$. Cauchy--Schwarz and~\eqref{eq:quarticcut}, with a larger fixed $B$, give the same $O(1/n)$ expected polynomial error times $e^{C\delta^2s^2}$. The latter is absorbed by the scalar Gaussian after reducing $\delta$. The first-order fluctuations are the same Hermite combinations as in the general proof, so their oscillatory expectations cancel at half-order. All omitted cube tails are controlled by high fixed coordinate moments. This proves the tilted full-torus local inversion with uniform absolute $O(1/n)$ error on the $G_{n,p}$ scale, including the $b$-saddle factor and the allowed lattice indicator; the proof now covers every compact $I\subset(0,1/2)$ without the sign restriction.
+
+At the exact tilt matched to $P$ every schedule in the event has $2pM$ decisive games and $qM$ draws. Its tilted probability is precisely $p^{2pM}q^{qM}=e^{-M\mathcal H(p)}$. The local inversion is evaluated at the mean (hence argument $\beta_p$), where the smooth leading coefficient $bK_pf_{\sigma_p}(\beta_p)$ is bounded below by a positive constant on $I$. This turns normalized absolute error into relative error uniformly, proving the theorem. Divide by the central total for the stated conditional rate. The central overlap follows by Taylor expanding near $p_0=1/3$ with $p-p_0=x/[kb(n-1)]$: $M(\mathcal H(p)-\log3)=-x^2/(2\sigma_0^2)+O((x^2+|x|^3)/n)$ and $\log(G_{n,p}/G_{n,p_0})=-\beta x/\sigma_0^2+O((|x|+x^2)/n)$, using the determinant derivative $\partial_h V/(2V)=\beta_p$ for the exponential tilt. Smooth prefactors complete the shifted Gaussian. The same signed-order expansion proof adapts to this compact family by using~\eqref{eq:quarticcut} at any fixed required H\"older exponent, yielding smooth computable higher coefficients; only its leading tilted coefficient is evaluated here. Fixed-parameter, finite-order and boundary limitations remain explicit.
+
+\section{Finite fixture patterns and a residue-dependent sign change}\label{sec:fixtures}
+Let $E_P$ be the event of exact common score $P$ and $E$ score equality without prescribing $P$. We use the original or generalized nonbalanced model and the interior estimate above. For any one distinct fixture, its exact outcome law conditional on $E_P$ is $(p,1-2p,p)$, where $p$ is the matched tilt. Indeed total draws are $(wM-nP)/b$ exactly, all fixtures are exchangeable under team and leg symmetries, and the two decisive sides are equally probable. On $E$ the same statement holds with $\bar p$ obtained by replacing $P$ by $\mathbb E(P\mid E)$; $\bar p=1/3+O(1/n)$. No real-world football probability is modeled.
+
+\begin{theorem}[Finite fixture correlations]\label{thm:finitefixtures}
+Fix any $m$ distinct fixtures, allowing shared endpoints (two parallel legs sharing both endpoints remain distinct fixtures). For prescribed outcomes let $v_e$ denote the vector with the two prescribed endpoint scores minus their mean $d+bp$ at the corresponding endpoints, zero elsewhere, and let $q_e$ be the probability of that outcome in the exact single-fixture law. Uniformly over permitted interior $P$ in a fixed compact tilt interval, and fixed $m$,
+\[
+ \Pr(o_1,\ldots,o_m\mid E_P)=\prod_e q_e\left[1-\frac{\sum_{e<f}v_e\cdot v_f}{kV_p n}+O(n^{-3/2})\right].
+\]
+The same holds on $E$ using the true one-fixture marginal product at $\bar p$ and evaluating the displayed correction at $p=1/3$. All fixed fixture patterns become independent asymptotically, with an explicit overlap-sensitive first correction. This is a fixed-$m$ statement, not independence of an entire equality-conditioned league.
+\end{theorem}
+\begin{proof}
+Prescribing fixture $e=(i,j)$ replaces its characteristic function by $q_e e^{io_e\cdot t}$. In each good saddle box the normalized insertion $R_e=e^{io_e\cdot t}/\phi_e(t_i,t_j)$ is analytic and equals $1+i v_e\cdot t+O((|t_i|+|t_j|)^2)$, uniformly in compact $p$. At a diagonal center all three outcomes have the same scalar phase, so the translated insertion is identical. Outside the good boxes we do not divide by $\phi_e$, which can vanish; use the unmodified factors except for the fixed number of deleted fixtures, replaced by unit phases. In the no-majority case deleting them removes only $O_m(n)$ contracted triples; enough untouched triples remain. In a majority good cluster cross contractions lose at most $m$ factors of $\rho<1$, and any deleted good-good factor is safely bounded below within that cluster. Thus the outer estimate retains its exponential relative decay using the truncated Gaussian bound when needed. The surrounding lattice character factors are unchanged.
+
+Subtracting all one-fixture insertions and restoring the constant gives
+\[
+ \prod_e R_e-\sum_e R_e+(m-1)=-\sum_{e<f}(v_e\cdot t)(v_f\cdot t)+O_m(\max_{i\text{ named}}|t_i|^3).
+\]
+The weighted remainder is $O(n^{-3/2})$ times an integrable polynomial-Gaussian slice envelope by fixed coordinate moments and H\"older using~\eqref{eq:quarticcut}. On a good slice let $B=\mathbf1_D e^L$, $Q(s)=\mathbb E B$, and $U_2=\sum u_i^2$. This base weight is exchangeable before any insertion; also $\sum u_i=0$. All diagonal weighted second moments are $\mathbb E(U_2B)/n$ and all off-diagonal ones are $-\mathbb E(U_2B)/[n(n-1)]$. All centered weighted first moments vanish. Thus exactly, writing $v_+=\sum v_i$,
+\[
+ \mathbb E[(v\cdot t)(z\cdot t)B]=\frac{\mathbb E(U_2B)}{n-1}\left(v\cdot z-\frac{v_+z_+}{n}\right)+\frac{s^2v_+z_+}{n^2}Q(s).
+\]
+Here $U_2\sim\chi^2_{n-1}/\lambda_{n,p}$ has $L^2$ distance $O(n^{-1/2})$ from $1/(kV_p)$. H\"older with the same cutoff gives $\mathbb E(U_2B)=Q(s)/(kV_p)+O(n^{-1/2}e^{C\delta^2s^2})$. Consequently the excess joint insertion is the displayed pair correction times the base kernel to integrable or winding-summable $O(n^{-3/2})$ error. At the matched tilt the positive local leading coefficient is bounded away from zero, and the single insertions are exactly one after division by their marginal. On $E$ use the finite positive periodic lower bound; the product of the single marginal ratios differs from their sum minus $m-1$ by $O_m(n^{-2})$. This proves both statements.
+\end{proof}
+
+A particularly unusual consequence arises for draws in disjoint fixtures. Let $X_e$ indicate a draw, $c_A,c_B,c_D$ be two-fixture covariances when exactly one, two, or no endpoints are shared. With $r_d=1-2p$, the theorem gives $c_A=-r_d^2b^2p^2/(kV_p n)+O(n^{-3/2})$, $c_B=2c_A+O(n^{-3/2})$. Let $D_{\rm tot}=\sum_eX_e$. There are exactly $k-1$ other fixtures of type B per fixed fixture, $2k(n-2)$ of type A, and $k(n-2)(n-3)/2$ of type D, so the ordered covariance sum is exactly
+\begin{align*}
+ \frac{\mathrm{Var}(D_{\rm tot})}{M}={}&\mathrm{Var}(X_e)+(k-1)c_B+2k(n-2)c_A\\
+ &+\tfrac12 k(n-2)(n-3)c_D.
+\end{align*}
+On $E_P$ the left side is zero, giving the uniform interior formula
+\[
+ c_D=\frac{2}{kn^2}\left(-r_d(1-r_d)+\frac{2r_d^2 b^2p^2}{V_p}\right)+O(n^{-5/2}).
+\]
+Its leading coefficient is strictly negative because the opposite bracket equals $2pr_d[(w^2-b^2)/2+b^2p]/[(w^2+b^2)/2-b^2p]>0$. On $E$, the left side is $n^2\mathrm{Var}(P\mid E)/(b^2M)$; use the moment limit and $p=1/3$ in the leading terms.
+
+In particular, for 3--1--0 double round robins, write $\mathcal V_r$ for the variance of the conditional limiting lattice score. The fixed central score case has $c_D=-13/(63n^2)+O(n^{-5/2})$; the equality-only case gives
+\begin{equation}\label{eq:signchange}
+ \begin{aligned} c_A&=-1/(252n)+O(n^{-3/2}),\qquad c_B=-1/(126n)+O(n^{-3/2}),\\
+ c_D&=(\mathcal V_{n\bmod3}-13/63)n^{-2}+O(n^{-5/2}).\end{aligned}
+\end{equation}
+\paragraph{Mechanism: conditioning versus mixing.}
+For the original double league, exchangeability and total-score accounting
+give $q(P)=\Pr(X_e=1\mid E_P)=3-P/(n-1)$.
+For two disjoint fixtures the law of total covariance, applied within $E$, is
+\[
+ \operatorname{Cov}(X_e,X_f\mid E)
+ =\mathbb E[\operatorname{Cov}(X_e,X_f\mid E_P)\mid E]
+ +\frac{\Var(P\mid E)}{(n-1)^2}.
+\]
+The fixed-score contribution is negative to leading order in the central
+region. The weighted central law and its tails support the limiting
+variance in the nonnegative mixing contribution. Along each residue class
+the two leading coefficients combine to $\mathcal V_r-13/63$, as also
+derived exactly from the ordered covariance sum above. Thus the periodic
+variance, not independence of the entire league, explains the eventual
+sign change. The conclusion only needs the $O(n^{-5/2})$ remainder in
+\eqref{eq:signchange}; Section~\ref{sec:fixtureorders} improves it to
+$O(n^{-3})$ but is not required to determine these nonzero signs.
+
+The three differences admit rigorous rational interval bounds. The existing
+certificate subtracts the modal exponent and sums integer offsets
+$j=-12,\ldots,12$ for moments of orders 0, 1 and 2. For $e^{-x}$,
+halve $x$ until $x\le1/2$, bracket by the alternating terms through
+degrees 61 and 62, then square with outward rounding on a $10^{-70}$
+rational grid. Beyond the cut, each successive weighted moment magnitude
+has ratio at most $1/2$, bounding each tail by twice its first omitted
+term. Divide intervals by the positive zeroth moment and form the variance.
+From the archive root run
+\texttt{python3 -B Root/limit\_covariance\_certificate.py};
+the expected output is stored in \texttt{Root/limit\_covariance\_certificate.log}.
+The three enclosed coefficients are:
+\begin{center}\small
+\begin{tabular}{r l r}
+\toprule
+$n\bmod3$ & enclosure of $\mathcal V_r-13/63$ & eventual sign\\\midrule
+0 & $[-0.005914079190624,-0.005914079190623]$ & negative\\
+1 & $[-0.011883957844144,-0.011883957844143]$ & negative\\
+2 & $[0.065483016457827,0.065483016457828]$ & positive\\\bottomrule
+\end{tabular}
+\end{center}
+Thus, solely conditional on equality, the disjoint draw covariance changes sign with the number of teams modulo three, whereas fixing a central common score gives negative covariance in all classes. This comparison is not merely a numerical discrepancy: the nonzero coefficient signs are certified by rational bounds, and the asymptotic remainders imply eventual signs. No explicit finite-$n$ threshold is asserted. An independent enumeration of all 531,441 four-team schedules checks the exact covariance identity and the overlap counts. For disjoint fixtures, changing the outcome perspective by a global transposition of either pair's team labels (with the slot permutation if necessary) preserves equality and the other pair's perspective. Thus other disjoint outcome indicator covariances are exactly $\gamma_a\gamma_b c_D$, with $\gamma_{\rm draw}=1$, $\gamma_{\rm win/loss}=-1/2$. Flipping one outcome while keeping the rest of a league fixed would not preserve equality and is not the symmetry used here.
+
+\subsection{All fixed orders for finite patterns}\label{sec:fixtureorders}
+The finite fixture theorem admits the same integral-power expansion at every fixed order, including the compact interior tilt, with a smooth coefficient in the tilt parameter, and periodic coefficients for conditioning on equality only. In particular the remainder of Theorem~\ref{thm:finitefixtures} improves to $O(n^{-2})$ and that of the disjoint covariances to $O(n^{-3})$. Here is the additional argument. Expand the analytic good-cube insertion in its finitely many named coordinates through degree $2j+1$ for order $j$. Fixed Gaussian moments and~\eqref{eq:quarticcut} bound the remainder by $O(n^{-j-1})$ times a polynomial-Gaussian envelope. A monomial supported on $l$ distinct named labels, of degrees $d_1,\ldots,d_l$, has the same expectation against the exchangeable base weight as its injective average over labels. By exact partition-lattice inclusion-exclusion this is
+\[
+ \frac1{(n)_l}\sum_{\pi}\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!\,S_{\sum_{u\in B}d_u}.
+\]
+Here the sum is over partitions of $\{1,\dots,l\}$. In signed $\epsilon$ coordinates, each $S_d$ starts at degree at least $d-2$, and $1/(n)_l=\epsilon^{2l}\prod_{a=0}^{l-1}(1-a\epsilon^2)^{-1}$. Thus there are no negative powers in the averaged polynomial; the same finite Hermite and index-partition procedure applies. Reflecting the Gaussian before any tilt is matched to a target shows all odd powers vanish as in Section~\ref{sec:allorders}. After restoring the scalar Gaussian, integration and the positive base denominator justify division at every fixed depth. The first coefficient is the one already derived in Theorem~\ref{thm:finitefixtures}; for all interior tilts it agrees by smoothness and density of permitted lattice targets as $n\to\infty$. The improved covariance remainders follow from the exact covariance sum, since the adjacent $O(n^{-2})$ error is multiplied by order $n$ and divided by order $n^2$. The selected number of fixtures and expansion order stay fixed.
+
+\subsection{Two exact endpoint regimes}
+For nonbalanced scoring the all-draw endpoint has a unique schedule. At the other endpoint every match is decisive, so equality requires exactly $k(n-1)/2$ wins per team. This is feasible if and only if $k(n-1)$ is even, by Eulerian orientation of the $k$-fold complete undirected graph; otherwise the count is zero. Along that feasible parity, for fixed $k$ the labeled count is
+\[
+ N_{n,k}=2^{k\binom n2}\sqrt n(\pi kn/2)^{-(n-1)/2}e^{-1/(2k)}
+ \left(1+\frac{2k-1}{4k^2n}+O_k(n^{-3/2})\right).
+\]
+Proof is the same gauge localization as the balanced case, but now the centered match characteristic is $\cos((t_i-t_j)/2)$ and its product is periodic precisely on feasible parity. The reduced Gaussian eigenvalue is $\lambda=kn/4$. The local log cosine is $-z^2/8-z^4/192-z^6/2880+O(z^8)$. For $D_{ij}=(Z_i-Z_j)/\sqrt\lambda$, put $J=-(k/192)\sum D_{ij}^4$, $U=-(k/2880)\sum D_{ij}^6$. Their first means and centered variance are
+\[
+ \mathbb EJ=-\frac{1-1/n}{2k},\quad\mathbb EU=-\frac{4(1-1/n)}{3k^2n},\quad
+ \mathrm{Var}\,J=\frac{13}{6k^2n}+O(n^{-2}).
+\]
+They follow from the Gaussian edge-difference moments and the ordered adjacent-edge covariance as in Theorem~\ref{thm:balanced}. The eighth-order error is $O(n^{-2})$, the fourth centered moment bound gives $\|J-\mathbb EJ\|_3=O(n^{-1/2})$, and Taylor expansion of $\mathbb E e^{J+U}$ gives the coefficient $1/(2k)+13/(12k^2)-4/(3k^2)$. This endpoint rank-deficient integral is not obtained by setting $p=1/2$ in the interior theorem.
+
+The $k=1$ case is classical regular tournaments. For $k=2$, the four labeled decisive outcomes on a pair correspond to the signed net patterns of two opposite arc-presence indicators in a simple Eulerian digraph (two ways at net zero); this is the A007080 endpoint. Isaev--McKay--Zhang's 2025 expansion~\cite{cumulant2025}, Theorem 5.1, already contains the $k=1,2$ first-correction coefficients in these cases, and the $k=1$ balanced coefficient $11/64$. We recover them as checks, not novelty claims. The general fixed-$k$ labeled fixture result is stated with ordinary proof and no global priority claim. Transition regimes with density approaching the endpoints as $n$ grows remain open here.

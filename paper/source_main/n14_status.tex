@@ -1,0 +1,78 @@
+\subsection{Exact fourteen-team computation: L39 and separate corroboration}
+The full L39 sum has been evaluated in eighteen distinct fields.
+All $701/701$ canonical shards, $45{,}358{,}111{,}400$ base
+multisets, fourteen twists per multiset, and the exact labeled base
+mass $39^{13}=482{,}880{,}748{,}567{,}480{,}579{,}719$ were
+verified. Subtracting the known correction separately in each field
+and reconstructing gives
+\begin{center}
+\fbox{\scriptsize\texttt{22252127440922723671484140835914794066918317347642809342617636913730129}}
+\end{center}
+This is $a(14)$ for labeled two-slot 3--1--0 schedules, a 71-digit
+integer. Reconstructing by the symmetric CRT idempotent sum from
+the first seventeen fields, under the tighter bound $U$ above,
+gives the identical integer; the eighteenth field (8191) agrees
+at residue 2779. The ordinary-sum coefficient audit independently
+recomputes the number and labeled mass of each shard and the full
+CRT lift; it does not evaluate all vectorized summands again.
+The independent team-action witnesses modulo $2,3,5,7,11,13,4,9,25,49$
+agree. The six prime constraints are not independent of their
+prime-square refinements; the combined currently checked group
+congruence is $6004729\pmod{6306300}$. The independently repeated
+mod49 computation agrees in all 14 score bins and 42 fixed-count
+columns. The separate correction-free $L=41$ grid has also completed $775/775$
+shards, all $79{,}155{,}435{,}870$ base multisets and mass
+$41^{13}=925{,}103{,}102{,}315{,}013{,}629{,}321$. Its four
+previously locked prime-field residues are:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+65437 & 60271 & 59123 & 58549\\\midrule
+10942 & 21323 & 31523 & 51535\\\bottomrule
+\end{tabular}
+\end{center}
+All four agree with $a(14)$, and the prime families are disjoint.
+The $L=41$ grid has $2L>78$ and is correction-free under the
+full fourteen-twist condition: any nonscalar survivor would
+have just two levels with a high-level count strictly between
+0 and 14, contrary to the checksum. It uses a different grid, disjoint primes and a distinct
+Montgomery arithmetic kernel, within the same Fourier character
+framework. Source comparison shows that both implementations
+share the sorted-prefix DFS, modular feasibility pruning,
+last-three-phase batching, pair factors and multiplicity/orbit
+weight logic. A shared traversal or weighting error could therefore
+affect both. The product of the four fields is
+$13652359709739240029$ (64 bits), below the full reconstruction
+bound. Thus this is a separate completed four-field modular
+corroboration, not a fully independent implementation and
+not a second complete integer CRT. The blind group action
+is mathematically distinct from the Fourier method.
+See the public \texttt{evidence/README.md} and the stored
+L39/L41 shard receipts under \texttt{evidence/v5}.
+The separate L41 run took about 21 minutes wall time with varying 7--8 workers. The actual main run took about 39 minutes wall time, with varying
+5--8 workers on the available cloud CPU; summed kernel wall
+times are not CPU time or a hardware-normalized speed record.
+The historical records are preserved; the selected public
+receipt audit checks coverage and CRT arithmetic, not every
+vectorized summand. SHA-256 checks establish file identity,
+not numerical correctness in themselves.
+
+\paragraph{A finite diagnostic for the asymptotic (not fitted).}
+Let $Q_n=a(n)/(3^{n(n-1)}G_n)$ using the companion's fixed normalizer.
+For $n=14$ its exact-count normalized value is approximately
+$0.81635672744877256$.
+The absolute relative errors of the leading term,
+then its first, second, and third signed correction terms
+are respectively
+\[
+0.716669\%,\quad0.146126\%,\quad0.00766864\%,\quad0.00886788\%.
+\]
+The third truncation is slightly worse than the second here,
+although both are over eighty times more accurate than the
+leading term. These are not certified finite-size error bars and
+do not enter the proofs; coefficients were already frozen before
+the count. In the equiprobable model the probability of all
+scores tying at fourteen teams is about $3.246\cdot10^{-17}$
+(roughly one in $3.081\cdot10^{16}$ mathematical schedules sampled
+uniformly and independently fixture by fixture); this is
+not an empirical football prediction.

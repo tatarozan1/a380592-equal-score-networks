@@ -1,0 +1,25 @@
+{
+  "n": 14,
+  "grid": 41,
+  "moduli": [
+    65437,
+    60271,
+    59123,
+    58549
+  ],
+  "total_shards": 775,
+  "completed_shards": 775,
+  "total_reps": 79155435870,
+  "complete_reps": 79155435870,
+  "total_labelled_mass": "925103102315013629321",
+  "completed_mass": "925103102315013629321",
+  "kernel_seconds": 9861.0903,
+  "state": "complete_congruence",
+  "utc": "2026-12-29T18:39:15.711098+00:00",
+  "totals_mod_p": {
+    "65437": 10942,
+    "60271": 21323,
+    "59123": 31523,
+    "58549": 51535
+  }
+}

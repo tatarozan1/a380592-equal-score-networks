@@ -1,0 +1,4 @@
+n=11: 11/11 common-score cells agree exactly
+n=12: 12/12 common-score cells agree exactly
+n=13: sum of all 13 reported cells matches archived L38 integer 246478335656030570227917943621370868718143697123978627108521; no local histogram comparison
+n=14: separately reported total matches 22252127440922723671484140835914794066918317347642809342617636913730129; no score-bin comparison

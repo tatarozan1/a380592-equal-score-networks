@@ -1,0 +1,423 @@
+\noindent\textbf{Question.} How many ways can a league finish level one,
+two, or a fixed number of points away from the all-draw score? The companion's
+macroscopic interior theorem requires the probability of each winning
+orientation to be bounded away from zero. Here that probability is of order
+$1/n$: only $O(n)$ out of $O(n^2)$ fixtures are decisive. We count this
+sector directly, without exchanging the interior estimate and an endpoint limit.
+
+\paragraph{Model.}
+There are $n$ labeled teams, $k\ge1$ labeled fixtures per unordered pair
+and three outcomes per fixture. Write $A(n,P)$ for the number of labeled
+outcomes in which all teams score $P$ under win/draw/loss scoring $w,d,0$.
+Fix $k,w,d$ independently of $n$, initially with integers $w>2d>0$,
+$\gcd(w,d)=1$ (a common factor divides every score; divide it out before applying the formulas). Take $P=dk(n-1)+R$ with
+fixed integer $R\ge0$, and put $b=w-2d$. Each decisive match creates $b$
+net points relative to a draw. If $R=0$, all matches are draws, count $1$.
+Suppose $R>0$; set $\rho=R/b$, $N=n\rho$, the total decisive matches.
+
+\paragraph{Admissibility and degree law.}
+A team with $x$ wins must have $y(x)=((w-d)x-R)/d$ losses. Its nonnegative
+integral pairs occur for $x=x_0+dj$, $j\ge0$, where $x_0$ is the smallest
+$x\ge0$ for which $y(x)$ is a nonnegative integer, by $\gcd(w-d,d)=1$.
+Necessarily
+\begin{equation}N\in n x_0+d\mathbb Z_{\ge0}.\tag{1}\end{equation}
+Thus $\rho<x_0$ excludes every league. If $\rho>x_0$, define
+\[
+ F(t)=\sum_{j\ge0}\frac{t^{x_0+dj}}{(x_0+dj)!\,y(x_0+dj)!},\quad
+ \frac{\tau F'(\tau)}{F(\tau)}=\rho,\quad
+ \pi(x)=\frac{\tau^x}{F(\tau)x!\,y(x)!}.
+\]
+The logarithmic derivative on the left of the middle equation increases
+strictly as a function of $\log t$ (its derivative is a positive variance),
+from $x_0$ to infinity (mass below any cutoff tends to zero as $t\to\infty$).
+Thus $\tau$ exists uniquely. For $X\sim\pi$, $Y=y(X)$ one has
+$\E X=\E Y=\rho$. Set
+\[
+ v=\Var X,\quad A=\E[X(X-1)],\quad B=\E[Y(Y-1)],\quad C=\E[XY],\quad
+ \Lambda=\frac C\rho+\frac{AB+C^2}{2k\rho^2}.
+\]
+
+\begin{theorem}[Fixed-excess boundary and record law]\label{thm:fixed}
+For fixed $k,w,d,R$ as above, $\rho>x_0$, along integers $n$ satisfying (1),
+\begin{equation}
+ \boxed{\displaystyle
+ A(n,dk(n-1)+R)= (n\rho)!\, k^{n\rho}
+ \left(\frac{F(\tau)}{\tau^\rho}\right)^n
+ \frac{d\,e^{-\Lambda}}{\sqrt{2\pi n v}}\,(1+o(1)).}\tag{2}
+\end{equation}
+If (1) fails the answer is zero; (1) is sufficient for all sufficiently
+large $n$ in this layer.
+
+In a uniform league among those counted in (2), the joint law of all team
+win totals is within $o(1)$ in total variation of $n$ independent $\pi$
+variables conditioned on their sum being $N$. For any fixed number of
+labeled teams, their records converge jointly in total variation to
+independent copies of $(X,Y)$, without a sum conditioning on these copies.
+The proportion with a specified record $(x,y(x))$ converges in probability
+to $\pi(x)$.
+\end{theorem}
+
+\paragraph{Regular boundary.}
+If $\rho=x_0=q>0$, every team must have $q$ wins and $q$ losses. Then
+\begin{equation}
+ A(n,dk(n-1)+R)=
+ \frac{(nq)!\,k^{nq}}{(q!)^{2n}}\,
+ \exp\!\left[-q-\frac{(q-1)^2+q^2}{2k}\right](1+o(1)).\tag{3}
+\end{equation}
+There is no local-limit prefactor: there is no degree randomness.
+For an example with $\rho>x_0$ but restrictive (1), in $w=4,d=1,R=3$
+one has $\rho=3/2,x_0=1$ and $n$ must be even. Arithmetic admissibility
+is not a claim that every degree sequence is feasible at finite $n$.
+
+\paragraph{Exact construction.}
+Given nonnegative team win/loss counts $(x_i,y_i)$ totaling $N$ on each
+side, attach $x_i$ distinct incoming stubs and $y_i$ distinct outgoing
+stubs to vertex $i$. Choose a uniform bijection from outgoing to incoming,
+directing each edge from loser to winner. Mark each edge independently
+by one of $k$ equiprobable colors (fixture slots). Let $g(\mathbf x)$ be
+the conditional probability of no loop and no two edges at the same
+unordered pair taking the same color, regardless of orientation. Then
+\[
+ \#\{\text{leagues with this labeled profile}\}
+ =\frac{N!\,k^N}{\prod_i x_i! y_i!}\,g(\mathbf x).
+\]
+The marks specify all decisive fixtures, with unoccupied fixtures drawn.
+Each labeled league has exactly $\prod_i x_i!y_i!$ marked-stub preimages;
+local capacity violations automatically have probability zero. For
+independent $X_i\sim\pi$, $S_n=\sum_i X_i$, summing gives the exact identity
+\begin{equation}
+ A(n,P)=N!\,k^N F(\tau)^n\tau^{-N}
+ \Prob(S_n=N)\,\E[g(\mathbf X)\mid S_n=N].\tag{4}
+\end{equation}
+Indeed $\sum_i y(X_i)=N$ automatically on $S_n=N$.
+
+\begin{lemma}[Colored directed collisions]\label{lem:pois}
+For deterministic profiles as above, let $N=n\rho$ with $\rho>0$ fixed.
+Suppose the maximum degree on either side is at most $(\log n)^2$, and
+the empirical means of $x_i(x_i-1)$, $y_i(y_i-1)$ and $x_i y_i$ converge
+to $A,B,C$. Then $g(\mathbf x)\to e^{-\Lambda}$, uniformly over profiles
+with the stated maximum and these means within prescribed $o(1)$ tolerances.
+\end{lemma}
+\paragraph{One-slot comparison with prior work.}
+At \(k=1\) the decisive fixtures are a loop-free oriented graph
+with prescribed in- and out-degrees. Greenhill, Hasheminezhad,
+Iliffe and McKay~\cite{ghim}, Corollary 5.3 and Theorem 2.1,
+already give the sparse fixed-profile asymptotic. With
+\(S=n\rho,\ S_2/n\to A,\ T_2/n\to B,\ W/n\to C\) in their
+notation, the leading exponent of their oriented-graph
+count is \(-AB/(2\rho^2)-C/\rho-C^2/(2\rho^2)\).
+Their sparsity hypotheses hold under the polylogarithmic
+degree cap of this lemma. This recovers its \(k=1\) case.
+Their regular count also gives (3) at \(k=1\), with exponent
+\(-(2q^2+1)/2\) and stronger error control.
+The present analysis additionally uses the football-constrained
+sum over profiles, its tilted record law, and distinguishable
+multiple slots allowing parallel or reciprocal decisive edges
+in different colors. We do not claim priority for the
+overlapping oriented-graph count.
+
+\begin{proof}
+An elementary defect is a matched loop, two same-oriented edges
+between distinct teams with the same color, or opposite edges between
+distinct teams with the same color. Each edge pair is unordered; a
+defect is not indexed by its color. Let their total number be $H$.
+With $a_i=(x_i)_2$, $b_i=(y_i)_2$, $c_i=x_i y_i$ and $(x)_s$ the
+falling factorial, the three exact expectations are, respectively,
+\[
+ \frac{\sum_i c_i}{N},\quad
+ \frac{(\sum_i a_i)(\sum_i b_i)-\sum_i a_i b_i}{2k(N)_2},\quad
+ \frac{(\sum_i c_i)^2-\sum_i c_i^2}{2k(N)_2}.
+\]
+For each ordered source and target there are $(y_i)_2(x_j)_2/2$
+matched choices of two parallel stub edges, each of probability
+$1/(N)_2$ with color equality probability $1/k$. The reverse pair
+requires one incoming and one outgoing stub at each endpoint.
+The maximum bound makes the single-index subtractions $o(N^2)$.
+Consequently $\E H\to\Lambda$.
+
+Fix $h$ and expand the factorial moment $\E(H)_h$. Incompatible
+prescriptions have zero contribution. In a compatible tuple let $s$ count
+distinct stub edges and $u$ distinct team vertices. The probability of its
+edges is $1/(N)_s$, with colors only decreasing it. Each abstract pattern
+has $O_h(n^u(\log n)^{4s})$ realizations. A single elementary defect is
+one cycle of length one or two in the undirected stub multigraph.
+Distinct defects give distinct cycles: a fixed pair of stub edges
+has a unique orientation type and one equality-of-colors criterion.
+If two defects share a vertex, their connected component therefore
+contains at least two distinct cycles. A connected multigraph with only
+one independent cycle has a unique cycle, so this component has at least
+one more edge than vertices; all other components contain a cycle.
+Thus $s\ge u+1$ and the total from overlapping tuples is $o(1)$.
+
+On vertex-disjoint tuples the marks are independent and the joint edge
+probability is $1+O_h(1/N)$ times the product of the single probabilities.
+Their product sum is $(\E H)^h+o(1)$: in the expansion of that power
+repeated or overlapping indices with $s'$ edges counted \emph{before}
+identification have at most $s'-1$ distinct vertices, whereas the product
+is $O_h(N^{-s'})$. Apply the same polylogarithmic stub bound and note
+that there are only finitely many patterns for fixed $h$. Therefore
+$\E(H)_h\to\Lambda^h$ uniformly. The upper and lower Bonferroni bounds
+for $\Prob(H=0)$ now give $g\to e^{-\Lambda}$ by letting their fixed
+orders tend to infinity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed} and (3)]
+On (1), the iid sum factor in (4) is $d/\sqrt{2\pi n v}\,(1+o(1))$.
+Indeed $U=(X-x_0)/d$ has support all nonnegative integers and variance $v/d^2$.
+Fourier inversion on $[-\pi,\pi]$ at its sum's mean uses its centered
+characteristic function $1-\Var(U)t^2/2+O(|t|^3)$, of modulus at most
+$e^{-ct^2}$ near zero. On the compact complement the modulus is strictly
+below one by span one. Substituting $t=u/\sqrt n$ gives the claim by Gaussian
+integration. This also holds at bounded allowed shifts from the mean.
+
+All exponential moments of $X$ and $Y$ exist by factorial decay.
+For iid sampling the probability that any degree exceeds $(\log n)^2$
+is $o(n^{-1/2})$ by exponential Markov and a union bound. For each
+of the three empirical polynomial means a deviation greater than
+$n^{-1/8}$ has probability $O(n^{-3/4})$ by Chebyshev. Conditioning
+on $S_n=N$ costs only $O(\sqrt n)$. Thus the moment tolerances and the
+maximum bound in Lemma~\ref{lem:pois} hold with conditional probability
+$1-o(1)$. Apply the lemma uniformly there, and $0\le g\le1$ elsewhere,
+to prove (2). For (3) apply the lemma to the unique constant profile,
+with $A=B=q(q-1)$ and $C=q^2$, in the fixed-profile identity.
+
+The league profile density relative to the conditioned iid law is
+$g/\E(g\mid S_n=N)$, converging in $L^1$ to $1$ by the same bounds and
+$e^{-\Lambda}>0$. For any fixed set of degree values the joint marginal
+under the sum conditioning approaches its unconditioned counterpart
+by the bounded-shift local limit for the remaining teams. Pointwise
+convergence to a probability law on a countable space implies total
+variation convergence by truncation. Chebyshev for each bounded record
+indicator and the $O(\sqrt n)$ conditioning price show convergence of its
+empirical proportion under the conditioned iid law, and then under the
+uniform league law.
+\end{proof}
+
+\paragraph{Original football model and the first layer.}
+For scoring $3,1,0$ and $k=2$ one has $x_0=\lceil R/2\rceil$,
+$Y=2X-R$, $\rho=R$, and the interior tilt is $p=R/[2(n-1)]$.
+Formula (2) applies to \emph{every fixed $R\ge2$}, along all $n\to\infty$.
+For $R=2$ the limit gives $\pi(2)\approx0.5888161063$: the winning records
+are typically heterogeneous. Indeed the probability that all teams have
+$X_i=R$ is $O(\sqrt n\,\pi(R)^n)$ by the bounded change of density on
+$S_n=N$. This describes a uniformly random mathematical league, not real matches.
+
+At $R=1$ all teams win once and lose once, as already observed by Jehn,
+Habermann and Lavrov (arXiv:2503.14509, Sect.~3.5) for the double round-robin.
+Thus the decisive edges form
+directed permutation cycles without fixed points. On a cycle of length at
+least three there are $k$ choices per edge; on a two-cycle the second edge
+cannot use the first edge's slot. For every $k$ and scoring $3,1,0$ this gives
+\begin{equation}
+ A(n,k(n-1)+1)=n!k^n[z^n]\frac{\exp(-z-z^2/(2k))}{1-z}.\tag{5}
+\end{equation}
+The labeled cycle exponential after extracting $k^n$ is
+$\exp(\sum_{j\ge3}z^j/j+(1-1/k)z^2/2)$. The coefficient converges to
+$e^{-1-1/(2k)}$, since the entire numerator has absolutely summable
+coefficients, agreeing with (3). For $k=2$, $n=12,13,14$ give,
+respectively, $562119540928$, $14615113042944$, $409223147944832$.
+
+\paragraph{Other scoring and limits.}
+For $0<d<w<2d$, swap wins and losses and replace each team's per-fixture
+score $s$ by $w-s$. This gives scores $(w,w-d,0)$ with $w>2(w-d)$, so
+(1)--(4) transfer to common scores a fixed distance \emph{below} the
+original all-draw endpoint. Balanced $w=2d$ has constant total points:
+there is no off-endpoint common score. The results do not supply a
+uniform bridge for $R\to\infty$, effective finite-$n$ error bounds, or a
+new asymptotic for the full sum $a(n)=\sum_P A(n,P)$.
+
+\paragraph{Optional zero-draw-score case.}
+For $d=0<w$, equal scores must take the form $P=wr$ for integral $r\ge0$.
+For fixed $k,r\ge1$,
+\begin{equation}
+ A(n,wr)=\binom{k(n-1)}{r}^{\!n}
+                 \big(e^{-r^2/(2k)}+o(1)\big).\tag{6}
+\end{equation}
+For each team choose independently a uniform $r$-subset of its incident
+fixtures to win. This defines a legal league precisely if no slot is
+claimed by both endpoints, after which all other fixtures are draws.
+Each collision has probability $(r/[k(n-1)])^2$, so the total has mean
+tending to $r^2/(2k)$. In its $h$th factorial moment, distinct
+vertex-disjoint slots contribute the $h$th power of this limit. For
+overlapping slots there are $O_{h,k}(n^{2h-1})$ choices; if $e_i$ slots
+touch $i$, their probability is $\prod_i(r)_{e_i}/(k(n-1))_{e_i}
+=O_{h,k,r}(n^{-2h})$, including parallel distinct slots, and is
+zero if some $e_i>r$. Bonferroni gives (6). For $r=0$ there is exactly
+one all-draw schedule.
+% This section is included by lower_edge.tex; symbols refer to the boundary theorem above.
+\subsection{Disjoint matches: a one-point reversal near the all-draw endpoint}
+We now specialize to the original double round-robin $3,1,0$ model, given
+that all teams finish at exactly $P=2(n-1)+R$. Write $I_e$ for the indicator
+that fixture $e$ is decisive; replacing both indicators by their draw
+complements leaves their covariance unchanged. For two fixtures on four
+distinct teams let $c_{n,R}=\operatorname{Cov}(I_e,I_f\mid P)$, where the
+conditioning always means the entire common-score event. Let $v_R$ denote
+the variance $v$ in (2).
+\begin{theorem}[Fixed-score reversal]
+For all $n\ge4$, $c_{n,1}>0$, and $n^3c_{n,1}\to1$. For each fixed
+integer $R\ge2$,
+\[
+                 n^3 c_{n,R}\longrightarrow R-9v_R.
+\]
+The limit is strictly negative for \emph{every fixed integer $R\ge2$}.
+Moreover $v_R/R\to1/5$ as $R\to\infty$. In particular, for sufficiently large $n$
+changing the fixed common score from $2(n-1)+1$ to $2(n-1)+2$ reverses
+the sign. This is a fixed-score boundary phenomenon, not a mixture over
+common scores and not a modulo-three claim.
+\end{theorem}
+\begin{proof}
+There are exactly $nR$ decisive fixtures, so
+$p=\E I_e=R/(n-1)$. Denote by $J$ the probability that both legs on a
+specified pair of teams are decisive and by $H_i$ the decisive degree of
+team $i$. Let $c_0=J-p^2$, and let $c_1$ denote the covariance of fixtures
+sharing exactly one team. Given $e$, there is one other fixture with the
+same pair, $4(n-2)$ with one common team and $(n-2)(n-3)$ disjoint
+fixtures. Giving the total decisive count zero covariance with $I_e$ yields
+\[
+ 0=p(1-p)+c_0+4(n-2)c_1+(n-2)(n-3)c_{n,R}.
+\]
+At a specified team there are $2(n-1)$ incident fixtures; for any one of
+them exactly $2(n-2)$ others at that team share just that team. Hence
+$\Var H_i=2(n-1)[p(1-p)+c_0+2(n-2)c_1]$. Subtracting gives the exact
+two-variance identity
+\begin{equation}
+ (n-2)(n-3)c_{n,R}=p-2p^2+J-\frac{\Var H_i}{n-1}. \tag{7}
+\end{equation}
+
+For $R=1$ the decisive degree is exactly two at each team. Set
+$A_m^{(1)}=A(m,2(m-1)+1)$ from (5), extending the zero-team cycle count
+as $A_0^{(1)}=1$. Both legs are decisive exactly when the chosen teams
+form a two-cycle; it has two slot assignments and all other fixtures
+incident to these two teams are draws. Thus $J=2A_{n-2}^{(1)}/A_n^{(1)}
+=O(n^{-2})$. Since $p-2p^2=(n-3)/(n-1)^2>0$ for $n\ge4$, (7) proves
+the finite sign and limit.
+
+For $R\ge2$, $H_i=X_i+Y_i=3X_i-R$. We must show convergence of its
+variance; total variation alone would not suffice. For each fixed
+$\ell$, Fourier inversion with the absolute characteristic function bound
+used above gives $\sup_m\Prob(S_{n-\ell}=m)=O_\ell(n^{-1/2})$.
+Division by the mean-sum probability $\asymp n^{-1/2}$ bounds the
+finite-degree marginal of the conditioned iid law by a constant times
+$\prod_{i=1}^{\ell}\pi(x_i)$, pointwise and uniformly in the $x_i$.
+Conditioning the marks and matching on being good costs another bounded
+factor, since $\E(g\mid S_n=N)\to e^{-\Lambda}>0$ for fixed $R$.
+Pointwise convergence and domination by the same product imply convergence
+of all fixed mixed polynomial moments. In particular $\Var H_i\to9v_R$.
+
+Further, for two fixed distinct teams $i,j$ let $T$ count \emph{all}
+stub edges between them before validity conditioning. Given the profile,
+\[
+ \E[(T)_2\mid\mathbf X]
+ =\frac{(y_i)_2(x_j)_2+(y_j)_2(x_i)_2+2y_ix_jy_jx_i}{(N)_2}.
+\]
+Taking the conditioned iid profile mean bounds the numerator uniformly by
+the two-team domination just proved. On valid configurations $J$ requires
+$T\ge2$, whence $J\le\E[(T)_2\mid S_n=N]/(2\E[g\mid S_n=N])
+=O_R(n^{-2})$. Inserting these estimates in (7) proves the limit.
+
+\emph{Rigorous signs for prescribed $R$.}
+At rational trial $t$ normalize the unnormalized weight at
+$x_0=\lceil R/2\rceil$ to $u_{x_0}=1$. Define
+$u_{x+1}/u_x=t/[(x+1)(2x-R+1)(2x-R+2)]$, decreasing in $x$.
+For $j=0,1,2$ compute $M_j(t)=\sum_x(x-R)^j u_x$ through some $J_0>R$.
+If $q=u_{J_0+1}/u_{J_0}<1$, the positive omitted tail is at most
+\[
+ u_{J_0}\sum_{l\ge1}(J_0-R+l)^j q^l .
+\]
+For $j\le2$ this is rational by geometric summation. The companion script
+\path{certify_sparse_signs.py} confirms upper $M_1(t_-)<0$ and lower
+$M_1(t_+)>0$, hence brackets $\tau$. Coefficientwise monotonicity of
+$M_0,M_2$ gives lower $M_2(t_-)/M_0(t_+)$ and upper
+$M_2(t_+)/M_0(t_-)$ for the variance, using the outward rational
+bounds in both ratios. For $R=2,3$ the resulting enclosures for
+$R-9v_R$ are $[-2.192673,-2.192671]$ and $[-2.592984,-2.592982]$.
+The saved certificate gives strict negativity for each $2\le R\le24$.
+
+\emph{Uniform classification of the coefficients' signs.}
+Let $f(x)=x(2x-R)(2x-R-1)$ and $X\sim\pi$ at its mean-$R$ tilt.
+Because $f(\lceil R/2\rceil)=0$, the adjacent mass ratio of $\pi$
+gives the exact identity
+\[
+ \E[f(X)h(X)]=\tau\,\E[h(X+1)]
+\]
+for all polynomials $h$. Taking $h=1,x,f$ in turn yields
+$\E f=\tau$, $\operatorname{Cov}(X,f(X))=\tau$ and
+$\Var f(X)=\tau\,\E[f(X+1)-f(X)]$. By Cauchy--Schwarz,
+\[
+ v_R\bigl(5R^2+5R+2+12v_R\bigr)\ge \tau,
+\]
+where the parenthesis is the directly expanded expected difference.
+On the support's convex hull $f''(x)=24x-8R-4\ge4R-4>0$, so Jensen
+gives $\tau\ge f(R)=R^2(R-1)$. Substituting $R/9$ into the strictly
+increasing left side gives a value below $R^2(R-1)$ for every $R\ge4$,
+since $12R^2-46R-6=12(R-4)^2+50(R-4)+2>0$. Thus $9v_R>R$
+for $R\ge4$. For $R=2,3$ no computation is needed either: putting
+$p_x=\pi(x)$ gives
+\[
+ \frac{p_{R-1}p_{R+1}}{p_R^2}=\frac{f(R)}{f(R+1)}
+ =\frac{R^2(R-1)}{(R+1)^2(R+2)}\ge\frac19 .
+\]
+Consequently $v_R\ge p_{R-1}+p_{R+1}\ge(2/3)p_R\ge(2/3)(1-v_R)$,
+since $X$ is integral and has mean $R$. Thus $v_R\ge2/5>R/9$ for both
+remaining cases. All signs follow analytically; the finite rational
+certificates independently bound their numerical magnitudes.
+
+\emph{Separate large-$R$ limit.}
+This argument concerns only the constants in the fixed-$R$ theorem.
+Write $x=R+j$ in the tilted distribution and parameterize
+$\tau=R^3 e^{t/\sqrt R}$. Up to a common factor the weights are
+\[
+ e^{t j/\sqrt R}b_R(j),\qquad
+ b_R(j)=\frac{R^{3j}(R!)^2}{(R+j)!(R+2j)!},
+ \quad j\ge-\lfloor R/2\rfloor .
+\]
+For $|j|\le L\sqrt R$ and fixed $L$, Stirling's formula, or summing
+$\log(1+m/R)$, gives uniformly
+$\log b_R(j)=-5j^2/(2R)+O_L(R^{-1/2})$.
+The consecutive weight ratio decreases in $j$; at
+$j=\lfloor a\sqrt R\rfloor$ its logarithm equals
+$(t-5a)/\sqrt R+O_a(R^{-1})$, uniformly for $|t|\le1$.
+Thus, beyond $+\sqrt R$ the logarithmic ratio is at most $-2/\sqrt R$,
+and below $-\sqrt R$ it is at least $2/\sqrt R$, for large $R$.
+Starting from the bounded weights at these two cutoffs gives a uniform
+bound $C e^{-2|j|/\sqrt R}$ for both tails, with the same inequality
+after increasing $C$ in the center. Riemann summation now gives convergence,
+uniformly for $|t|\le1$, of the normalized first two moments of $j/\sqrt R$
+to those of the Gaussian density proportional to $e^{-5z^2/2+tz}$.
+Its mean is $t/5$ and variance $1/5$. The unique tilt enforcing zero mean
+for $j/\sqrt R$ is eventually bracketed between $t=-1$ and $1$; uniform
+convergence forces that tilt to tend to $0$. Thus $v_R/R\to1/5$ and
+$(R-9v_R)/R\to-4/5$.
+
+The all-$R$ sign classification used the analytic inequality, not an
+ineffective large-$R$ cutoff. For the sign of the \emph{finite} league
+covariance $n$ must be sufficiently large depending on $R$: we neither
+give an effective threshold nor exchange the two limits.
+\end{proof}
+
+\paragraph{Any fixed number of legs; comparison across scoring systems.}
+In the general model of Theorem~\ref{thm:fixed}, let $c$ be the covariance
+of decisive indicators on four distinct teams. In nondegenerate admissible
+layers governed by (2),
+\[
+       n^3 c\longrightarrow
+       \frac4{k^2}\left(\rho-\frac{w^2}{d^2}\,v\right).
+\]
+Indeed $p=2\rho/[k(n-1)]$, $H_i=(w/d)X_i-R/d$; the marginal domination
+and same-pair $O(n^{-2})$ argument above work unchanged at fixed parameters.
+If $c_0$ denotes covariance of two distinct slots of a pair (set its term
+to zero at $k=1$), the variance calculation with $k-1$ parallels,
+$2k(n-2)$ adjacent fixtures, and $k\binom{n-2}{2}$ disjoint fixtures gives
+\[
+ k\binom{n-2}{2}\,c
+   =p(1-p)+(k-1)c_0-\frac{2\Var H_i}{k(n-1)}.
+\]
+In (3) the same argument gives $4\rho/k^2$ for the limit, since $H_i$ is
+deterministic and the bounded-degree pairing acceptance stays positive.
+For $3,1,0$, $v_R$ is independent of $k$, so the all-$R$ sign classification
+holds for \emph{any fixed number of legs}. At $R=1$ it is in fact positive
+at every $n\ge4$ for every $k$: the variance term vanishes and the remaining
+numerator is $p-kp^2+(k-1)J\ge p(1-2/(n-1))>0$, where $J$ is the
+probability that the specified two parallel fixtures are decisive if $k>1$.
+For other scoring rules the displayed limit does not assert a universal
+sign, and a vanishing leading coefficient alone is inconclusive.

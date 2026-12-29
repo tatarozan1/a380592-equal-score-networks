@@ -1,0 +1,4 @@
+PASS giant fraction: [0.9883051395, 0.9883051397]
+PASS same component probability: [0.9767470487, 0.9767470491]
+PASS isolated pair count per vertex: [0.0058349006, 0.0058349008]
+PASS saddle and interior branch-point brackets with independent full-exponential tail through degree 45.

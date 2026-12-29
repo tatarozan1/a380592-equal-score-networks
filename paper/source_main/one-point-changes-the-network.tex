@@ -1,0 +1,646 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,hyperref}
+\usepackage{xcolor}
+\hypersetup{hypertexnames=false,colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black,citecolor=blue!50!black,pdftitle={One point changes the network of an equal-score league},pdfauthor={Ozan TATAR (project organizer)},pdfsubject={AI-assisted mathematical research}}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{One point changes the network\\of an equal-score league}\\[3pt]\large Connectivity, conditional dependence and exact enumeration}
+\author{Ozan TATAR --- Research Project Lead}
+\date{December 2026 \quad--\quad Unrefereed research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a uniform labeled $3,1,0$ round-robin league conditioned on
+a common final score, a one-point change can reorganize the
+entire decisive-match network. For fixed $k$ fixture slots per
+opponent pair, the probability that this graph is weakly connected
+at score $k(n-1)+1$ is asymptotic to $e^{1+1/(2k)}/n$.
+At any fixed excess $R\ge2$ it tends to one, with an explicit
+positive leading constant for disconnection and a power
+$(R-1)(\lceil2R/k\rceil+1)$. In a twelve-team double league,
+the exact connectedness probabilities at 23 and 24 points are
+about $29.0862\%$ and $99.9992003\%$.
+At the same second score, strong directed connectivity is exponentially
+rare, with explicit leading prefactor and base. At twelve teams its
+probability drops to $4.1704451\%$. We prove a finite reversal of the covariance of two disjoint
+draw indicators between the first two excesses; at the second,
+$n\ge2048k^2$ suffices (stronger bounds for $k=1,2$).
+For conditioning on equality without fixing the score,
+the limiting disjoint covariance admits a theta-curvature identity:
+ordinary scoring gives eventual signs $(+,-,-)$ for one leg,
+$(-,-,+)$ for two, and $(+,+,+)$ for every fixed $k\ge3$
+along the three team-count residue classes. For general primitive
+nonbalanced scores we classify leading coefficients by a unique
+phase threshold and obtain a sharp near-balanced leg-count scale.
+We also give fixed-boundary cycle laws, exact equal-score totals through 14 teams and general scoring results.
+At the upper boundary, a total-variation transfer to a colored
+configuration model yields a giant draw component. An exact
+finite joint covariance spectrum also exposes a signed score
+compensation law. The 14-team count matches separately deposited public calculations;
+no numerical or historical priority is claimed.
+This human-directed, AI-assisted research note is unrefereed
+and concerns a mathematical model, not match forecasting.
+\end{abstract}
+
+
+\paragraph{The network surprise.}
+Delete every drawn game and link the clubs of every decisive game,
+ignoring orientation. In the double league, conditioning all twelve
+clubs on 23 rather than 24 points leads to dramatically different
+probabilities of connectedness. The figures in the abstract are
+computed from exact counts, and the graph theorem establishes
+opposite limiting behaviors, not a claim about actual leagues.
+See Section~\ref{sec:network-transition} for the proof.
+
+\paragraph{A seven-team example.}
+Consider two specified matches A--B and C--D, involving four different
+clubs. Count all labeled double-round \(3,1,0\) schedules equally and
+condition on every club having exactly \(P\) points. The probability
+of C--D being drawn, before and after learning that A--B drew, is
+as follows:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Common score & Before & After learning A--B drew\\\midrule
+13 & \(5/6\approx83.3333\%\) & \(4048/4815\approx84.0706\%\)\\
+14 & \(2/3\approx66.6667\%\) & \(121408885/182975158\approx66.3527\%\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+If \(q=3-P/(n-1)\) is the marginal draw probability and \(c_D\)
+is the conditional covariance, the new probability is \(q+c_D/q\).
+Both rows are exact small-instance counts; they are not forecasts,
+causal effects, or evidence for every \(n\ge7\). The finite theorem
+in Sections~\ref{sec:effective-R2} and~\ref{sec:uniform-k-boundary}
+gives the certified sufficient ranges. The evidence directory includes
+an independently executable seven-team recurrence.
+
+\paragraph{Reading guide.}
+Sections 2--5 establish the identities, boundary asymptotics and
+network laws; Section 6 documents the exact-count arithmetic.
+Sections~\ref{sec:network-transition} and~\ref{sec:theta-sign}
+develop new graph connectedness and theta-curvature results.
+Sections~\ref{sec:effective-R2} and~\ref{sec:uniform-k-boundary}
+give the complete finite switching bounds. The accompanying
+\textit{Technical Companion} contains the longer asymptotic and
+support proofs for the equality-only and fixed-score distributions.
+The selected evidence tree includes exact data, numerical receipts
+and reproducibility instructions. The report is a mathematical model,
+not a prediction of real football results.
+\section{Model and scope}
+Here $n$ teams are labeled and $k$ fixture slots per unordered team pair
+are distinguished. Fixture point pairs are $(w,0),(d,d),(0,w)$, with
+integers $w>d\ge0$; common factors can be divided out. Define
+$m=k(n-1)$, $M=nm/2$, $A(n,P)$ as the number of schedules giving every
+team score $P$, and $a(n)=\sum_P A(n,P)$. The original problem
+(A380592) has $k=2,w=3,d=1$, so $P_-=2(n-1)$,
+$P_+=3(n-1)$. Every schedule is counted once, not modulo team permutations.
+The separately supplied Technical Companion presents the underlying
+periodic scalar constants, local limits, scoring generalizations and
+support criteria, with their original mathematical assumptions.
+The selected evidence archive documents the mathematical
+and computational checks supporting this note.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.29\linewidth}p{.32\linewidth}p{.32\linewidth}@{}}
+\toprule
+Contribution & Assumptions & Evidence \\\midrule
+Two-variance identity; edge signs & Fixed total, team and leg symmetry & Section 2: exact double counting, independent DP \\
+Regular draw band & Fixed $k,w,d,t<w$, nonbalanced; parity & Section 3: uniform Laplacian asymptotic and colored pairing \\
+Sparse decisive boundary & Fixed excess, nonbalanced scoring & Section 4: exact configuration, factorial moments, LLT \\
+One-point sign reversal & Original model; fixed excess & Section 4: variance limit, analytic all-$R$ inequality; rational magnitude checks \\
+Effective finite negative sign & \(R=2\); \(n\ge2048k^2\), stronger bounds for \(k=1,2\) & Sections 7--8: finite switching and independent checks \\
+Two macroscopic cycle laws & Original first inward scores & Section 5: exact EGF and uniform orientation weights \\
+Weak-connectedness transition & Fixed $k,R$; 3,1,0 & Section~\ref{sec:network-transition}: exact assembly and uniform tail bound \\
+Theta-curvature sign law & Equality only; fixed scoring and $k$ & Section~\ref{sec:theta-sign}: companion local limit and Jacobi product \\
+Sharper integer cap and orbit checks & Original labeled double league & Section 6: exact integer and group computation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Prior work.} The rigid first inward records and the
+no-draw Eulerian-digraph reduction are already in Jehn--Habermann--Lavrov
+(2025), Sections 3.4--3.6~\cite{jehn}. The roots-of-unity and symmetric
+enumeration framework is classical~\cite{mckay1983}. Sparse configuration
+and Poisson collision techniques are classical; the fixed-degree simple
+graph count is due to Bollob\'as~\cite{bollobas}. Dense Eulerian
+orientation asymptotics precede this work~\cite{mckay1990,imz}.
+In particular the 2025 cumulant paper specifies simple graphs; the proof
+below checks the parallel-slot variant directly. The sparse one-slot fixed-profile count overlaps Greenhill et al.
+(2026), Corollary 5.3~\cite{ghim}; the correspondence is made explicit
+in Section 4. The finite switching theorems use a classical counting
+technique and supply specific effective bounds in these score slices.
+No worldwide priority is determined by this comparison.
+
+\input{prior_work_public.tex}
+
+\section{Two variances and finite covariance signs}
+Consider $k$ slots per pair and any law of binary marks invariant under
+team permutations and independent permutations of slot labels at each
+pair. Suppose the total mark count $T$ is fixed. Let $m_{ij}$ be the
+marked occupancy of pair $ij$, $h_i=\sum_{j\ne i}m_{ij}$ the team
+degree, $q=T/M$, $v=\Var(m_{12})$, and $u=\Var(h_1)$. The covariances
+of two distinct slots sharing both, one, or no team are respectively
+$c_B,c_A,c_D$.
+\begin{theorem}[Finite two-variance identity]
+For $n\ge4$,
+\[
+ c_B=\frac{v-kq(1-q)}{k(k-1)}\quad(k\ge2),\qquad
+ c_A=\frac{u/(n-1)-v}{k^2(n-2)}, 
+\]
+\[
+ \boxed{c_D=\frac{2\{v-2u/(n-1)\}}{k^2(n-2)(n-3)}.}
+\]
+In particular, disjoint covariance is nonnegative if every marked
+degree is fixed and equal. Equivalently its sign is the sign of
+\[
+ \E\left[\sum_{i<j}(m_{ij}-T/\binom n2)^2-
+ \sum_i(h_i-2T/n)^2\right].
+\]
+\end{theorem}
+\begin{proof}
+The variance of the sum of $k$ slots gives $v=kq(1-q)+k(k-1)c_B$.
+By slot symmetries the covariance of two different occupancies is
+$k^2c_A$ or $k^2c_D$. Expanding $u=(n-1)v+(n-1)(n-2)k^2c_A$
+gives the second identity. Since $T$ is fixed,
+$0=\Cov(m_{12},T)=v+2(n-2)k^2 c_A+\binom{n-2}{2}k^2c_D$.
+The displayed energy has expectation $\binom n2 v-nu$ by symmetry.
+\end{proof}
+For a fixed common score in the nonbalanced model the total mark
+count (draws or decisions) is fixed. Mixing over common scores instead
+adds a total-covariance term; the above identity is not valid with
+random $T$ unless the additional covariance with $T$ is included.
+
+\begin{theorem}[Strict positive boundary layers]
+In the original model, for every $n\ge4$, on the exact common-score
+event $E_P$ at $P=P_-+1$ or $P=P_+-1$,
+\[
+ c_D=\frac{1}{(n-1)^2(n-2)}+
+ \frac{2\E(Z\mid E_P)}{n(n-1)(n-2)(n-3)},\qquad
+ \frac{1}{(n-1)^2(n-2)}\le c_D\le\frac{2}{(n-1)^2(n-3)}.
+\]
+Here $Z$ counts opponent pairs with both rare slots, decisive at the
+lower layer and draw at the upper layer. The same value is the
+covariance of draw indicators since complementing both variables
+preserves covariance. Moreover $c_A=-(n-3)c_D/2<0$.
+\end{theorem}
+\begin{proof}
+At $P_-+1$, $2W_i-L_i=1$ and the total number of wins is $n$,
+so $W_i=L_i=1$. At $P_+-1$, the draw degrees have average 2 and
+each is congruent to 2 modulo 3, hence all equal 2. These slices
+are nonempty: choose a directed Hamilton cycle of decisive games
+at the lower layer, or a Hamilton cycle of draws and orient the
+remaining even-degree graph Eulerian at the upper layer.
+In each case there are $n$ rare slots and degree 2 at each team.
+Of the $n(n-1)$ ordered pairs of distinct rare slots, exactly
+$2n-2Z$ share an endpoint (parallel marked slots were counted
+twice). Dividing the resulting $n(n-3)+2Z$ by
+$n(n-1)(n-2)(n-3)$ and subtracting $1/(n-1)^2$ proves
+the formula. Since $0\le Z\le n/2$, the bounds follow;
+$u=0$ proves the shared-endpoint relation.
+\end{proof}
+The exact extremes have covariance zero. The companion's uniform negative
+fixed-score interior coefficient therefore forces a positive,
+negative, positive pattern across common scores for sufficiently
+large $n$. This asserts neither monotonicity within a layer nor an
+effective threshold over the full interior score range. Section 7 gives
+an explicit threshold only for the second lower score.
+
+\paragraph{Finite exact sign evidence.}
+\input{finite_tables.tex}
+The finite first occurrence of a negative fixed-score disjoint
+covariance is at $n=7$, and the first negative covariance conditional
+only on equality is at $n=10$ (no two disjoint matches exist for
+$n<4$). These are finite first occurrences, not least eventual
+thresholds. In particular $n=9$ is a certified exception to the companion's
+eventual residue-0 negativity. The A3 marked-root recurrence recovers
+integer joint incidence counts $J$ from win-dispersion and double-pair
+moments. For $j=P-P_-$, $U=\sum (W_1-j)^2$, $B$ the sum of double-decided
+pairs incident to team 1, over $A=A(n,P)$ schedules, the integer is
+\[
+ J=A[n(n-4)j^2+nj]-9nU+nB.
+\]
+Then $c_D=J/[A n(n-1)(n-2)(n-3)]-(j/(n-1))^2$.
+For equality only, sum $J,A$ and compute the square of the
+weighted mean of $j/(n-1)$, rather than the average of squares.
+The independent Root recurrence directly prescribes one and two
+disjoint drawn fixtures, removes their points and their slots, and
+counts all other outcomes with a grouped labeled score-deficit DP.
+It compares each score and exact fraction to A3, not merely the sign.
+See the evidence guide for the completed range and separate bounded
+$n=12$ or larger pilots.
+
+The companion gives $n^2c_D(E)=\alpha_r+O(1/n)$, $r=n\bmod3$, and certified
+nonzero $\alpha_r$. A numerical bound
+$|n^2c_D(E)-\alpha_r|\le K_r/n$ for $n\ge N_r$ would give a sufficient
+threshold $\max(N_r,\lfloor K_r/|\alpha_r|\rfloor+1)$ (or use
+a certified lower bound on $|\alpha_r|$). Such effective constants
+are not supplied here; finite matching signs do not prove a
+permanent threshold for the equality-only mixture. The new finite result
+in Section 7 concerns a fixed score, not that mixture.
+
+\section{The near-decisive boundary: a uniform orientation factor}
+Let $G_0=kK_n$ with distinguished slots, and $F\subset G_0$ a
+$t$-regular spanning subgraph for fixed $k,t$. Let
+$H_n=\sqrt n(\pi kn/2)^{-(n-1)/2}$.
+\begin{lemma}[Uniform bounded deletion]\label{lem:EO}
+If $k(n-1)-t$ is even, uniformly in such $F$ as $n\to\infty$,
+\[
+ \operatorname{EO}(G_0-F)
+ =2^{M-nt/2}H_n\exp((t-1)/(2k))(1+O_{k,t}(n^{-1})).
+\]
+\end{lemma}
+\begin{proof}
+Set $G=G_0-F$. With even degrees, the normalized integral of
+$\prod_{e=ij\in G}\cos((\theta_i-\theta_j)/2)$ on the torus is the
+probability of balanced orientations; the integrand is periodic
+in each coordinate and rotation invariant. Gauge $\theta_n=0$.
+On $\mathbf1^\perp$ the Laplacian is $kn I-L_F$, with
+$\|L_F\|\le2t$. Its anchored minor has determinant equal to the
+product of the nonzero eigenvalues divided by $n$.
+The quadratic expansion thus has normalized integral
+$H_n\det_{\mathbf1^\perp}(I-L_F/(kn))^{-1/2}$. Since
+$\operatorname{tr}L_F=nt$ and $\operatorname{tr} L_F^2=O(n)$,
+this determinant factor equals $\exp(t/(2k)+O(n^{-1}))$.
+
+For completeness, fix a sufficiently small $\delta>0$. If no
+anchor has $n/2$ vertices within $\delta/2$, there are $\Omega(n^2)$
+pairs at circular separation at least $\delta/2$. Removing $O(n)$
+slots leaves exponential contraction $e^{-c n^2}$. Otherwise take
+such an anchor and let $n-j$ vertices be within $\delta$ of it.
+Every outsider has at least $kn/2-t$ surviving edges to the inner
+core at separation at least $\delta/2$, contributing $e^{-c n}$.
+On the $n-j$ core vertices use the quadratic absolute bound
+$|\cos(z/2)|\le e^{-z^2/8}$ and gauge at the anchor. The induced
+deletion has maximum degree $t$, so the quadratic integral is
+at most $H_{n-j}\exp(O(1))$. Outside the original anchored cube
+of radius $2\delta$ at least one outsider is required. The bound
+$H_{n-j}/H_n\le C^{j+1}n^{j/2}$ for $j\le n/2$, followed by
+the sum over $n\binom nj$ anchor/outside choices, makes the
+relative exterior integral exponentially small, uniformly in $F$.
+
+In the good cube the centered Gaussian on $\mathbf1^\perp$ has
+covariance $4(knI-L_F)^{-1}$, so differences have variance
+$8/(kn)+O(n^{-2})$. The quartic log term is
+$J=-\sum_e(\theta_i-\theta_j)^4/192$. Both it and the true
+quadratic-subtracted residual are nonpositive; the expected
+sixth-order error is $O(n^{-1})$. Removing the cube cutoff
+from the Gaussian costs exponentially small error. Wick moments
+give $\E J=-1/(2k)+O(n^{-1})$. For disjoint difference variables
+their covariance is $O(n^{-2})$ by the Neumann expansion; for
+overlap it is $O(n^{-1})$. The identity
+$\Cov(X^4,Y^4)=72\Var(X)\Var(Y)\Cov(X,Y)^2+24\Cov(X,Y)^4$
+gives $\Var(J)=O(n^{-1})$ on summing $O(n^4)$ disjoint and $O(n^3)$
+overlapping ordered pairs. Taylor about the mean on nonpositive
+real arguments yields $\E e^J=e^{\E J}+O(n^{-1})$.
+The determinant and quartic terms give the stated multiplier.
+\end{proof}
+
+\begin{theorem}[Forced regular draw band]\label{thm:band}
+Fix coprime $w>d\ge0$, $w\ne2d$, and fixed $k\ge1$.
+Fix an integer $t$ independently of $n$, with $0\le t<w$, $t\le m$, $m-t$ and $nt$ even, and
+$P_t=w(m-t)/2+dt$. All clubs have exactly $t$ draws at that score.
+For $t\ge1$, along feasible parities,
+\[
+ \begin{split}
+ A(n,P_t)={}&2^{M-nt/2}H_n\frac{(nt-1)!!\,k^{nt/2}}{(t!)^n}\\[-3pt]
+ &\times\exp\left(-\frac{t-1}{2}+\frac{(t-1)(3-t)}{4k}\right)(1+o(1)).
+ \end{split}
+\]
+For $t=0$ the answer is $\operatorname{EO}(kK_n)$, given by
+Lemma~\ref{lem:EO}. This is a forced-degree band, not a uniform
+result for growing $t$ or a balanced-score formula.
+\end{theorem}
+\begin{proof}
+Total scores determine $D=nt/2$. From $d(h_i-t)\equiv0\pmod w$
+and $0\le t<w$, every $h_i\ge t$, so all equal the average $t$.
+Choose any $t$-regular drawn-slot subgraph, then orient its
+even-degree complement Eulerian. Under the parity and capacity
+constraints such a factor exists: fill whole copies of $K_n$
+and the residual simple regular graph by cyclic offsets, plus
+the antipodal matching for odd residual degree on even $n$.
+
+Pair $nt$ labeled stubs uniformly and give each pair an independent
+uniform slot label among $k$. Reject loops and repeated same-label
+edges between one pair of teams. Each valid labeled factor has
+$(t!)^n$ preimages, so the count is
+$(nt-1)!!k^{nt/2}/(t!)^n$ times the acceptance probability.
+The loop mean tends to $(t-1)/2$ and same-label double-edge mean
+to $(t-1)^2/(4k)$: the exact respective means are
+$n\binom t2/(nt-1)$ and
+$2\binom n2\binom t2^2/[k(nt-1)(nt-3)]$ where defined.
+In each fixed mixed factorial moment vertex-disjoint occurrences
+give the product of limiting means. Compatible overlapping
+distinct occurrences form at least two cycles in one component
+and thus have strictly more prescribed edges than vertices;
+their contributions are $O(n^{-1})$ after summing placements.
+Incompatible prescriptions vanish. The factorial moments give
+independent Poisson limits and the probability of no defect tends
+to $\exp(-(t-1)/2-(t-1)^2/(4k))$. Multiply by the uniform
+orientation estimate in Lemma~\ref{lem:EO}. For $t=1$ acceptance
+is exact, and for $t=2$ the explicit EGF below strengthens the
+relative error to $O(n^{-1})$.
+\end{proof}
+
+For $t=2$ the drawn graph is a union of undirected cycles, including
+a two-vertex doubled edge. With $x=kz$, let $s$ mark doubled pairs.
+The exact factor EGF is
+\[
+ \sum_n f_n(s)\frac{z^n}{n!}
+ =(1-x)^{-1/2}\exp\left(-x/2-x^2/(4k)+(s-1)(k-1)x^2/(4k)\right).
+\]
+Indeed cycles of length $\ell\ge3$ contribute $x^\ell/(2\ell)$
+and a doubled pair contributes $s\binom k2 z^2/2$.
+The entire multiplier can be evaluated at $x=1$ with a relative
+$O(n^{-1})$ error: subtract its value there and factor $x-1$;
+the new coefficient is $O(n^{-3/2})$ because the analytic factor
+has exponentially decreasing coefficients and $[x^n](1-x)^{1/2}
+=O(n^{-3/2})$. Central binomial asymptotics supply the main
+$(\pi n)^{-1/2}$. For the original league, division by the
+$t=0$ orientation count gives
+\[
+ \boxed{\frac{A(n,3(n-1)-1)}{A(n,3(n-1))}
+  =e^{-1/8}\frac{n!}{\sqrt{\pi n}}(1+O(n^{-1})).}
+\]
+By coefficient ratios the doubled-pair count converges to
+$\mathrm{Poisson}((k-1)/(4k))$. Its mean and each fixed factorial
+moment follow by differentiating the EGF. The actual draw-factor
+law differs from uniform on factors by a pointwise relative
+$1+O(n^{-1})$ owing to the uniform Eulerian factor, so these
+nonnegative moment estimates transfer. In particular at $k=2$,
+$\E Z=1/8+O(n^{-1})$ and
+$c_D(P_+-1)=n^{-3}+(17/4)n^{-4}+O(n^{-5})$.
+
+\section{The near-all-draw boundary}
+\input{lower_body.tex}
+
+\section{Different macroscopic networks at the two degree-two extremes}
+Use the original model and let $L_n$ be the number of distinct teams in
+the connected minority-result component of a specified team.
+At $P_-+1$ decisive games are directed permutation cycles; at
+$P_+-1$ draws are undirected cycle factors, weighted by their
+Eulerian completions. These are graphs of rare fixture results, not
+models of real match odds.
+
+For the lower layer let $g_n=[z^n]\exp(-z-z^2/4)/(1-z)$. Then
+$g_n\to e^{-5/4}$ by absolute convergence of the entire numerator
+series. For $j\ge3$, choosing the $j-1$ other teams and the
+directed cycle gives exactly
+$\Prob(L_n=j)=g_{n-j}/(ng_n)$; at $j=2$ multiply by $1/2$,
+and $j=1$ is impossible. For $j\le xn$, $0<x<1$, the coefficient
+ratio tends uniformly to 1. Summing yields
+$\Prob(L_n/n\le x)\to x$.
+
+At the upper layer put $b_n=[z^n](1-z)^{-1/2}e^{-z/2-z^2/8}$.
+For uniform factors $\Prob(L_n=j)=b_{n-j}/(2nb_n)$ for $j\ge3$,
+with the additional factor $1/2$ at $j=2$. Since $b_n\sim
+e^{-5/8}/\sqrt{\pi n}$, Riemann summation gives
+$\Prob(L_n/n\le x)\to1-\sqrt{1-x}$. The pointwise relative
+Eulerian comparison transfers this bounded law to the actual league.
+Conditioning on the component size and using exchangeability of
+the other teams gives the probability of two specified clubs
+sharing a component as $\E[(L_n-1)/(n-1)]$. Therefore
+\[
+ \boxed{\begin{array}{c|c|c}
+ & L_n/n\text{ limit}&\text{same-component probability}\\\hline
+ P_-+1&\mathrm{Uniform}(0,1)&1/2\\
+ P_+-1&\mathrm{Beta}(1,1/2)&2/3
+ \end{array}}
+\]
+The two boundary networks have identical rare degree but different
+macroscopic connectivity. In the upper forced regular band with
+$t=0$ or 1, the same-component limit is 0. For fixed $t\ge3$
+the configuration connectedness probability tends to 1: a
+closed size-$s$ set with $s\le n/2$ and $ts$ even has probability
+$\binom{nt/2}{ts/2}/\binom{nt}{ts}\le(s/n)^{ts/2}$.
+For $s\le\epsilon n$ the union bound
+$[e(s/n)^{t/2-1}]^s$ sums to $o(1)$ (split at $\sqrt n$);
+for $\epsilon n\le s\le n/2$ Stirling's formula bounds the
+summand by $\exp[-n(t/2-1)h(s/n)+O_t(\log n)]$, where
+$h(x)=-x\log x-(1-x)\log(1-x)>0$. Conditioning on validity
+has bounded cost by the positive acceptance limit, and uniform
+Eulerian reweighting preserves connectedness. This last result
+requires a feasible band $t<w$ and is not a statement about
+$t\ge3$ in the original $w=3$ case.
+
+The entire ranked vector of rare-component sizes divided by $n$ in
+fact converges in distribution in $\ell^1$ to
+$\mathrm{PD}(0,1)$ below and $\mathrm{PD}(0,1/2)$ above (Pitman's
+convention; see~\cite{pitman,betz}). In size-biased order by the least
+unused label, the limiting pieces are stick-breaking with independent
+$\mathrm{Beta}(1,\theta)$ fractions for $\theta=1$ and $1/2$ respectively.
+To justify this stronger statement, each reference cycle assembly has
+EGF $\exp(\sum_{h\ge1}w_h z^h/h)$ with $w_1=0$ and fixed
+$w_h=\theta$ for $h\ge3$. Conditional on the first cycle, the
+remaining labels form exactly the same reference assembly.
+The one-cycle convergence just proved and the fact that finitely many
+positive random remainders leave a diverging residual population
+give independent limiting stick fractions for every fixed number
+of steps. Remaining mass after $j$ pieces has mean tending to
+$(\theta/(1+\theta))^j$; truncation, then $j\to\infty$, yields
+$\ell^1$ weak convergence, and decreasing rearrangement is nonexpansive
+in $\ell^1$. The upper orientation relative density transfers the
+reference law. By exchangeability, $d$ distinct specified clubs
+lie in one component with probability tending to
+$\Gamma(d)\Gamma(1+\theta)/\Gamma(d+\theta)$; at $d=3$ this is
+$1/3$ versus $8/15$. The general Poisson--Dirichlet limit is classical;
+the comparison here concerns these two score-conditioned assemblies.
+
+At the lower layer the cycle EGF also gives
+$\E Z=g_{n-2}/(4g_n)=1/4+O_R(R^{-n})$ for any fixed $R>1$.
+Thus $c_D(P_-+1)=n^{-3}+(9/2)n^{-4}+O(n^{-5})$.
+The two boundary covariances differ by
+$1/(4n^4)+O(n^{-5})>0$ eventually, lower minus upper,
+despite having the same leading coefficient.
+
+\section{Independent arithmetic and the fourteen-team computation}
+The original no-draw 12-team count, computed independently with a
+win-only sorted-deficit recursion, is
+\[
+ W_{12}=\texttt{31941407692847758201303724506112}.
+\]
+For a win target vector expose a least-target team, and group
+opponents with identical win targets. In a group of $h$ opponents,
+choose $a$ opponents to sweep the pivot, $b$ to split and $c$ to lose both.
+The labeled weight is $h!2^b/(a!b!c!)$, and the residual win
+targets are $s-2,s-1,s$ within a group whose common win target was $s$, with $b+2c$ wins
+credited to the pivot. This exact recursion uses no Fourier
+or earlier numeric count.
+
+For $n=14,L=39$, the full $n$-twist character projection of the companion
+retains congruent score vectors whose offsets sum to a multiple of
+$nL$. Scores lie in $[0,78]$. A nonconstant survivor must span 78:
+a two-level adjacent survivor cannot satisfy the extra character.
+Thus its minimum and maximum are 0 and 78. The team with 78 wins
+every fixture and is unique; the team with zero loses every fixture
+and is unique. This forces all twelve other teams to score 39, with six points obtained from these extremes; their
+remaining common score 33 implies no draws. Thus the exact alias
+correction is
+\[
+ 14\cdot13\,W_{12}=\texttt{5813336200098291992637277860112384}.
+\]
+This is a specialization of the earlier filter, not a new general
+character method.
+
+\subsection{Score-weighted block bound for deterministic reconstruction}
+Let $M=n(n-1)$ for the original model and $D=3M-nP$. Assign positive
+integer weight $a$ to draws, $b$ to either decision. The weight in
+a fixed $P$ sector is $a^D b^{M-D}$. For arbitrary residual scores
+on $m$ clubs define $T_m$ as an upper bound on the weighted count.
+Exposing one club uses $H_{m-1}(x)=(b+ax+bx^3)^{2(m-1)}$;
+exposing two named clubs uses
+\[
+ J_m(x,y)=(bx^3+axy+by^3)^2H_{m-2}(x)H_{m-2}(y).
+\]
+The remaining counts are bounded by $T_{m-1}$ or $T_{m-2}$,
+so the minimum of the products with the respective coefficient maxima
+is a valid recursive bound, $T_0=T_1=1$. For a small terminal
+$m\le6$ use the additional exact maximum for one ordered score
+vector by draw count. Obtain that maximum by computing the
+entire sorted score-multiset distribution, retaining labeled mass
+and dividing each orbit by its size only when recovering the
+single-vector coefficient. The exact mass of the six-team stage
+is $3^{30}=205891132094649$ across 238,568 sorted orbits.
+At the first exposure use the coefficient at $P$ or $(P,P)$
+instead of a maximum. Divide by the known weight, floor, and
+minimize per $P$ over the documented positive rational tilts and
+the unrestricted fixed-draw count. The sum yields
+\[
+ a(14)\le U=\text{\scriptsize\texttt{1390458697546033383143185829235689278998692857408634886197992266011666716}}.
+\]
+The integer bound is approximately 239.654 bits, down from 247.903
+bits of the bare single-team triangular bound. Seventeen suitable
+prime fields below $2^{15}$ at $L=39$ suffice for a unique lift of
+the corrected integer, whereas the former bound required eighteen
+in that family. This is a certified CRT-width improvement, not
+an algorithmic optimality or measured performance claim.
+
+\subsection{Prime-square witnesses using fixed schedules}
+Let $G=\mathbb F_p^t$ rotate $t$ disjoint blocks of $p$ teams
+independently, fixing all remaining teams. For a fixed-score set
+$X$, discard orbits whose stabilizer has codimension at least
+two modulo $p^2$. The sum of $|\operatorname{Fix}(H)|$ over all
+hyperplanes $H$ counts an orbit of size $p$ exactly once and a
+fixed point $h=(p^t-1)/(p-1)$ times. Hence
+$|X|\equiv\sum_H|\operatorname{Fix}(H)|-(h-1)|\operatorname{Fix}(G)|
+\pmod{p^2}$.
+A fixture involves at most two blocks; for a hyperplane defined by
+a relation of support at least three, its projection onto every
+such coordinate pair equals that of $G$, so the fixture orbits and
+fixed-schedule counts are unchanged. A single-coordinate relation
+fixes one block, and a two-coordinate relation joins two blocks
+with a nonzero slope; such slopes are equivalent by relabeling
+a cycle. Thus writing $F,F_0,F_{\parallel}$ for the full,
+one-block-frozen, and two-linked-block fixed counts,
+\[
+ |X|\equiv F+t(F_0-F)+(p-1)\binom t2(F_{\parallel}-F)\pmod{p^2}.
+\]
+Fixed schedules are counted with each directed fixture orbit of a
+group action assigned one of three outcomes, preserving labeled slot
+multiplicities. This is independent of the Fourier numeric residues.
+The same local structure extends beyond prime squares. Since a
+fixture block uses at most two rotating coordinates, its individual
+stabilizer is the pullback of a subgroup of $\mathbb F_p$ or
+$\mathbb F_p^2$. Intersecting them shows that every schedule stabilizer
+is cut out by equations $v_i=0$ and $v_i=c v_j$, $c\ne0$.
+A connected proportionality class is either forced zero or one
+free coordinate; inconsistent ratios force zero. If there are $z$
+zero coordinates and nontrivial free classes of sizes $k_i\ge2$,
+the codimension is $z+\sum_i(k_i-1)$. Thus modulo $p^a$ only types
+of codimension $<a$ contribute; they involve at most $2(a-1)$
+exceptional coordinates (apart from the singleton free coordinates).
+For $p^3$ the additional four codimension-two types have the
+multiplicity and exact-count factors below. Write $U=F_0-F$,
+$V=F_{\parallel}-F$, and $F_T$ for the fixed count of the indicated
+rank-two subspace.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type $T$ & Multiplicity & Exact count per stabilizer\\\midrule
+Two zero coordinates & $\binom t2$ & $F_T-F-2U-(p-1)V$\\
+Zero and linked pair & $t\binom{t-1}2(p-1)$ & $F_T-F-U-V$\\
+Linked triple & $\binom t3(p-1)^2$ & $F_T-F-3V$\\
+Two linked pairs & $3\binom t4(p-1)^2$ & $F_T-F-2V$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each exact count subtracts all strict containing codimension-one
+stabilizers and the full group. A double-zero subspace has two
+zero and $p-1$ proportionality hyperplanes above it; a zero-pair
+has one of each; a triple has three linked-pair hyperplanes; two
+pairs have two. Adding these four products to the prime-square
+expression yields the congruence modulo $p^3$. Five archived
+complete score histograms test that identity in its supported
+small quotient domain. The reduction does not make the remaining
+fixed-count coefficient problem polynomial-time.
+
+For $p=7$, all fourteen score strata of $n=14$ were independently
+recomputed by two implementations, each axis, diagonal and full
+fixed count agreeing modulo 49; the total is $24\pmod{49}$.
+Further exact group witnesses are in the evidence guide. These
+are modular checks, not an independent full integer reconstruction.
+
+\input{n14_status.tex}
+
+\input{effective_R2.tex}
+\input{general_k.tex}
+\input{network_transition.tex}
+\input{islands_and_direction.tex}
+\input{upper_graph.tex}
+\input{theta_transition.tex}
+\input{scoring_threshold.tex}
+\input{spectral_addendum.tex}
+
+\section{Reproducibility, AI use and limits}
+The accompanying selected evidence tree contains the source code,
+exact count data, arithmetic receipts and independent AI technical
+checks. Its entry point \texttt{evidence/README.md} gives commands;
+\texttt{python3 -B check\_evidence.py --receipts} (from that directory)
+checks the complete stored receipt sets, the finite rational margins,
+and small exact schedules. A full fresh evaluation of the giant
+Fourier sums is not part of this lightweight replay.
+The added structural checks are in \texttt{structure\_checks/README.md}: exact component and regular-profile recurrences, independent small enumerations, and rational interval certificates. They do not replace the proofs.
+The historical Lean work checks selected finite score models,
+character identities and conditional CRT statements, not the
+large production transforms, the analytic theorems, or the new
+finite switching theorems. No new full Lean formalization or
+human mathematical referee review is asserted here.
+Ozan TATAR initiated and directed the research, set its goals and
+priorities, coordinated the parallel investigations, and specified
+the independent review and acceptance strategy. AI agents contributed
+substantially to derivations, code, computations, drafting and
+technical cross-checking under that direction.
+These technical checks are not human peer review. No worldwide
+priority or journal acceptance is claimed. Errors, if found,
+should be reported against the exact release version and corrected
+in a new version. None of the theorems asserts a predictive model
+for real football or an effective threshold for the equality-only
+mixture. The fixed-excess and fixed forced-degree asymptotic
+regimes do not constitute a joint uniform bridge as the excess
+or degree tends to infinity.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{jehn} R. Jehn, K. Habermann and M. Lavrov, \textit{Number of ways that a football league can complete with all teams having the same number of points}, arXiv:2503.14509 (2025), \url{https://arxiv.org/abs/2503.14509}.
+\bibitem{mckay1983} B. D. McKay, \textit{Applications of a technique for labelled enumeration}, Congressus Numerantium 40 (1983), 207--221, \url{https://users.cecs.anu.edu.au/~bdm/papers/LabelledEnumeration.pdf}.
+\bibitem{bollobas} B. Bollob\'as, A probabilistic proof of an asymptotic formula for the number of labelled regular graphs, European J. Combin. 1(4) (1980), 311--316. \url{https://doi.org/10.1016/S0195-6698(80)80030-8}.
+\bibitem{mckay1990} B. D. McKay, The asymptotic numbers of regular tournaments, Eulerian digraphs and Eulerian oriented graphs, Combinatorica 10 (1990), 367--377. \url{https://users.cecs.anu.edu.au/~bdm/papers/rt.pdf}.
+\bibitem{imz} M. Isaev, B. D. McKay, R.-R. Zhang, Cumulant expansion for counting Eulerian orientations, J. Combin. Theory B 172 (2025), 263--314. \url{https://arxiv.org/abs/2309.15473}.
+\bibitem{betz} V. Betz, D. Ueltschi and Y. Velenik, Random permutations with cycle weights, Ann. Appl. Probab. 21(1) (2011), 312--331, \url{https://doi.org/10.1214/10-AAP697}.
+\bibitem{pitman} J. Pitman, Combinatorial Stochastic Processes, Lecture Notes in Mathematics 1875, Springer (2006), Section 3, \url{https://doi.org/10.1007/b11601500}; \url{https://www.stat.berkeley.edu/~aldous/206-Exch/Papers/pitman_CSP.pdf}.
+\bibitem{ghim} C. Greenhill, M. Hasheminezhad, I. Iliffe and B. D. McKay, Asymptotic enumeration of constrained bipartite, directed and oriented graphs by degree sequence, arXiv:2601.04822v1 (2026), Corollary 5.3 and Theorem 2.1, \url{https://arxiv.org/abs/2601.04822v1}.
+\bibitem{jlgiant} S. Janson and M. J. Luczak, A new approach to the giant component problem, Random Structures and Algorithms 34(2) (2009), 197--216. \url{https://arxiv.org/abs/0707.1786}.
+\bibitem{dlmfTheta} NIST Digital Library of Mathematical Functions,
+Chapter 20, Section 20.5.3, Jacobi triple product,
+\url{https://dlmf.nist.gov/20.5.E3}.
+\input{bibliography_public.tex}
+\end{thebibliography}
+\endgroup
+\end{document}

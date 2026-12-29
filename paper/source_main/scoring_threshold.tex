@@ -1,0 +1,204 @@
+\subsection{The complete leading sign diagram for nonbalanced scores}
+\label{sec:scoring-phase-threshold}
+For primitive $w>2d\ge0$, fixed positive integer $k$ and
+$b=w-2d$, let $g=\gcd(n,b)$ and let $j\in\{0,1,2\}$ represent
+$gk(n-1)$ modulo three. With
+\[
+ h=kg^2,\quad \alpha=2\pi^2/9,\quad
+ \gamma=\frac{3w^2-b^2}{6(3w^2+b^2)}\in[1/12,1/6),\quad
+ x=g\gamma-j/3,
+\]
+put $\ell(q,x)=\log\Theta(q,x)$. Using the curvature identity above,
+$b^2/V=9(1-6\gamma)$, and $q=e^{-\alpha h}$, the limiting coefficient
+for the equality-only covariance is
+\begin{equation}\label{eq:phase-coeff}
+ \mathcal A=\lim n^2c_D(E)=\frac4{81k}
+ \left[9(1-6\gamma)+h\ell_{xx}(e^{-\alpha h},x)\right].
+\end{equation}
+The limit is along each fixed residue class in the companion's period.
+It is useful to extend the function of $\gamma$ to the closed interval
+$I=[1/12,1/6]$ for analytic comparison; the right endpoint is not a
+permitted primitive nonbalanced score. For fixed $g,k,j$ define
+\[
+ Q_{g,k,j}(u)=-h\ell_{xx}(e^{-\alpha h},gu-j/3)-9(1-6u),
+ \qquad u\in I.
+\]
+Thus $\mathcal A$ has the opposite sign to $Q_{g,k,j}(\gamma)$.
+
+\begin{theorem}[Score-dependent phase thresholds]\label{thm:phase-threshold}
+If $h\ge2$, the leading covariance coefficient is classified as follows.
+\begin{itemize}
+\item[$\bullet$] If $g-2j\equiv0,1,5\pmod6$, there is exactly one critical value
+$\gamma_{g,k,j}\in(1/12,1/6)$, characterized by $Q_{g,k,j}(\gamma_{g,k,j})=0$.
+The coefficient is positive below it, zero at it, and negative above it.
+\item[$\bullet$] If $g-2j\equiv2,3,4\pmod6$, the coefficient is strictly positive
+throughout the interval.
+\end{itemize}
+If $h=1$ (hence $g=k=1$), the coefficient for $j=0$ is always negative,
+for $j=1$ it passes from positive to negative at one unique interior
+critical value, and for $j=2$ it is always positive.
+Only phase classes feasible for a given $b,k$ are used in the league.
+Whenever the coefficient is nonzero, its sign is the eventual sign
+of the covariance in that class. No sign at the next order is asserted
+when the coefficient is zero.
+\end{theorem}
+
+\begin{proof}
+The classical Jacobi product (DLMF~\cite{dlmfTheta}) gives, for real
+$x$ and $0<q<1$,
+\[
+ -\ell_{xx}(q,x)=8\pi^2\sum_{i\ge1}F(a_i,C),\quad
+ F(a,C)=\frac{a[(1+a^2)C+2a]}{(1+2aC+a^2)^2},
+ \quad a_i=q^{2i-1},\quad C=\cos(2\pi x).
+\]
+We have $q=e^{-\alpha h}<8^{-h}$ by $\alpha>\log8$. The series
+and its real-variable derivatives used here converge uniformly and
+absolutely, since the denominators are bounded away from zero and the
+terms and first derivatives are $O(a_i)$. Consequently
+\[
+ F_C(a,C)=\frac{a[1-6a^2+a^4-2a(1+a^2)C]}{(1+2aC+a^2)^3}>0
+ \qquad(0<a\le1/8,\ -1\le C\le1).
+\]
+For the strict inequality, bound the negative terms by
+$6/64+(1/4)(1+1/64)<1$. In addition,
+$F_C\le a(1+a^2)(1+a)^2/(1-a)^6$.
+For $h\ge2$, use $q\le1/64$, $\pi^3<32$,
+$\sum_i a_i=q/(1-q^2)$, and the rational inequality
+$(1+q^2)(1+q)/(1-q)^7<5/4$ at this range of $q$, to obtain
+\[
+ |Q'_{g,k,j}(u)-54|\le16\pi^3ghq\frac{(1+q^2)(1+q)}{(1-q)^7}
+ <640\frac{gh}{8^h}\le640\frac{h^2}{8^h}\le40<54.
+\]
+Here $g\le h$, and $h^2/8^h$ decreases for integers $h\ge2$.
+Thus $Q$ strictly increases. The same product gives
+$|\ell_{xx}|\le8\pi^2q(1+q)/(1-q)^5<100q$ for $q\le1/64$
+(using $\pi^2<10$ and $(1+1/64)/(1-1/64)^5<5/4$), so
+\[
+ Q(1/12)<100h/8^h-9/2\le25/8-9/2<0.
+\]
+At $u=1/6$, the cosine is $\cos[\pi(g-2j)/3]$. In the first
+case of the theorem it is at least $1/2$, making every $F>0$;
+therefore $Q(1/6)>0$. In the second case it is at most $-1/2$,
+so each numerator bracket is at most $-1/2+1/4<0$ and
+$Q(1/6)<0$. Continuity and strict increase establish both assertions.
+
+For $h=1$, $j=2$ gives phase $u+1/3$ modulo one, hence $C\le-\sqrt3/2$
+and all $F<0$. For $j=1$, the phase increases from $-1/4$ to $-1/6$,
+so the cosine increases from zero to $1/2$; $F_C>0$ and
+$Q$ strictly increases. At its left endpoint
+$-\ell_{xx}\le16\pi^2q^2/(1-q^4)<(160/64)/(1-1/4096)<9/2$,
+so $Q<0$, whereas at the right endpoint $Q>0$.
+For $j=0$, $C\ge1/2$ gives the sharper bound $F_C\le a/(1+a)^3$:
+the bracket in the numerator is at most one and the denominator
+is at least $(1+a)^3$. As $q/(1+q)^3$ increases up to $q=1/8$,
+\[
+ |Q'-54|<512\left(\frac{q}{(1+q)^3}+\frac{q^3}{1-q^2}\right)
+ \le512(64/729+1/504)<54.
+\]
+Thus $Q$ increases. At the left endpoint $C=\sqrt3/2>6/7$ and
+$q>1/10$, since $\alpha<20/9<\log10$; the latter inequality follows
+from the first five terms of the positive series
+$2\sum_{m\ge0}(9/11)^{2m+1}/(2m+1)$. The first curvature term alone gives
+\[
+ -\ell_{xx}>72(1/10)(6/7+1/5)/(9/8)^4>9/2.
+\]
+Therefore $Q(1/12)>0$, finishing the exceptional cases.
+\end{proof}
+
+The separators above are defined by uniquely determined scalar zeros,
+not by a claimed radical closed form. Strictly away from a separator,
+comparisons can be certified by intervals for the geometric product
+series. No claim is made that a separator cannot be attained by a rational
+primitive score ratio; at such an equality only the zero leading
+coefficient has been identified.
+
+\subsection{A single worst class and the sharp leg threshold}
+\begin{theorem}[Minimal all-class positivity threshold]\label{thm:all-phase-leg-threshold}
+For every fixed primitive nonbalanced score and integer $k$, the
+smallest leading coefficient in \eqref{eq:phase-coeff} among the
+residue classes occurs precisely at $g=1,j=0$ (a phase always
+available at $n\equiv1\pmod{\operatorname{lcm}(3,b)}$).
+Define the real-variable function
+\[
+ H_\gamma(t)=-t\ell_{xx}(e^{-\alpha t},\gamma),\qquad t\ge1.
+\]
+There is a unique $t_*>1$ satisfying $H_\gamma(t_*)=9(1-6\gamma)$,
+and the least integer with strictly positive leading coefficients
+in every class is $K_* = \lfloor t_*\rfloor+1$. All larger integer
+leg counts have this strict positivity. At an integer $k=t_*$,
+the worst class has zero leading coefficient and all other phase
+classes have positive coefficients, with no claim about the
+actual eventual sign in the zero class.
+\end{theorem}
+\begin{proof}
+At $g=1$, phase $\gamma$ lies uniquely closest to an integer of the
+three possible shifts, since $1/12\le\gamma<1/6$. Its cosine is largest,
+so $F_C>0$ makes $-\ell_{xx}$ largest. At $g\ge2$, write
+$q=e^{-\alpha k}<1/8$. We have $q^{g^2}<1/4096$ and
+\[
+ g^2|\ell_{xx}(q^{g^2},x)|<100g^2q^{g^2}\le100q/128
+\]
+using $g^2q^{g^2-1}\le4/8^3=1/128$ (the sequence $r/8^{r-1}$
+decreases for integers $r\ge4$). The first curvature term at
+$g=1,x=\gamma$ gives $-\ell_{xx}(q,\gamma)>72q(1/2)/(9/8)^4>100q/128$.
+Hence every $g\ge2$ gives a strictly larger coefficient.
+In \eqref{eq:phase-coeff} the worst coefficient is positive precisely
+when $H_\gamma(k)<9(1-6\gamma)$.
+
+To prove the root characterization, extend $t$ only as a real theta
+parameter, not a number of league fixtures. With fixed
+$C=\cos(2\pi\gamma)\ge1/2$, write $F=aN/D^2$ with
+$N=(1+a^2)C+2a$, $D=1+2aC+a^2$. Since $N'>0$, $D\ge1+a$,
+and $D'=2(C+a)\le2(1+a)$, we have
+\[
+ \frac{d\log F}{d\log a}=1+aN'/N-2aD'/D\ge1-4a\ge1/2.
+\]
+For $a=e^{-\alpha t(2i-1)}\le1/8$, each positive summand
+$tF(a,C)$ has logarithmic derivative at most
+$1/t-\alpha(2i-1)/2<0$ ($\pi^2>9$). The positive convergent
+sum $H_\gamma(t)$ therefore strictly decreases; its limit is zero
+by the uniform product bound. By Theorem~\ref{thm:phase-threshold},
+$H_\gamma(1)>9(1-6\gamma)>0$. Continuity gives the unique root,
+and strict inequality gives the displayed least integer.
+\end{proof}
+
+\begin{theorem}[Near-balanced growth of the critical leg count]
+\label{thm:near-balance-leg}
+As $z=w/b\to\infty$ through primitive nonbalanced score parameters,
+\[
+ \boxed{t_*(z)=\frac9{2\pi^2}
+ \bigl(2\log z+\log\log z+\log6\bigr)+o(1).}
+\]
+In particular $K_*(z)$ diverges, and no universal fixed integer leg
+count gives strictly positive leading coefficients for all such
+scoring systems. For any fixed $k$, sufficiently near balance the
+worst class has a strictly negative coefficient. These statements
+compare thresholds between models; they do not make the $n$ limit
+uniform in the parameters.
+\end{theorem}
+\begin{proof}
+As $z\to\infty$, $\gamma\to1/6$ and
+$9(1-6\gamma)=18/(3z^2+1)\sim6/z^2$.
+Each fixed $t$ has a positive limiting $H_\gamma(t)$ at $\gamma=1/6$
+(each product term is positive), so $t_*\to\infty$.
+Writing $q=e^{-\alpha t}$, $F(a,C)=aC+O(a^2)$ uniformly in $C$,
+and $\sum_{i\ge2}q^{2i-1}=O(q^3)$, gives
+\[
+ H_\gamma(t)=8\pi^2t[q\cos(2\pi\gamma)+O(q^2)]
+ =4\pi^2t e^{-\alpha t}(1+o(1))
+\]
+as $t\to\infty$, $\gamma\to1/6$. At $t=t_*$ the root identity implies
+\[
+ \alpha t_*-\log t_*=2\log z+\log(2\pi^2/3)+o(1).
+\]
+First $t_*\sim(2/\alpha)\log z$, since $\log t_*=o(t_*)$.
+Then $\log t_*=\log\log z+\log(2/\alpha)+o(1)$; substitution and
+$(2\pi^2/3)(2/\alpha)=6$ prove the expansion.
+\end{proof}
+The classification and sharp threshold are consequences of the
+companion's established weighted common-score and covariance limits,
+together with the classical theta product. Neither the Jacobi product
+nor discrete-normal moment identities are asserted as new. The results
+are for fixed nonbalanced scores and fixed $k$, conditional only on
+score equality; they do not predict actual football outcomes, extend
+to balanced scoring, or assert effective finite-team sign bounds.

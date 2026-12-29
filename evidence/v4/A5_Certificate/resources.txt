@@ -1,0 +1,7 @@
+{
+  "wall_seconds": 57.809,
+  "child_user_seconds": 50.615873,
+  "child_system_seconds": 7.017711,
+  "max_child_rss_kib": 1456700,
+  "returncode": 0
+}

@@ -1,0 +1,15 @@
+P 26 exact axis fixed population 1 other columns/combined 1 1 1 PASS
+P 27 exact axis fixed population 2218752 other columns/combined 32 46 32 PASS
+P 28 exact axis fixed population 10424627929872 other columns/combined 16 23 23 PASS
+P 29 exact axis fixed population 1258823739795840 other columns/combined 1 22 22 PASS
+P 30 exact axis fixed population 8201598822574560 other columns/combined 18 25 39 PASS
+P 31 exact axis fixed population 28733035862498816 other columns/combined 23 16 2 PASS
+P 32 exact axis fixed population 85597721025668608 other columns/combined 15 29 43 PASS
+P 33 exact axis fixed population 222511660841344128 other columns/combined 44 2 9 PASS
+P 34 exact axis fixed population 438928140250181632 other columns/combined 22 43 22 PASS
+P 35 exact axis fixed population 661613290246195200 other columns/combined 4 46 32 PASS
+P 36 exact axis fixed population 736115904967863296 other columns/combined 16 44 16 PASS
+P 37 exact axis fixed population 470016061483032576 other columns/combined 22 1 8 PASS
+P 38 exact axis fixed population 19381237944680448 other columns/combined 32 32 32 PASS
+P 39 exact axis fixed population 7191770300416 other columns/combined 9 9 37 PASS
+independent 14-bin n14 mod49 = 24 integer score DP memo CacheInfo(hits=2470024, misses=62156, maxsize=None, currsize=62156)

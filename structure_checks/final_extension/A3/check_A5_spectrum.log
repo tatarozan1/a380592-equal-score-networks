@@ -1,0 +1,10 @@
+n 4 k 1 scoring (2, 1, 0) P None N 15 cross 0 spectrum PASS
+balanced conditional net -1/2 PASS
+n 4 k 1 scoring (2, 1, 0) P 3 N 15 cross 0 spectrum PASS
+balanced conditional net -1/2 PASS
+n 4 k 2 scoring (3, 1, 0) P None N 1083 cross 0 spectrum PASS
+n 4 k 2 scoring (3, 1, 0) P 6 N 1 cross 0 spectrum PASS
+n 4 k 2 scoring (3, 1, 0) P 7 N 108 cross 0 spectrum PASS
+n 4 k 2 scoring (3, 1, 0) P 8 N 822 cross 0 spectrum PASS
+n 4 k 2 scoring (3, 1, 0) P 9 N 152 cross 0 spectrum PASS
+n5 constructed legal orbit: nonzero cross compensation 1/40, conditional net 1/20 PASS

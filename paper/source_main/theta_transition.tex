@@ -1,0 +1,144 @@
+\section{From local draw dependence to theta curvature}
+\label{sec:theta-sign}
+Here we condition on the event $E$ that all team scores are equal,
+without prescribing the common score. This distinction from
+Section~\ref{sec:network-transition} is essential. Fix primitive
+integers $w>2d\ge0$, put $b=w-2d$, and fix $k$. The reflected
+nonbalanced case $0<d<w<2d$ is equivalent by $d\mapsto w-d$;
+draw indicators are unchanged. The balanced case is not included.
+Use
+\[
+ g=\gcd(n,b),\quad V=\frac{3w^2+b^2}{18},\quad
+ \gamma=\frac{3w^2-b^2}{6(3w^2+b^2)},\quad
+ s=\frac{kg^2}{9},\quad x=g\left(\gamma-\frac{k(n-1)}3\right).
+\]
+Set $q_g=e^{-2\pi^2s}$ and
+$\Theta(q,x)=\sum_{j\in\mathbb Z}q^{j^2}e^{2\pi ijx}$.
+The companion's Theorems 6, 10 and 12 establish, respectively,
+the weighted local limit for the common score, the scalar
+periodicity and separation between distinct $g$ values, and
+the finite-pattern covariance expansion. We use these
+analytic results here, rather than claiming a separate independent
+proof of their premises.
+
+\begin{theorem}[Exact collision classes of the leading constants]
+For fixed primitive nonbalanced scoring and fixed $k$, the
+positive scalar leading constants in the companion's normalized
+equal-score count coincide for two team-count classes exactly
+when their $g$ values agree and either $3\mid gk$ or their
+classes modulo $3$ agree. Their number of distinct values is
+\[
+ \begin{cases}
+ \tau_0(b), &3\mid k,\\
+ 3\tau_0(b), &3\nmid k,\ 3\nmid b,\\
+ \tau_0(b)+\tau_0(b/3^{v_3(b)}), &3\nmid k,\ 3\mid b,
+ \end{cases}
+\]
+where $\tau_0$ counts positive divisors.
+The centered limiting score distributions have the same collision
+classes.
+\end{theorem}
+\begin{proof}
+The scalar constants have form $gK\Theta(q_g,x)$ with fixed $K>0$.
+The companion proves $|g\Theta-g|\le2/7$ and strict decrease of
+$\Theta(q_g,x)$ with distance to the nearest integer.
+Different $g$ cannot coincide. At fixed $g$, if $3\nmid gk$,
+equal values for distinct phases require $6g\gamma\in\mathbb Z$.
+This is impossible: write $w=\delta w'$, $b=\delta b'$ with
+$\delta=\gcd(w,b)\in\{1,2\}$ and $\gcd(w',b')=1$.
+Integrality would require $S=3(w')^2+(b')^2$ to divide
+$2g(b')^2$. Since $g\mid\delta b'$, every prime divisor of
+$S$ is $2$ or $3$. If $w',b'$ have opposite parity $S$ is odd;
+otherwise $S\equiv4\pmod8$, so $v_2(S)\le2$. If $3\mid S$,
+then $3\mid b'$ and $3\nmid w'$, giving $v_3(S)=1$.
+Thus $S\mid12$. For $d>0$, $w'>b'\ge1$ implies $S\ge13$;
+for $d=0$, primitivity gives $w=b=g=1$ and $6g\gamma=1/2$.
+Both contradict integrality.
+
+If $3\mid k$, each $g\mid b$ gives one phase. If
+$3\nmid b k$, each gives three phases by the Chinese remainder
+theorem. Otherwise each divisor divisible by $3$ gives one
+phase and each remaining divisor gives two (classes $\pm g$ mod $b$).
+This proves the count. The centered limiting score, divided by
+$b$, has support $(1/g)\mathbb Z-k(n-1)/3$ with strictly positive
+discrete Gaussian weights. Its spacing determines $g$, its shift
+determines the remaining phase, and on equal supports the
+weights agree. This proves the last assertion.
+\end{proof}
+
+\begin{theorem}[Disjoint-draw curvature identity]
+Let $c_D(E)$ be the covariance of draw indicators for two fixtures
+on four different clubs. Along each fixed residue class in the
+companion's period, the limiting coefficient is
+\[
+ \boxed{\lim n^2c_D(E)=\frac4{81}
+ \left[\frac{b^2}{kV}+g^2\partial_x^2\log\Theta(q_g,x)\right].}
+\]
+For ordinary $3,1,0$ scoring, the eventual signs are:
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Fixed fixture slots $k$ & $n\equiv0$ & $n\equiv1$ & $n\equiv2$ (mod $3$)\\\midrule
+$1$ & $+$ & $-$ & $-$\\
+$2$ & $-$ & $-$ & $+$\\
+$k\ge3$ & $+$ & $+$ & $+$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Write $T$ for total draws, $P$ for the common score, and
+$M=k n(n-1)/2$. The exact scoring identity gives
+$T=(wM-nP)/b$. By exchangeability, for a specified draw indicator
+$X_e$,
+\[
+ \frac{\Var(T)}M=\Var(X_e)+(k-1)c_B+
+ 2k(n-2)c_A+\frac{k(n-2)(n-3)}2 c_D .
+\]
+The companion's finite-pattern theorem gives
+$n c_A\to-b^2/(81kV)$, $c_B\to0$ if present,
+and $\Var(X_e)\to2/9$. Its weighted local limit yields
+$\Var(P)\to V_P$ along the class, hence
+$\Var(T)/M\to2V_P/(kb^2)$. Solving for the limit,
+\[
+ \lim n^2c_D=\frac{4V_P}{k^2 b^2}-\frac4{9k}+
+ \frac{4b^2}{81kV}.
+\]
+On writing $J$ for a discrete normal with weights proportional to
+$\exp(-(j+x)^2/(2s))$, the companion's limit gives
+$V_P=(b/g)^2\Var(J)$. Poisson summation for the Gaussian gives
+partition function $\sqrt{2\pi s}\Theta(q_g,x)$.
+Twice differentiating the absolutely convergent sums yields
+$\Var(J)=s+s^2\partial_x^2\log\Theta$. Substitution proves
+the identity.
+
+For $w=3,d=1$ we have $g=b=1$, $\gamma=13/84$, $V=14/9$;
+the bracket becomes $9/(14k)+(\log\Theta)''$.
+The classical Jacobi product (see DLMF~\cite{dlmfTheta}) gives
+\[
+ (\log\Theta)''=-8\pi^2\sum_{j\ge1}
+ \frac{a_j[(1+a_j^2)\cos(2\pi x)+2a_j]}
+ {(1+2a_j\cos(2\pi x)+a_j^2)^2},\qquad
+ a_j=q_g^{2j-1}.
+\]
+At $k=1$, $1/16<q_g<1/8$. For $n\equiv1,2$, the phases
+$\gamma,\gamma-1/3$ have cosine greater than $1/4$.
+All summands are negative, and the first has magnitude greater
+than $(8/9)^3>9/14$ using $\pi^2>9$ and
+$(1+q_g)^4<(9/8)^4$. For $n\equiv0$ the phase
+$\gamma+1/3=41/84$ has cosine less than $-1/2$, so every
+summand is positive. For $k=2$ the companion's rational sign
+certificate gives the three signs shown. For $k\ge3$,
+$q_g<8^{-k}\le1/512$ and the product gives
+\[
+ |(\log\Theta)''|\le8\pi^2 q_g\frac{1+q_g}{(1-q_g)^5}
+ <84q_g,\qquad 84k/8^k\le63/128<9/14 .
+\]
+Thus the bracket is positive in all phases. All limits are at
+fixed $k,w,d$; there is no asserted effective finite-$n$ sign
+threshold for this equality-only mixture.
+\end{proof}
+These model-specific consequences use the classical theta
+function and discrete Gaussian moment framework, not a claim
+of novelty for either. They explain why the periodic sign
+oscillation disappears for three or more fixed fixture slots
+in ordinary scoring: the oscillatory curvature shrinks
+exponentially in $k$, the positive baseline only algebraically.

@@ -1,0 +1,873 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black,pdftitle={Quantitative lattice asymptotics and exact equal-score league enumeration},pdfauthor={Ozan TATAR (project organizer)},pdfsubject={Technical companion on quantitative lattice asymptotics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\E}{E}
+\newcommand{\A}{a(n)}
+\title{\textbf{Equal-score league enumeration}\\[4pt]
+\large Exact enumeration, quantitative lattice asymptotics, and scoring generalizations}
+\author{Ozan TATAR --- Research Project Lead}
+\date{December 2026 \quad--\quad Unrefereed technical companion}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a full periodic asymptotic for equal-score labeled double
+round-robin leagues with 3--1--0 scoring:
+\[
+ a(n)\sim\frac{C_{n\bmod3}\,3^{n(n-1)}}{\sqrt n\,(2\pi(28n-2)/9)^{(n-1)/2}}.
+\]
+For fixed primitive integer scoring and fixed labeled leg counts, we prove a
+Gaussian-weighted absolute local limit and identify the minimal period
+of the scalar leading constant in the nonbalanced model; a relative
+local estimate holds on compact interior tilt intervals. We give an exact
+finite existence criterion via individual records and all cuts, and an
+arithmetic necessary-and-sufficient support test for positive coprime
+nonbalanced scores beyond an explicit sufficient threshold, retaining the
+individual-record convex-hull condition.
+For the original model, the covariance of draws in two disjoint fixtures,
+conditional only on score equality, is eventually negative for
+$n\equiv0,1\pmod3$ and positive for $n\equiv2\pmod3$.
+Three explicit signed corrections give remainder $O(n^{-4})$ on the normalized scale $a(n)/(3^M G_n)$;
+the all-fixed-orders expansion is constructive. Two full character
+computations with distinct implementations, grids and prime families
+agree on the exact 60-digit count at $n=13$; all twelve score strata at
+$n=12$ are determined. Selected finite algebra and conditional CRT
+statements are machine-checked in Lean, not the full analytic proof
+or large production residues. This AI-assisted technical companion preserves the detailed mathematical
+proofs. It has not undergone human peer review.
+\end{abstract}
+\section{Model and exact counts}
+Let $n$ distinct teams play two distinct fixtures per unordered pair, giving
+$M=n(n-1)$ matches. A match has three possible outcomes, with point pairs
+$(3,0),(1,1),(0,3)$. Goal scores are not distinguished.
+For common score $P$ let $A_n(P)$ be the number of schedules finishing at
+that score. Since each match awards either two or three points,
+\[
+ a(n)=\sum_{P=2(n-1)}^{3(n-1)} A_n(P),\qquad a(1)=1.
+\]
+The sequence was studied in a 2025 preprint by Jehn, Habermann and Lavrov
+\cite{jehn}; the accessible OEIS record \cite{oeis} listed terms through
+$n=8$. We use the latter as a regression reference rather than as evidence
+that later terms have never been computed. The values reported publicly by
+Mete \"{O}zg\"{u}r Polat for $n=9,10$ are also reproduced exactly \cite{polat}.
+Matching values through twelve were documented by Yusuf Ersoy~\cite{numErsoy}, and a
+separate team-elimination method by Eray Zeki Sah~\cite{numSah} reports matching
+values through fourteen. See the companion research note for the dated
+external numerical comparison and citations. We claim no numerical priority.
+\begin{center}
+\small
+\begin{tabular}{r l}
+\toprule
+Teams & Exact count \\
+\midrule
+9 & \texttt{6939097800033895442470737} \\
+10 & \texttt{121040215950296718995771508111153} \\
+11 & \texttt{16892685077134956432626821285067206614729} \\
+12 & \texttt{22118931088839191026886066750466929317175259380715} \\
+13 & \texttt{246478335656030570227917943621370868718143697123978627108521} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Mathematical contribution map.}
+The numerical work supports, but is not an input to, the analytic proofs.
+Historical computational provenance is in Section~\ref{sec:provenance};
+the current computations and their verification boundary are in
+Sections~\ref{sec:v4exact} and~\ref{sec:certificate}.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+Result & Hypotheses / scope & Location / evidence \\\midrule
+Periodic equivalent and local law & Fixed primitive nonbalanced scores and $k$; reflection handles $w<2d$ & Thms.~\ref{thm:full}, \ref{thm:general}; analytic proof; balanced case Thm.~\ref{thm:balanced} \\
+Exact minimal scalar period & Same fixed parameters; $\mathcal C_n$ only & Thm.~\ref{thm:minperiod}; theta-series proof \\
+Finite score support & All cuts and feasible records at any $n$; arithmetic test at $n\ge N_0$, positive coprime $u,v$, $\Delta\ne0$ & Sec.~\ref{sec:support}, Thm.~\ref{thm:eventualsupport}; constructive proof and witnesses \\
+Fixed-fixture sign reversal & Original model; two disjoint fixtures; eventual along each class & Sec.~\ref{sec:fixtures}; moment theorem, rational signs \\
+Three corrections & Original model, fixed order; scale $a(n)/(3^M G_n)$ & Sec.~\ref{sec:secondorder}, Thm.~\ref{thm:allorders}; proof and two symbolic generators \\
+Interior deviations & General nonbalanced model, fixed compact tilt interval & Thm.~\ref{thm:ld}; relative uniform analytic proof \\
+Exact counts & Labeled original model; $n=12,13$ & Sec.~\ref{sec:v4exact}; full numerical paths, CRT and independent audits \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Scope and limitations}
+\noindent\fbox{\begin{minipage}{0.94\linewidth}
+\small
+The count is for labeled 3--1--0 match outcomes, not real match
+probabilities, goals or tie-breakers. The relative equivalent is an
+asymptotic theorem for integer $n\to\infty$, not an interpolation.
+Theorem~\ref{thm:general} proves Gaussian-weighted \emph{absolute} local error on the stated normalized scale; Theorem~\ref{thm:ld} supplies relative error only on fixed compact interior tilt intervals. Neither supplies an effective numerical error bar at a particular $n$. The exact algorithms use finite combinatorial sums;
+neither a polynomial-time solution nor an elementary closed form is claimed.
+The current $n=13$ computations use distinct code, grids and primes within the common Fourier framework; the two extra $L=37$ residues are not a third full reconstruction. Historical hybrid-stage checks are described in Section~\ref{sec:provenance}. Lean verifies specified exact-filter foundations and conditional CRT uniqueness, not the large residue computations, the sharper $n=13$ bound premise, or analytic theorems. The research was directed and coordinated by Ozan TATAR,
+with substantial AI assistance; internal checks are not outside human peer review, publication, or priority determination. The accompanying selected evidence tree and research note describe
+reproducibility and the limits of historical computation checks.
+The raw development record is not part of this selected release.
+\end{minipage}}
+
+\section{Exact algorithms}
+For each pair use the weighted polynomial
+\[
+ F_n(x_1,\ldots,x_n)=\prod_{i<j}(x_i^3+x_ix_j+x_j^3)^2,
+ \qquad A_n(P)=[x_1^P\cdots x_n^P]F_n.
+\]
+The six possible points for the two fixtures (also used by Jehn et al. \cite{jehn}) have weights
+\[
+ (6,0):1,\ (4,1):2,\ (3,3):2,\ (2,2):1,\ (1,4):2,\ (0,6):1.
+\]
+A remaining-score vector $\mathbf r$ determines the coefficient for the
+unplayed complete subleague. Choose one specific pivot team, enumerate the
+outcomes of its remaining two-fixture pairs, subtract the opponents' points,
+and recursively compute the smaller subleague. Group equal opponent
+requirements: assigning $c$ equal-requirement opponents to pair types with
+multiplicities $m_j$ costs the exact weight
+\[
+ \frac{c!}{\prod_j m_j!}\prod_j w_j^{m_j}.
+\]
+No additional pivot multiplicity is included. Permutation symmetry permits
+the remaining requirements to be sorted or stored as a histogram, but
+the multinomial and fixture weights preserve the labeled count. This proves
+the recurrence by partitioning schedules according to their pivot outcomes.
+The terminal one-team coefficient is one exactly when its remaining score
+is zero. With $m$ teams the number of sorted candidate keys is at most
+$\binom{7m-6}{m}$, versus separately traversing all $3^{m(m-1)}$ fixtures.
+\paragraph{Safe pruning.}
+For $m$ remaining teams the remaining draw count is
+$D=3m(m-1)-\sum r_i$. It must lie between zero and $m(m-1)$.
+For each team its number $b_i$ of draws is congruent to $r_i$ modulo three
+and satisfies $0\le b_i\le\min(r_i,\lfloor(6(m-1)-r_i)/2\rfloor)$.
+The feasible individual ranges must contain $\sum b_i=2D$.
+Moreover the lowest $s$ remaining requirements sum to at least $2s(s-1)$
+because of their own internal fixtures. Each test excludes impossible states
+only. Values are computed using exact integers, with explicit width and
+overflow checks.
+\subsection{A constant-term identity and a constrained matching bijection}
+The score-equality condition can also be expressed without specifying a
+common score. With $z=\prod_{i<n}x_i$, one has the single constant-term
+formula
+\[
+ a(n)=\operatorname{CT}_{x_1,\ldots,x_{n-1}}
+     F_n(x_1,\ldots,x_{n-1},z^{-1}).
+\]
+Equivalently, taking a draw as baseline on each fixture,
+\[
+ F_n=\left(\prod_i x_i^{2(n-1)}\right)
+       \prod_{i<j}(1+x_i^2/x_j+x_j^2/x_i)^2.
+\]
+A decisive fixture adds two points relative to the baseline for its winner
+and subtracts one for its loser. Thus a schedule of decisive arcs, directed
+from loser to winner, is feasible at common excess $R$ precisely when
+$2\operatorname{indeg}(i)-\operatorname{outdeg}(i)=R$ for all $i$.
+In particular there are exactly $nR$ decisive arcs. This weighted balance
+is not the ordinary Eulerian balance unless additional constraints are
+introduced.
+
+There is a direct decomposition into constrained matchings. Fix the
+labeled set of draw fixtures, let $d_i$ be the draw degree and $G$ the
+remaining loopless multigraph of decisive fixtures. At target $P$ the
+required number of wins of vertex $i$ is $w_i=(P-d_i)/3$. Reject
+nonintegral vectors, any $w_i<0$ or $w_i>\deg_G(i)$, and any vector
+with $\sum_i w_i\ne|E(G)|$. Make a bipartite graph with one node
+per decisive labeled fixture on the left and $w_i$ distinct copies of
+each team on the right. Each left node is adjacent to the copies of its
+two endpoints. A perfect matching assigns a unique winner to every
+decisive fixture. Conversely, any orientation with these prescribed
+win counts has exactly $\prod_i w_i!$ matching preimages. Therefore for
+that draw graph the count is the permanent of this bipartite incidence
+matrix divided by $\prod_i w_i!$. Summing over draw graphs and $P$ is an
+exact bijective decomposition. It does not imply a polynomial-time
+algorithm for the permanent.
+
+\section{Independent finite-field projection}
+Let $L=4n-1$, and let $\omega$ be a primitive $L$th root in a prime field
+with $L\mid(p-1)$. Average $F_n(\omega^{t_1},\ldots,\omega^{t_n})$ over
+$\sum_i t_i\equiv0\pmod L$. A monomial survives precisely when all its
+exponents are congruent modulo $L$.
+\begin{lemma}
+For a valid score vector, congruence of all entries modulo $4n-1$ implies
+that all scores are equal as integers.
+\end{lemma}
+\begin{proof}
+Scores lie in $[0,6(n-1)]$ and $2L>6(n-1)$, so a nonequal congruent vector
+has two levels separated by $L$. Let $h$ teams finish at the upper level and
+$\ell=n-h$ at the lower. Internal upper-group fixtures award at most
+$3h(h-1)$ points in total, and the fixtures against the lower group contribute
+at most $6h\ell$ to the upper group. The lower group earns at least
+$2\ell(\ell-1)$ from its internal fixtures. Thus the difference between
+group means is at most $3(h-1)+6\ell-2(\ell-1)=4n-h-1<L$,
+a contradiction.
+\end{proof}
+The sum is symmetric in phase labels. It can be evaluated over nondecreasing
+$t_i$ using the orbit weight $n!/\prod c_j!$. The number of multisets is
+bounded by $\binom{L+n-1}{n}$; the sum-zero condition further reduces it.
+Evaluate in several distinct prime fields and recover the unique integer
+by the Chinese remainder theorem once the product of the primes exceeds
+$3^M$. At $n=11$, six prime fields and 1,772,645,420 phase multisets give
+exactly the count in Section 1; this is independent of the integer recurrence.
+Roots-of-unity methods themselves, including symmetric evaluation, finite fields, CRT and correction of aliasing, are classical \cite[Lemma 1.3]{mckay1983}; see also \cite{mckay}.
+\subsection{A smaller grid using a second cyclic projection}
+The score-gap condition permits a second exact projection. Let
+$L=3n-2$, choose $r\mid n$, let $\zeta$ have order $rL$, and put
+$w=\zeta^r$. Define the normalized average
+\[
+ T_{r,L}=\frac1{rL^{n-1}}\sum_{j=0}^{r-1}
+ \sum_{\substack{0\le t_i<L\\\sum_i t_i\equiv-(n/r)j\ (\mathrm{mod}\ L)}}
+ F_n(\zeta^j w^{t_1},\ldots,\zeta^j w^{t_n}).
+\]
+In a field containing these roots with characteristic prime to $rL$,
+orthogonality gives a surviving monomial only when
+$s_i\equiv s_n\pmod L$ for all $i$. The inner sum supplies the phase
+$w^{-(n/r)j s_n}$, and averaging $j$ additionally imposes
+$r\mid (\sum_i s_i-ns_n)/L$. Since $2L>6(n-1)$, a false surviving
+profile must have exactly two levels, with $1\le h<n$ upper scores.
+The quotient in the extra condition is $h$ or $h-n$, depending
+on whether $s_n$ is at the lower or upper level; since $r\mid n$,
+the extra condition is simply $r\mid h$. For $r=n$ this is impossible,
+so $T_{n,3n-2}=a(n)$ exactly, in every such field.
+
+Symmetry still permits phase multisets. The exponential base of the
+multiset upper bound changes from $5^5/4^4$ at $L\sim4n$ to
+$4^4/3^3$ at $L\sim3n$; the extra $n$ twists cost a polynomial factor.
+A smaller divisor $r$ can also be used if the remaining two-level
+profile weights are computed exactly and subtracted.
+At $n=12$, $L=34$ and $r=2$, the even upper-group sizes $2,4,6,8,10$
+are the only aliases. The sum of their exact correction weights over
+40 budget terms is
+\[\texttt{2585750914580570845644506274552290018328}.\]
+The two projected sums give the alias-inclusive integer
+\[\texttt{22118931091424941941466637596111435591727549399043}.\]
+Subtracting the correction gives the $n=12$ value in Section 1.
+The main calculation covers 183 disjoint shards in each of the two twists,
+845,885,187 multisets per twist, with a verified coverage and weight manifest.
+A separately implemented 14-prime modular arithmetic kernel reproduces the
+full projected raw integer, using one joint traversal and the unit-shift
+identity for these parameters; it shares the verified correction terms,
+so the second computation is an independent raw arithmetic check rather
+than an entirely separate end-to-end mathematical algorithm.
+The final integer also passes the independently precomputed congruence
+$a(12)\equiv12675\pmod{13860}$. In the earlier hybrid stage seven of twelve individual score strata were fully computed by the integer recurrence, six by both integer implementations; the remaining strata were then incomplete. The subsequent interpolation in Section~\ref{sec:v4exact} reconstructs all twelve.
+
+Neither construction is sub-exponential in the strict sense, but both
+avoid the original $3^{\Theta(n^2)}$ fixture enumeration. Standard
+finite-field and alias-correction ideas have precedent
+\cite{mckay1983}; the displayed conditions use the special score range
+and the multiplicity of the upper class.
+\section{Arithmetic structure}
+\begin{theorem}
+For any prime $p$, any $q=p^k$ with $k\ge1$, and $0\le j\le q-1$,
+\[
+ A_q(2(q-1)+j)\equiv(-2)^j\pmod p.
+\]
+Consequently $a(q)\equiv0\pmod 3$ if $p=3$, and $a(q)\equiv1\pmod p$
+otherwise.
+\end{theorem}
+\begin{proof}
+Label teams by the elementary abelian group $(\mathbb Z/p)^k$ and translate
+all labels. The group acts on schedules at each fixed common score; all
+non-singleton orbits have size divisible by $p$. For a fixed schedule every
+ordered nonzero displacement is one orbit of fixtures. Either a draw gives
+each team two points within that orbit, or one of the two decisive outcomes
+gives each team three. Hence the fixed count is
+$\binom{q-1}{j}2^j\equiv(-2)^j\pmod p$, using
+$(1+x)^q\equiv1+x^q$. Summing gives $3^{q-1}$ modulo $p$.
+\end{proof}
+\begin{theorem}[Prime-power factor congruence]
+Let $q=p^k$ be a prime power, $n=qm$, and put
+$B_n(z)=\sum_{j=0}^{n-1}A_n(2(n-1)+j)z^j$.
+Then over $\mathbb F_p$,
+\[
+ B_{qm}(z)\equiv B_m(z^q)\left(1-(-2)^m z\right)^{q-1}.
+\]
+In particular $a(qm)\equiv0\pmod p$ if $(-2)^m\equiv1\pmod p$,
+and $a(qm)\equiv a(m)\pmod p$ otherwise.
+\end{theorem}
+\begin{proof}
+Divide the $n$ labeled teams into $m$ blocks of size $q$, and act by
+independent translations of the elementary abelian $p$-group on each block.
+Only fixed schedules count modulo $p$. For each block the internal
+displacement orbits contribute $(x_i^2+2x_i^3)^{q-1}$ to the per-team
+score variable. For a pair of distinct blocks the product group acts
+transitively on each of the two directions of ordered fixtures: the factor
+is $(x_i^{3q}+x_i^q x_j^q+x_j^{3q})^2$. Thus cross-block scores
+are exactly $q$ times those in the $m$-team model. For a common $P$,
+the internal score $d=2(q-1)+j$ is uniquely determined by $d\equiv P
+\pmod q$ with $0\le j<q$. Its coefficient for each block is
+$\binom{q-1}j2^j\equiv(-2)^j\pmod p$.
+Consequently $A_{qm}(P)\equiv(-2)^{jm}A_m((P-d)/q)\pmod p$,
+where an out-of-range coefficient is zero. The normalized excess score
+is $q((P-d)/q-2(m-1))+j$. Summing over these unique score representations
+gives the polynomial identity using
+$\binom{q-1}j\equiv(-1)^j\pmod p$. Evaluating at one and applying
+Frobenius proves the total congruence.
+\end{proof}
+
+\begin{theorem}
+For every $n$, $A_n(2(n-1))=1$ and every other $A_n(P)$ is even.
+In particular, $a(n)$ is odd.
+\end{theorem}
+\begin{proof}
+Swap the two fixtures' team-score outcomes independently for every pair.
+This is a $2$-group action, so modulo two only schedules in which the
+two outcomes agree survive. Their common score is twice a single-round-robin
+score $T$. Decompose $n$ into its distinct binary powers, and label each
+block by an elementary abelian $2$-group of that size. Independently translate
+each block. Any internal pair can be exchanged by a translation, forcing a
+draw in an invariant single-round schedule. Between two blocks the outcome
+is uniform by transitivity. Write $R=T-(n-1)\ge0$ relative to the all-draw
+baseline. Let $s$ denote the smallest block size. From this block,
+$R\equiv0\pmod{2s}$, since the other block sizes are multiples of $2s$.
+In any larger block all other contributions are multiples of $2s$ except
+a loss to the smallest block, which contributes $-s$. Such a loss is
+impossible. Hence the smallest block cannot win, giving $R\le0$;
+therefore $R=0$ and every fixture must be a draw by total points.
+The single fixed all-draw schedule proves the claim modulo two.
+\end{proof}
+\section{Asymptotic growth}
+\begin{theorem}\label{thm:sharp}
+As $n\to\infty$,
+\[
+ \boxed{\log a(n)=n(n-1)\log 3-\tfrac12n\log n+O(n).}
+\]
+\end{theorem}
+This is a second-order logarithmic asymptotic, not by itself an asymptotic
+equivalent with relative error tending to zero.
+\subsection{Upper bound}
+Choose every match outcome independently and uniformly; the desired
+probability is $a(n)/3^M$. Reveal team 1's fixtures, fixing the common
+candidate $T$, and then the previously unrevealed fixtures of team $i$
+for $i=2,\ldots,n-1$. At stage $i$ the remaining $2(n-i)$ point contributions
+are independent uniform variables on $\{0,1,3\}$. Their characteristic
+function is $\phi(t)=(1+e^{it}+e^{3it})/3$. Since
+$|\phi(t)|^2\le\exp[-2(1-\cos t)/9]$ and
+$1-\cos t\ge 2t^2/\pi^2$ for $|t|\le\pi$, inversion bounds any
+atom of the sum of $m$ variables by $3\sqrt\pi/(2\sqrt{2m})$.
+The conditional stage bounds multiply, and the last team's condition
+can only reduce probability. Thus
+\[
+ \Pr(\text{equal})\le
+ \min\left(1,\frac{(3\sqrt\pi/4)^{n-2}}{\sqrt{(n-2)!}}\right),
+\]
+which by Stirling gives the upper half of Theorem~\ref{thm:sharp}.
+\subsection{Lower bound: construct a feasible target}
+Let $N=n(n-1)/2$. Independently generate all second-leg results and call the
+points $S_i$. For the first leg, each edge is independently designated a
+draw with probability $1/3$, and a non-draw edge is later oriented uniformly.
+Partition teams into blocks of size 60--119 for large $n$. Reserve the
+within-block edges $H$ and first expose the draw indicators on the other
+edges $U$. Let $K_U$ be the number of exposed draws and $D_i^U$ their degrees.
+There are $O(n)$ reserved edges.
+
+With probability bounded away from zero, all coordinate deviations of
+$S_i,D_i^U$ from their means are $O(\sqrt{n\log n})$, and both sums of
+squared deviations are $O(n^2)$, by Hoeffding, a union bound and Markov.
+Also, with probability $1-o(1)$, the exposed non-draw graph $G_U$ has
+Cheeger constant at least $cn$: for every subset of size $k\le n/2$
+there are at least $k(n-k)-118k\ge nk/3$ available cross edges, each retained
+with probability $2/3$. A Chernoff bound $e^{-c'nk}$ summed over all subsets
+proves this assertion. Fix a simultaneous typical realization.
+
+Round $(3N+\sum_i S_i-K_U-|H|/3)/n$ to an integer $T$, so
+the required number $K_H=3N+\sum_i S_i-nT-K_U$ of reserved draws obeys
+$|K_H-|H|/3|\le n/2$. For each team we require a reserved draw degree
+$e_i\equiv T-S_i-D_i^U\pmod 3$.
+\begin{lemma}
+These residue requirements and exactly $K_H$ reserved draw edges
+can be realized by a simple graph in each block.
+\end{lemma}
+\begin{proof}
+In a block of size $m$, put $\mu=(m-1)/3$ and restrict each degree to
+$[a,b]=[\lfloor\mu\rfloor-5,\lceil\mu\rceil+5]$ in its required
+residue class. Its minimum allowed value is at most $\mu-3$ and its maximum
+at least $\mu+3$. The possible sums form a progression of step three;
+restrict to even sums, losing at most three at either end. The sum of
+these block progressions covers the required interval of width $2n$
+around $2|H|/3$ in the appropriate residue class modulo six. Indeed
+$2K_H\equiv\sum_i(T-S_i-D_i^U)\pmod 3$, and the selected degree sum and $2K_H$ are both even, so they
+have the same residue modulo six. For the selected degree sequence the Erd\H{o}s--Gallai inequalities
+hold: for $k\le a$ the right side is at least $k(m-1)$, and otherwise the
+right side minus $kb$ is at least
+$k^2-(a+b+1)k+ma\ge ma-(a+b+1)^2/4>0$ for $m\ge60$.
+Each even graphical sequence is realizable.
+\end{proof}
+Choose one such pattern. Its conditional probability is at least
+$3^{-|H|}=\exp(-O(n))$.
+Now the first-leg non-draw graph $G$ is a simple graph containing $G_U$.
+Let $D_i=D_i^U+e_i$, $r_i=n-1-D_i$, and
+$w_i=(T-S_i-D_i)/3$. These are integers. Target orientation imbalance
+$b_i=2w_i-r_i$ satisfies $\sum_i b_i=0$, $b_i\equiv r_i\pmod2$,
+$\max_i|b_i|=O(\sqrt{n\log n})$, and $\sum_i b_i^2=O(n^2)$.
+The latter follow from the typical events, bounded reserve degrees,
+and $T-8(n-1)/3=O(\sqrt n)$ by Cauchy--Schwarz.
+For every nontrivial cut $W$, $|\sum_{i\in W}b_i|<|\partial W|$
+by expansion. Integral max flow assigning each edge to one winning endpoint
+then realizes the target $w_i$; the required cut condition is
+$\sum_{i\in W}w_i\ge |E(G[W])|$, with the total equal to $|E(G)|$.
+\subsection{Orientation enumeration}
+We invoke the dense simple-graph orientation enumeration theorem of
+Isaev, Iyer and McKay \cite{isaev}, specifically Theorems 1, 4, 7 and
+Lemmas 2, 9. Here maximum degree $\Delta=\Theta(n)$,
+$h(G)=\Theta(n)$, and $\max|b_i|=O(\sqrt{n\log n})=o(n)$.
+The theorem's Bradley--Terry balance solution therefore has adjacent
+merit ratio $1+R$ with $R=O(\sqrt{\log n/n})$, meeting its asymptotic
+hypotheses. Let $L_0$ be the ordinary graph Laplacian and
+$\theta=L_0^+b$. Its spectral gap is $\Omega(n)$, so
+$\|\theta\|_2=O(1)$ and, from the row equations,
+$\|\theta\|_\infty=O(\sqrt{\log n/n})$.
+The independent edge probabilities $(1+\theta_i-\theta_j)/2$
+are valid and have expected imbalance $b$. Their entropy is at least
+$|E(G)|\log 2-O(b^T L_0^+ b)=|E(G)|\log 2-O(n)$.
+The Bradley--Terry law maximizes entropy under these mean constraints;
+its probability of any target orientation is $\exp(-H_{\rm BT})$.
+The cited enumeration estimate has weighted Laplacian
+$L\preceq L_0/2$, matrix $A=(\Delta/n)J+L$, and $|A|\le n^n$.
+The correction in its exponent is $O(1)$ by Lemma 2 for these parameters.
+It follows that the number of target orientations divided by
+$2^{|E(G)|}$ is at least $\exp[-(n/2)\log n-O(n)]$,
+uniformly in the typical realizations. Multiplying by the fixed positive
+probability of a typical realization and the reserve probability
+$\exp(-O(n))$ gives the lower half of Theorem~\ref{thm:sharp}.
+\section{An asymptotic equivalent and its three-periodic constant}
+The preceding proof determines the first two logarithmic orders using a
+known orientation theorem. Our direct calculation uses standard multidimensional Fourier and cumulant tools in the spirit of \cite{mckay,martingales,edgeworth}. We now derive a relative asymptotic directly
+from the score distribution; the proof below does not need that external
+enumeration theorem.
+\begin{theorem}\label{thm:full}
+Write $M=n(n-1)$, $\lambda_n=(28n-2)/9$, and $r=n\bmod 3$.
+Then, as $n\to\infty$,
+\[
+ \boxed{
+ a(n)\sim \frac{C_r\,3^M}{\sqrt n\,(2\pi\lambda_n)^{(n-1)/2}}}
+\]
+where
+\[
+ C_r=e^{-12181/65856}
+ \sum_{m\in\mathbb Z}e^{-4\pi^2m^2/9}
+ e^{2\pi i m(8(r-1)/3-13/84)}.
+\]
+All three constants are real and positive. Their approximate values are
+\[
+ C_0=0.84010927482,\quad C_1=0.84278677885,\quad
+ C_2=0.81050614925.
+\]
+\end{theorem}
+In particular, neither a fixed-dimensional Gaussian approximation alone
+nor keeping only the zero winding slice gives the correct relative
+equivalent. We prove the full localization and limit below.
+
+\subsection{Fourier representation and the quadratic form}
+For one match, with phases $a,b$, the characteristic function is
+$\phi(a,b)=(e^{3ia}+e^{i(a+b)}+e^{3ib})/3$.
+Put $F(t)=\prod_{i<j}\phi(t_i,t_j)^2$ and let
+$\mathcal T=\{t\in(\mathbb R/2\pi\mathbb Z)^n:\sum_i t_i=0\}$,
+with its probability Haar measure. Choosing the first $n-1$ phases uniformly
+and the last as their negative sum gives that Haar measure. Fourier inversion
+for the differences between team scores gives
+\[
+ \frac{a(n)}{3^M}=\int_{\mathcal T}F(t)\,d\mathrm{Haar}(t).
+\]
+The single-match point vector has mean $(4/3,4/3)$, variances $14/9$ and
+covariance $-13/9$. Thus the full score covariance has diagonal
+$28(n-1)/9$ and off diagonal $-26/9$.
+Its eigenvalue on the sum-zero hyperplane is $\lambda_n$, and on the
+constant direction is $\mu_n=2(n-1)/9$. The mean individual final score
+is $\eta_n=8(n-1)/3$.
+
+Writing $v=(a+b)/2$ and $d=(a-b)/2$, the centered match projection is
+uniform on $v/3+3d,-2v/3,v/3-3d$. Its cumulants are
+\begin{align*}
+ \kappa_2&=2v^2/9+6d^2,\\
+ \kappa_3&=-2v^3/27+6vd^2,\\
+ \kappa_4&=-2v^4/27-4v^2d^2-54d^4.
+\end{align*}
+The fourth cumulant is strictly negative off zero. The real part of
+$\log\phi$ is analytic and even near zero, with expansion
+$-\kappa_2/2+\kappa_4/24+O((|a|+|b|)^6)$.
+Consequently for some fixed $0<\delta<\pi/3$,
+\begin{equation}\label{eq:gauss-dom}
+ |\phi(a,b)|\le e^{-\kappa_2(a,b)/2},\qquad |a|,|b|\le\delta.
+\end{equation}
+
+\subsection{Relative-error localization}
+Take each torus phase in $[-\pi,\pi)$. Label a phase good if its magnitude
+is at most $\delta$, and bad otherwise.
+The modulus $|\phi(a,b)|$ equals one only when
+$2a-b\equiv2b-a\equiv0\pmod{2\pi}$.
+The resulting pairs are $(0,0)$ and the two opposite pairs
+$(2\pi/3,-2\pi/3)$ and $(-2\pi/3,2\pi/3)$. Three distinct coordinates
+cannot form three such pairs unless all are zero. By compactness, every
+bad-good pair has modulus at most $\rho<1$, and every triple containing
+a bad phase has pair-product modulus at most $\rho_3<1$.
+The constants are independent of $n$.
+
+If at least $n/2$ phases are bad, at least $cn^3$ triples contain one.
+Multiplying their bounds and observing that each pair occurs in $n-2$
+triples gives $|F(t)|\le\exp(-c'n^2)$. Its integral is negligible
+relative to
+\[
+ G_n=\frac1{\sqrt n\,(2\pi\lambda_n)^{(n-1)/2}}.
+\]
+If instead there are $1\le k<n/2$ bad phases, fix their label set $B$ and
+put $m=n-k$. Choose one bad phase as dependent torus coordinate; all other
+phases have independent normalized coordinate measure. Ignore bad-bad
+factors, retain the bound $\rho^{2km}$ for all bad-good factors, and use
+\eqref{eq:gauss-dom} on good-good factors. Extending the good coordinates to
+$\mathbb R^m$ gives an absolute contribution at most
+\[
+ \rho^{2km}J_m,\qquad
+ J_m=(2\pi)^{-m/2}\lambda_m^{-(m-1)/2}\mu_m^{-1/2}.
+\]
+For $m\ge n/2$, direct division and
+$\log(\lambda_n/\lambda_m)=O(k/m)$ give
+$J_m/G_n\le C^{k+1}n^{k/2}$. Summing over at most $\binom nk$
+label sets yields a relative bound
+$\sum_{k\ge1} C^{k+1} n^{3k/2}\rho^{nk}=o(1)$.
+Thus the integral over all phases outside the good cube is $o(G_n)$.
+
+\subsection{Winding slices and Gaussian domination}
+Inside the cube, the lifted sum of phases is $s=2\pi m$ for an integer $m$,
+not necessarily zero. Write $t=u+(s/n)\mathbf 1$ on the Euclidean
+hyperplane $H=\{u:\sum_i u_i=0\}$. The coordinate measure from Haar is
+$(2\pi)^{-(n-1)}n^{-1/2}d\sigma(u)$: the Gram determinant of the
+coordinate map $u_n=-\sum_{i<n}u_i$ is $n$.
+The quadratic exponent is
+$-\lambda_n\|u\|^2/2-\mu_ns^2/(2n)$.
+By extending the slice to $H$ and using \eqref{eq:gauss-dom}, its integral
+$I_m$ satisfies
+\[
+ |I_m|\le G_n e^{-\mu_n s^2/(2n)}
+ \le G_n e^{-s^2/18},\qquad n\ge2.
+\]
+The last bound is summable in $m$ uniformly in $n$; absent slices contribute
+zero. This bound is essential because all fixed winding slices persist.
+
+\subsection{Cumulants in a fixed winding slice}
+Write $S_j=\sum_i t_i^j$. Summing single-match tensors over the two fixtures
+per unordered pair gives
+\begin{align*}
+ K_3(t)&=\frac{40n+2}{27}S_3-\frac{14}{9}S_1S_2,\\
+ K_4(t)&=\frac{-196n+2}{27}S_4+\frac{728}{27}S_1S_3
+                        -\frac{178}{9}S_2^2.
+\end{align*}
+Here the coefficients follow by expansion, using
+$\sum_{i\ne j}t_i^2t_j=S_1S_2-S_3$,
+$\sum_{i\ne j}t_i^3t_j=S_1S_3-S_4$, and
+$\sum_{i<j}t_i^2t_j^2=(S_2^2-S_4)/2$.
+
+The normalized Gaussian on $H$ has representation
+$u=(Z-\bar Z\mathbf1)/\sqrt{\lambda_n}$, where the $Z_i$ are independent
+standard normals. Put $c=28/9$.
+The law of large numbers gives $\sum u_i^2\to 1/c$ and
+$n\sum u_i^4\to 3/c^2$ in probability. Also,
+\[
+ n\sum_i u_i^3=c^{-3/2}n^{-1/2}\sum_i(Z_i^3-3Z_i)+o_p(1)
+ \ \xrightarrow{d}\ N(0,6/c^3).
+\]
+This is the ordinary one-dimensional central limit theorem for the third
+Hermite polynomial. For fixed $s$, substitute $t=u+s\mathbf1/n$:
+$S_2=\sum u_i^2+s^2/n$ and
+$S_3=\sum u_i^3+(3s/n)\sum u_i^2+s^3/n^2$.
+The displayed cumulants therefore satisfy
+\[
+ K_3/6\xrightarrow{d} N(13s/84,25/2058),\qquad
+ K_4/24\xrightarrow{p}-561/3136.
+\]
+For fixed $s$, the Gaussian probability that
+$\max_i|t_i|\le n^{-1/2+\varepsilon}$ tends to one for any
+$0<\varepsilon<1/10$. On that smaller cube the total fifth-and-higher
+Taylor remainder over $M$ match factors is
+$O(n^{-1/2+5\varepsilon})=o(1)$ uniformly.
+After dividing $F(t)$ by its linear phase and Gaussian quadratic factor,
+the remaining factor is
+$\exp(-iK_3/6+K_4/24+o(1))$ on this smaller cube.
+Its modulus on the entire original cube is at most one by
+\eqref{eq:gauss-dom}. Bounded convergence in distribution, together with
+the vanishing Gaussian mass outside the smaller cube, consequently gives
+\[
+ \frac{I_m}{G_n e^{i\eta_ns}}
+ \longrightarrow
+ \exp\left(-s^2/9-\frac{561}{3136}-\frac{25}{4116}
+                         -i\frac{13s}{84}\right).
+\]
+As $n$ tends to infinity in a fixed cyclic residue class $r$ modulo three,
+$e^{i\eta_ns}=e^{2\pi i m8(r-1)/3}$. The uniform summable bound for all
+winding slices permits dominated convergence in their sum. Combining with
+the far-phase $o(G_n)$ estimate proves Theorem~\ref{thm:full}. In fact
+$561/3136+25/4116=12181/65856$. Conjugate terms make $C_r$ real, and its
+positivity follows since the $m=0$ term is one while the absolute sum of
+all others is at most $2q/(1-q)<1$, where $q=e^{-4\pi^2/9}$.
+\begin{center}
+\small
+\begin{tabular}{r r r}
+\toprule
+$n$ & $a(n)/(3^{n(n-1)}G_n)$ & limiting $C_{n\bmod3}$ \\
+\midrule
+8 & 0.861416317 & 0.810506149 \\
+9 & 0.857439317 & 0.840109275 \\
+10 & 0.866835047 & 0.842786779 \\
+11 & 0.819126424 & 0.810506149 \\
+12 & 0.844520463 & 0.840109275 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite ratios above are checks of scale, not evidence used to establish
+the limiting theorem. The constant and its periodicity follow from the
+analytic proof, not a fit to the exact terms.
+
+\subsection{The common score has a discrete Gaussian limit}
+The same saddle calculation gives a second probabilistic interpretation
+of the theta constant. Put $K=e^{-12181/65856}$ and
+$\eta_n=8(n-1)/3$. Fix a residue class $r$ and any fixed offset
+$u$ in the shifted lattice $\mathbb Z-8(r-1)/3$.
+Put $G_n=[\sqrt n(2\pi\lambda_n)^{(n-1)/2}]^{-1}$,
+$ f(x)=3e^{-9x^2/4}/(2\sqrt\pi)$, and $\beta=13/84$.
+We count $A_n(P)=0$ outside the feasible integer score interval.
+The unconditional probability is $A_n(P)/3^M$ under independent uniform outcomes.
+The uniform absolute local statement is
+\[\sup_{P\in\mathbb Z}\left|\frac{A_n(P)}{3^M G_n}-Kf(P-\eta_n+\beta)\right|\to0.\]
+For conditional equal-score leagues, the recentered integer score lies in the
+fixed lattice $\mathcal L_r=\mathbb Z-8(r-1)/3$ along each residue class. Its limit
+is $\nu_r(u)=Kf(u+\beta)/C_r$ on this lattice, with total variation distance
+$(1/2)\sum_{u\in\mathcal L_r}|\Pr(P-\eta_n=u\mid\mathrm{equal})-\nu_r(u)|\to0$.
+Along that residue class let $P_n=\eta_n+u\in\mathbb Z$.
+Then
+\begin{equation}\label{eq:common}
+ \frac{A_n(P_n)}{3^M G_n}\longrightarrow
+ K\,\frac{3}{2\sqrt\pi}
+ \exp\{-\tfrac94(u+13/84)^2\}.
+\end{equation}
+To see this, use full score-vector inversion on the $n$-dimensional torus:
+\[A_n(P_n)/3^M=(2\pi)^{-n}\int F(t)e^{-iP_n\sum_i t_i}dt.\]
+The bad-phase localization argument is unchanged (all coordinates are
+now free; ignoring the normalized bad-coordinate integrals still gives
+$\rho^{2km}J_m$). Inside the good cube write
+$t=u' +(s/n)\mathbf1$, with $u'\in H$ and $s\in\mathbb R$.
+Euclidean volume is $d\sigma(u')\,ds/\sqrt n$.
+Integrating the orthogonal Gaussian normalizes the inner integral
+to $G_n/(2\pi)$, and its absolute value is dominated after normalization
+by $e^{-s^2/18}$. For each fixed $s$, the cumulant limit in the previous
+proof applies, now with linear phase $e^{-ius}$.
+Dominated convergence and the elementary Gaussian Fourier integral give
+\[
+ \frac K{2\pi}\int_{\mathbb R}
+    \exp\{-s^2/9-i(u+13/84)s\}\,ds
+ =K\frac{3}{2\sqrt\pi}e^{-9(u+13/84)^2/4},
+\]
+proving \eqref{eq:common}. More precisely, the kernel after taking out the
+linear phase converges in $L^1(ds)$ by the same integrable dominator.
+The Fourier-transform error is bounded uniformly by this $L^1$ error,
+so the absolute local-limit error tends to zero uniformly over all integer $P$;
+relative convergence in \eqref{eq:common} is asserted only for bounded offsets.
+The Gaussian periodization identity
+(Poisson summation) shows that the sum over the shifted lattice of the
+right-hand side is precisely $C_r$ from Theorem~\ref{thm:full}.
+Divide by that theorem: the centered common score, conditional on all
+teams finishing equally, converges on its shifted lattice to a discrete
+Gaussian with probabilities proportional to
+$e^{-9(u+13/84)^2/4}$. Since the pointwise limiting masses sum to one,
+this convergence holds in total variation. This initial proof alone does not establish an error rate or unbounded moments; Sections~\ref{sec:general} and~\ref{sec:secondorder} strengthen both aspects.
+The shifted center $\eta_n-13/84$ and continuous variance parameter $2/9$
+are parameters of the discrete Gaussian, not its exact discrete mean and variance.
+The total variation distances from the finite exact conditional distributions
+for $n=8,9,10,11$ are respectively $0.036089$, $0.005819$, $0.023434$,
+and $0.021097$; these are diagnostics, not fitted inputs to the proof.
+
+\section{Reproducibility and scope (computational provenance)}\label{sec:provenance}
+The historical hybrid numerical stage used two exact implementations of the same recurrence,
+an independent finite-field projection, and independent single-leg
+convolution, direct small-team enumeration, and modular checks. All 66
+score strata for $n\le11$ coincide between the two integer solvers. At $n=11$,
+the six-field reconstruction uniquely determines the total. The integer
+solver's observed cold single-core time at $n=10$ was 18.77 seconds;
+a four-worker score-strata run gave 5.46 seconds on the available cloud
+allocation. The single-core $n=11$ run took 357.28 seconds (about 406 MiB
+peak RSS). For $n=12$, the 14-prime joint raw traversal took 224.52 seconds
+on one worker, excluding the separately computed correction terms; this is not a hardware-normalized benchmark against other
+researchers' implementations.
+
+The algorithms, code, derivations and manuscript were generated with
+substantial AI assistance, under human direction of the project.
+This technical companion preserves the detailed proofs; no independent
+human referee approval or worldwide priority is claimed.
+Section~\ref{sec:v4exact} records the correction-free \(n=12\) result,
+its histogram and both \(n=13\) paths. The 2025 football preprint,
+classical Fourier projection, and the 2020 graph-orientation result
+are prior work. Contemporary matching numerical records by Polat,
+Ersoy and Sah are credited in the accompanying research note
+and cited below. An exported OEIS entry with only eight terms is
+not evidence of priority or of absence of later computation.
+\input{extensions.tex}
+\clearpage
+\appendix
+\section{Boundary checks and exact small-team references}
+For $n=1$ there are no fixtures, and $A_1(0)=a(1)=1$; the minimum and
+maximum score conditions coincide rather than forming two classes.
+One may set $a(0)=1$ by the vacuous empty-assignment convention, but there
+is no common score and formulas dividing by $n$ do not apply.
+The asymptotic theorem and its nonsingular covariance calculations concern
+large $n$, not these degenerate cases. For $n=2$, of the nine distinct
+fixture assignments, the two-draw case gives $A_2(2)=1$, the two assignments
+in which each team wins once give $A_2(3)=2$, and all others are excluded.
+
+Write $D$ for total draws. The total-score identity $nP=3M-D$ shows that
+$P=2(n-1)$ requires $D=M$ and its coefficient is exactly one. At
+$P=3(n-1)$ no draws occur and every team wins $n-1$ matches.
+For each ordered home fixture $(i,j)$, put the arc $i\to j$ in a simple
+loopless directed graph if the home team wins; absence means the away
+team wins. In this bijection the victories of vertex $i$ number
+$d_i^++(n-1-d_i^-)$, so the score requirement is equivalent to
+$d_i^+=d_i^-$. Opposite arcs are allowed and disconnected balanced
+digraphs are included, as in the established sequence A007080
+\cite{eulerian,jehn}. Hence the upper coefficient equals that sequence.
+Direct football and digraph enumeration agrees for every $n=1,\ldots,4$,
+and the exact computed minimum and maximum coefficients agree with these
+boundary values for all $n=1,\ldots,12$. For example the upper endpoint
+at $n=12$ is \texttt{31941407692847758201303724506112}.
+
+\paragraph{Independent clean reference.}
+A fresh, simple single-leg convolution program is independent of both the
+primary double-leg remainder recurrence and the Fourier/CRT code.
+Let $H_n(v)$ be the number of labeled single-leg schedules with score
+vector $v$. Then $A_n(P)=\sum_v H_n(v)H_n(P\mathbf1-v)$.
+This representation counts the two labeled legs separately and combines
+their point totals; it does not enumerate the same remainder states as
+the main exact solver. In an actual clean build it matches the first
+eight OEIS totals and all 36 individual score strata, checking the total
+single-leg mass $3^{n(n-1)/2}$. The measured run used 17.008 seconds and
+22,272 KiB peak RSS in the available allocation. A second full replay
+through the package's one-command reference flow also passed.
+Source, commands, stderr, resource record and output are retained.
+\section{A winding-sector sanity check}
+An exact toy example shows why replacing the torus by the real hyperplane
+of lifted sum zero is not valid. For $n=3$ take $t_1,t_2$ uniformly in
+$[-\pi,\pi)$ and $t_3=\operatorname{wrap}(-t_1-t_2)$. The winding is
+$+1$ if $t_1+t_2>\pi$, $-1$ if $t_1+t_2<-\pi$, and zero otherwise.
+The two triangles have area $\pi^2/2$ each of the square's $4\pi^2$,
+so the respective Haar masses are $1/8,1/8,3/4$.
+Even integrating the constant function one, ignoring nonzero winding
+would give $3/4$ instead of one. These are volume checks, not small-$n$
+Gaussian approximations for the football integrand.
+
+At large $n$, the vector with every coordinate $2\pi/n$ already belongs
+to winding $+1$, and each coordinate tends to zero. The Gaussian penalty
+in Theorem~\ref{thm:full} tends to $\exp(-4\pi^2m^2/9)$ at every fixed
+winding $m$, which is nonzero. The proof discards distant phases and
+controls the summable winding tail, not fixed nonzero sectors. Terms of
+opposite winding are conjugate, the $n\mapsto n+3$ phase change is an
+integer multiple of $2\pi$, and the absolute sum of nonzero winding terms
+is less than $0.027$ before the common positive factor. These facts rule
+out zero leading constants.
+
+The exact Fourier identity is also checked without the production
+symmetry reduction for $n=2,3,4$. With $L>6(n-1)$ and a prime $p>3^M$
+containing a primitive $L$th root, all nonconstant score vectors vanish
+by orthogonality, and every resulting field residue determines the
+integer uniquely. The independent direct labeled-fixture enumeration
+and finite projection both give:
+\[
+\begin{array}{c|c|c|c}
+n & (A_n(P))_{P\text{ ascending}} & \text{direct} & \text{projection}\\\hline
+2&(1,2)&3&3\\
+3&(1,16,10)&27&27\\
+4&(1,108,822,152)&1083&1083
+\end{array}
+\]
+This tests the exact identity and does not infer asymptotic accuracy
+from small examples.
+\section{Why the alias correction is disjoint and exhaustive}
+Let $L>3(n-1)$ and $r\mid n$. A nonconstant profile surviving the twisted
+filter from Section 3 has exactly two levels $P,P+L$ and $h$ upper
+teams, with $1\le h<n$ and $r\mid h$. Put $\ell=n-h$.
+The group bounds prove
+$P+L\le3(h-1)+6\ell$ and $P\ge2(\ell-1)$. Set
+$a=3(h-1)+6\ell-(P+L)$ and $b=P-2(\ell-1)$. Then
+$a,b\ge0$ and $a+b=d_h=4n-h-1-L$.
+Conversely for each such budget $a=0,\ldots,d_h$ calculate the exact
+coefficient at $P=2(\ell-1)+d_h-a$ and $P+L$. With the first $h$ labels
+at the high score, multiply the coefficient by $\binom nh$. Every schedule
+in a nonconstant class uniquely identifies its high-label subset, $h$,
+$P$ and $a$; the classes are disjoint, exhaust the surviving aliases,
+and contain no equal-score assignment. Zero coefficients are admitted.
+This is a mathematical classification independent of CRT, not a
+post-hoc agreement adjustment; nevertheless the numeric correction
+table for $n=12$ is shared by the two raw arithmetic paths.
+
+A fresh direct enumeration of all $531{,}441$ labeled four-team
+fixture assignments and an unsymmetrized finite-field calculation
+give the following exact check for $n=4,L=10$:
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+$r$ & raw projected count & alias subtraction & exact equal count\\
+\midrule
+1&1183&100&1083\\
+2&1179&96&1083\\
+4&1083&0&1083\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n=12,L=34,r=2$ only five even high-label multiplicities survive;
+their budget counts are respectively $12,10,8,6,4$. All 40 entries were
+read back uniquely, and their exact subtotal is the correction in Section 3.
+\section{Finite values and a-priori asymptotic diagnostics}
+The following complete table uses the analytically obtained $C_r$
+and $G_n$ of Theorem~\ref{thm:full}. Define
+$R_n=a(n)/(3^{n(n-1)}G_n)$; the displayed ratio $R_n/C_r$ is expected
+to tend to one along every residue class. This is a diagnostic,
+not a bound on finite-size error.
+\begin{center}
+\scriptsize
+\begin{tabular}{rr l r r}
+\toprule
+$n$ & $n\bmod3$ & Exact $a(n)$ & $R_n$ & $R_n/C_r$ \\
+\midrule
+2 & 2 & \texttt{3} & 2.894405 & 3.571108 \\
+3 & 0 & \texttt{27} & 3.672384 & 4.371317 \\
+4 & 1 & \texttt{1083} & 2.742827 & 3.254474 \\
+5 & 2 & \texttt{296081} & 1.762395 & 2.174438 \\
+6 & 0 & \texttt{696779523} & 1.198525 & 1.426630 \\
+7 & 1 & \texttt{16503494334993} & 0.991401 & 1.176337 \\
+8 & 2 & \texttt{3439079361325736243} & 0.861416 & 1.062813 \\
+9 & 0 & \texttt{6939097800033895442470737} & 0.857439 & 1.020628 \\
+10 & 1 & \texttt{121040215950296718995771508111153} & 0.866835 & 1.028534 \\
+11 & 2 & \texttt{16892685077134956432626821285067206614729} & 0.819126 & 1.010636 \\
+12 & 0 & \texttt{22118931088839191026886066750466929317175259380715} & 0.844520 & 1.005251 \\
+13 & 1 & \texttt{246478335656030570227917943621370868718143697123978627108521} & 0.858441 & 1.018574 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest relative deviations are at small $n$, where the Gaussian and
+cumulant limiting approximations need not be accurate. The table is
+neither fitted input nor a certificate of a finite-$n$ rate. At $n=12$
+the normalized ratio is about $0.525\%$ above its limiting factor;
+the exact count was obtained independently of this approximation.
+
+\begin{thebibliography}{12}
+\bibitem{eulerian} OEIS Foundation, A007080, number of labeled Eulerian digraphs. \url{https://oeis.org/A007080}.
+\bibitem{oeis} OEIS Foundation, A380592,
+\url{https://oeis.org/A380592}.
+\bibitem{polat} Mete \"Ozg\"ur Polat, public numerical report, 27 December 2026 UTC, \url{https://x.com/meteozgur2712/status/2137300457244823813}.
+\bibitem{jehn} R. Jehn, K. Habermann, and M. Lavrov,
+\emph{Number of ways that a football league can complete with all teams
+having the same number of points}, arXiv:2503.14509 (2025).
+\url{https://arxiv.org/abs/2503.14509}.
+\bibitem{mckay1983} B. D. McKay, \emph{Applications of a technique for labelled enumeration}, Congressus Numerantium 40 (1983), 207--221. \url{https://users.cecs.anu.edu.au/~bdm/papers/LabelledEnumeration.pdf}.
+\bibitem{mckay} B. D. McKay, \emph{The asymptotic numbers of regular
+tournaments, eulerian digraphs and eulerian oriented graphs},
+Combinatorica 10 (1990), 367--377.
+\url{https://users.cecs.anu.edu.au/~bdm/papers/rt.pdf}.
+\bibitem{martingales} M. Isaev and B. D. McKay, \emph{Complex martingales and asymptotic enumeration}, arXiv:1604.08305. \url{https://arxiv.org/abs/1604.08305}.
+\bibitem{edgeworth} A. Barvinok and J. A. Hartigan, \emph{Maximum entropy Edgeworth estimates of the number of integer points in polytopes}, arXiv:0910.2497. \url{https://arxiv.org/abs/0910.2497}.
+\bibitem{isaev} M. Isaev, T. Iyer, and B. D. McKay,
+\emph{Asymptotic enumeration of orientations of a graph as a function of
+the out-degree sequence}, Electron. J. Combin. 27(1) (2020), P1.26.
+\href{https://doi.org/10.37236/8929}{doi:10.37236/8929}.
+\url{https://arxiv.org/abs/1908.01309}.
+\bibitem{cumulant2025} M. Isaev, B. D. McKay and R.-R. Zhang, \emph{Cumulant expansion for counting Eulerian orientations}, J. Combin. Theory B 172 (2025), 263--314. \url{https://doi.org/10.1016/j.jctb.2025.01.002}.
+\bibitem{wang} X. Wang, \emph{The asymptotic number of Eulerian oriented graphs with multiple edges}, JCMCC 24 (1997), 243--248. \url{https://combinatorialpress.com/jcmcc/vol24/}.
+\bibitem{balancedoeis} OEIS Foundation, A007081, labelled Eulerian oriented graphs, \url{https://oeis.org/A007081}.
+\input{bibliography_public.tex}
+\end{thebibliography}
+\end{document}

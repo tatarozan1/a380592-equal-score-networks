@@ -1,0 +1,11 @@
+direct labeled n=3, k=R=2: A_n=10 PASS
+direct labeled n=4, k=R=2: A_n=822 PASS
+n=6: fragmentation types {(3, 3): 1000, (6,): 18854520}; given disconnected P(no3)=0 (n×P=0)
+n=7: fragmentation types {(3, 4): 287700, (7,): 5488967040}; given disconnected P(no3)=0 (n×P=0)
+n=8: fragmentation types {(3, 5): 54490240, (4, 4): 23648940, (8,): 2164493542960}; given disconnected P(no3)=168921/558137 (n×P=2.42121)
+n=9: fragmentation types {(3, 3, 3): 280000, (3, 6): 15837796800, (4, 5): 10077969888, (9,): 1095705335475072}; given disconnected P(no3)=328401/844501 (n×P=3.49983)
+n=10: fragmentation types {(3, 3, 4): 172620000, (3, 7): 6586760448000, (4, 6): 3254667242400, (5, 5): 1192976620416, (10,): 690229344124938240}; given disconnected P(no3)=15443207857/38314503232 (n×P=4.03064)
+n=11: fragmentation types {(3, 3, 5): 44954448000, (3, 4, 4): 39020751000, (3, 8): 3571414345884000, (4, 7): 1488937199270400, (5, 6): 847594538904960, (11,): 529132624612015495680}; given disconnected P(no3)=590033267216/1491926782641 (n×P=4.35032)
+144 direct partition-law vs mixed binomial moment identities PASS
+n=9, three independent labeled 3-team islands count 280000 PASS
+Illustration only: lambda3=0.00531627966118, lambda4=0.0160819732254, ratio=3.02504274612, lambda3²/2=1.41314147179e-05

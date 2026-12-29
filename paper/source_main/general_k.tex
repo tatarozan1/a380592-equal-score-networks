@@ -1,0 +1,257 @@
+\section{A uniform finite sign reversal for multiple round robins}
+\label{sec:uniform-k-boundary}
+
+The fixed-excess theorem applies when the number of distinguishable
+fixtures per opponent pair is fixed as $n\to\infty$. The explicit
+double-round threshold in Section~\ref{sec:effective-R2} instead rests
+on finite double counting. A related finite argument gives an
+effective result even when the number of fixtures per pair grows with
+the number of teams. We restrict this result to the scoring rule
+$3,1,0$ and the first two scores above the all-draw baseline.
+
+For $k\ge1$ let every unordered pair of labeled teams have $k$
+distinguished fixture slots, and let $E_R$ be the event that every
+team scores $k(n-1)+R$. We use the uniform law on the labeled
+schedules in $E_R$. Write $c_D(R)$ for the covariance of the draw
+indicators of two specified fixtures on four distinct teams,
+conditional on $E_R$.
+
+\begin{theorem}[Uniform finite one-point sign reversal]
+\label{thm:uniform-k-boundary}
+For every integer $k\ge1$ and $n\ge4$, $c_D(1)>0$.
+For every integer $k\ge1$ and $n\ge2048k^2$, we have $c_D(2)<0$.
+In the single-round case $k=1$, the latter conclusion already holds
+for $n\ge72$. In the original double-round case $k=2$, the stronger
+threshold $n\ge500$ is established in
+Section~\ref{sec:effective-R2}.
+
+All these thresholds are sufficient, not asserted to be optimal.
+The uniform statement permits $k$ to vary with $n$, subject to
+$n\ge2048k^2$; it does not assert uniformity in the score excess $R$
+or in the scoring rule.
+\end{theorem}
+
+\begin{proof}
+Mark every decisive fixture, orienting its arc from the winner to the
+loser. The covariance of two draw indicators equals that of their
+complementary decisive indicators. Denote team $i$'s wins and losses by
+$W_i,L_i$, and write $h_i=W_i+L_i$ for its marked degree. Let
+$m_{ij}$ count the marked slots on the unordered pair $\{i,j\}$, and put
+\[
+ Z=\sum_{i<j}\binom{m_{ij}}2,
+ \qquad T=\sum_i h_i^2.
+\]
+In particular, $Z$ counts unordered pairs of distinct decisive
+fixtures within opponent pairs, not merely the number of opponent
+pairs having more than one decisive fixture.
+
+\paragraph{Exact identity and feasibility.}
+On $E_R$, the equation $2W_i-L_i=R$ follows by subtracting the all-draw
+score. Each decisive fixture contributes one extra point to the
+league total, so there are exactly $nR$ decisive fixtures and
+$\sum_i W_i=\sum_i L_i=nR$. The event $E_1$ is nonempty for $n\ge4$:
+choose one directed cyclic permutation of the $n$ teams in one
+fixture slot and draw every other fixture. On $E_2$, nonemptiness
+holds for $n\ge5$: use oriented arcs from $i$ to $i+1$ and $i+2$
+modulo $n$, in one fixed slot of each of these unordered pairs, and
+draw all remaining games. When $n\ge5$ these $2n$ arcs use distinct
+unordered pairs, giving two wins and two losses to every team.
+
+For any $R$ such that $E_R$ is nonempty, write $N=nR$. The number of ordered pairs of
+decisive fixtures on four distinct teams is exactly
+\[
+ N(N-1)-\sum_i h_i(h_i-1)+2Z.
+\]
+Indeed the second term excludes ordered pairs sharing a team,
+subtracting ordered pairs of parallel fixtures twice; the final term
+returns one copy of those ordered pairs. There are
+$k^2 n(n-1)(n-2)(n-3)/4$ ordered pairs of fixture slots on four
+distinct teams in the full league. By the team and slot symmetries,
+every such pair has the same joint decisive probability, and the
+marginal decisive probability is $2R/[k(n-1)]$. Thus
+\begin{equation}
+\begin{split}
+ \frac{k^2(n-1)(n-2)(n-3)}4 c_D(R)
+ &=\frac1n\E[N(N-1)-T+2N+2Z]\\
+ &\quad-\frac{R^2(n-2)(n-3)}{n-1}.
+\end{split}
+\label{eq:uniform-k-covariance}
+\end{equation}
+All expectations in this identity are conditional on $E_R$.
+
+At $R=1$, each $W_i\ge1$ and $\sum_i W_i=n$, so
+$W_i=L_i=1$ for every team and $T=4n$. Consequently
+\eqref{eq:uniform-k-covariance} gives
+\[
+ \frac{k^2(n-1)(n-2)(n-3)}4 c_D(1)
+ =\frac{n-3}{n-1}+\frac{2\E Z}{n}>0.
+\]
+For the rest of the proof take $R=2$ and all expectations conditional
+on $E_2$. Then $W_i\ge1$, $L_i=2W_i-2$ and $h_i=3W_i-2$. Define
+\[
+ V=\sum_i(W_i-2)^2,\qquad
+ s=\frac{\E V}{n}=\Var(W_1).
+\]
+Because $\sum_i W_i=2n$, we have $T=16n+9V$. Substituting
+$N=2n$ into \eqref{eq:uniform-k-covariance} yields
+\begin{equation}
+ Q:=\frac{k^2(n-1)(n-2)(n-3)}4 c_D(2)
+ =2-\frac8{n-1}+\frac{2\E Z}{n}-9s.
+ \label{eq:uniform-k-Q}
+\end{equation}
+
+\paragraph{A dispersion bound independent of the number of slots.}
+Let $N_j$ be the number of teams with $j$ wins and $A=N_2$.
+In the undirected marked multigraph, let $\Gamma(i)$ denote the
+set of distinct neighbors of $i$; its size is at most $h_i$.
+We first extend the win-dispersion switching of
+Section~\ref{sec:effective-R2} to arbitrary $k$.
+
+In a schedule choose an ordered pair $a,b$ of teams both with
+two wins, such that $a$ and $b$ are nonadjacent in the marked graph
+and have no common marked neighbor. Move one of the two winning
+arcs and both losing arcs of $a$ to $b$, preserving their orientation
+relative to the moved team and their fixture slot indices. All
+destination opponent pairs were unmarked, and if two moved arcs
+have the same other endpoint their slot indices were already
+distinct. Thus the move is valid for any $k$. It changes the
+win/loss records of $a,b$ from $(2,2),(2,2)$ to $(1,0),(3,4)$
+and preserves every score.
+
+For each eligible $a$ the number of possible $b$ is at least
+$A-1-h_a-\sum_{i\in\Gamma(a)}h_i$; negative lower bounds are
+harmless. Summing over $a$ with $W_a=2$ and using $h_a=4$, the
+number of forward operations, with their choices of winning arc,
+is at least $2(A^2-5A-T)$. Here
+$\sum_{a:W_a=2}\sum_{i\in\Gamma(a)}h_i\le T$,
+since vertex $i$ occurs in at most $h_i$ of these neighbor sets.
+For the inverse, choose $a,b$ with $W_a=1,W_b=3$, choose a winning
+arc of $b$ (three choices) and two of its four losing arcs
+(six choices). These uniquely reconstruct the original schedule
+and the forward witness whenever the inverse is valid.
+The number of possible inverse descriptors is at most $18N_1N_3$.
+
+Double counting witnesses over the uniform schedule set therefore
+gives
+\[
+ \E[A^2-5A-T]\le9\E[N_1N_3]
+ \le\frac94\E[(n-A)^2].
+\]
+For $x=A/n$ we have
+$x^2-\tfrac94(1-x)^2\ge(13x-9)/4$, because the
+difference is $5x(1-x)/4$. Also $A\le n$ and $n-A\le V$,
+as each nonzero integer $W_i-2$ has square at least one.
+Together with $T=16n+9V$ these inequalities imply
+\[
+ \frac n4(4-13s)\le21+9s,
+ \qquad
+ \boxed{s\ge\frac{4n-84}{13n+36}.}
+\]
+In particular $s\ge3/10$ when $n\ge948$.
+
+\paragraph{Control of parallel decisive fixtures.}
+Fix a positive integer $H$. Call team $i$ high if $h_i>H$
+and low otherwise. Split $Z=Z_{\mathrm{lo}}+Z_{\mathrm{hi}}$
+according as both endpoints are low or at least one is high.
+For every pair,
+$\binom{m_{ij}}2\le(k-1)m_{ij}/2$, since $m_{ij}\le k$.
+Each occupied pair contributing to $Z_{\mathrm{hi}}$ accounts
+for at least $m_{ij}$ marked incidences at high vertices.
+Therefore, pointwise,
+\begin{equation}
+ Z_{\mathrm{hi}}\le\frac{k-1}{2}
+       \sum_{i:\,h_i>H}h_i
+ \le\frac{(k-1)T}{2H}.
+ \label{eq:uniform-k-high}
+\end{equation}
+
+For the low pairs, use a second switching. Mark an ordered pair
+$(e,u)$ of distinct decisive fixtures on the same low opponent
+pair, so there are exactly $2Z_{\mathrm{lo}}$ initial choices.
+Write $e=a\to b$; $u$ is to survive the switching. Choose a partner
+decisive fixture $f=x\to y$ such that both $x$ and $y$ are outside
+$\Gamma(a)\cup\Gamma(b)$. This union contains both $a$ and $b$
+because they are joined by marked arcs. Consequently all four
+endpoints are distinct. Replace $e,f$ by $a\to y,x\to b$,
+keeping the respective slot indices of $e$ and $f$, and turn
+the two original slots into draws. Both destination opponent
+pairs were entirely drawn; the labeled operation leaves the
+win/loss records, hence all scores and the low/high partition,
+unchanged. Additional decisive slots on the original marked pair,
+if any, cause no conflict.
+
+For a given $(e,u)$ at $a,b$, at most
+$\sum_{i\in\Gamma(a)\cup\Gamma(b)}h_i$ of the $2n$ possible
+partner fixtures fail the neighbor condition. The number of marked
+ordered pairs $(e,u)$ incident with any low vertex $i$ is at most
+\[
+ \sum_{j\ne i}m_{ij}(m_{ij}-1)\le(k-1)h_i\le(k-1)H.
+\]
+Summing over the initial choices, the total number of excluded
+partner choices is at most
+\[
+ (k-1)H\sum_i\sum_{j\in\Gamma(i)}h_j
+ =(k-1)H\sum_j h_j|\Gamma(j)|
+ \le(k-1)HT.
+\]
+It follows that there are at least
+$4n Z_{\mathrm{lo}}-(k-1)HT$ forward switching witnesses.
+
+For the inverse descriptor in a resulting schedule, choose the
+specific surviving fixture $u$ on a low pair, choose the ordered
+direction $a\to b$ of the removed arc (at most two choices),
+and select the replacement arc out of $a$ and the replacement arc
+into $b$. These choices recover the original arcs on both old
+opponent pairs, including their fixture slot indices. They also
+recover the specific surviving slot $u$, even when three or more
+decisive slots originally occupied its opponent pair.
+Some descriptors do not yield valid inverses, but every valid
+forward witness gives a unique corresponding inverse descriptor.
+
+For any surviving low-pair fixture on endpoints $i,j$, there
+are at most $2h_i h_j\le H(h_i+h_j)$ such descriptors.
+Summing over low-pair fixtures, including multiplicities,
+bounds the total number of inverse descriptors by $HT$.
+Double counting over schedules yields
+\[
+ 4n\E Z_{\mathrm{lo}}\le kH\E T.
+\]
+Combining this with \eqref{eq:uniform-k-high} and
+$\E T/n=16+9s$ gives the explicit bound
+\begin{equation}
+ \frac{\E Z}{n}
+ \le(16+9s)
+ \left(\frac{kH}{4n}+\frac{k-1}{2H}\right).
+ \label{eq:uniform-k-collisions}
+\end{equation}
+
+\paragraph{Strict sign with an explicit margin.}
+Take $H=64k$ and $n\ge2048k^2$. Each term in parentheses in
+\eqref{eq:uniform-k-collisions} is at most $1/128$.
+In particular, using $s\ge3/10$ and
+\eqref{eq:uniform-k-Q},
+\[
+ Q\le2+\frac{16+9s}{32}-9s
+ =\frac52-\frac{279}{32}s
+ \le-\frac{37}{320}<0.
+\]
+For $k=1$ we have $Z=0$ identically. Using only the
+win-dispersion bound in \eqref{eq:uniform-k-Q} gives
+\[
+ Q\le
+ -\frac{10n^2-734n+1116}{(n-1)(13n+36)}.
+\]
+The polynomial in the numerator has value $108$ at $n=72$
+and is strictly increasing on integer $n\ge72$, since its
+forward difference is $20n-724$. Thus the stated single-round
+threshold follows. The double-round threshold is the separate
+finite argument in Section~\ref{sec:effective-R2}.
+\end{proof}
+
+This proof supplies a finite sign reversal on a growing range of
+league formats. Unlike an argument obtained by substituting a
+growing parameter into a fixed-parameter asymptotic, all counting
+inequalities here hold simultaneously for the indicated $n,k$.
+It concerns the conditional dependence of mathematical schedules,
+not actual match-outcome probabilities or the mixture over
+different common scores.

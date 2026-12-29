@@ -1,0 +1,7 @@
+lambda: [4.02166736175, 4.02166736177]
+xi: [0.05410618449, 0.05410618452]
+giant_fraction: [0.9883051395, 0.9883051397]
+same_component_probability: [0.9767470487, 0.9767470491]
+isolated_pair_count_divided_by_n: [0.0058349006, 0.0058349008]
+PASS: exact fractions, positive-series tails, bracketed unique interior solution.
+These enclose limiting constants, not finite-n probabilities.

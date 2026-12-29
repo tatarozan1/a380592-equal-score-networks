@@ -1,0 +1,191 @@
+RUN discovery/A1_connectivity_check.py
+100 minimum-size circulant/matching witnesses, exact capacity and connectedness PASS
+3-team R2 tally all 3^6 outcomes: A_3 = 10 PASS
+R=1, exact assembly from preserved histograms
+  n=4 n*P(conn)=3.5555555556, exact probability 8/9
+  n=5 n*P(conn)=3.5294117647, exact probability 12/17
+  n=6 n*P(conn)=3.4803625378, exact probability 192/331
+  n=7 n*P(conn)=3.4890965732, exact probability 160/321
+  n=8 n*P(conn)=3.4910413273, exact probability 11520/26399
+  n=9 n*P(conn)=3.4903382804, exact probability 40320/103967
+  n=10 n*P(conn)=3.4903113184, exact probability 143360/410737
+  n=11 n*P(conn)=3.4903457196, exact probability 5806080/18298153
+R=2, exact assembly from preserved histograms
+  n=4 n³*P(disconn)=0.0000000000, exact probability 0
+  n=5 n³*P(disconn)=0.0000000000, exact probability 0
+  n=6 n³*P(disconn)=0.0114555313, exact probability 25/471388
+  n=7 n³*P(disconn)=0.0179771398, exact probability 4795/91487579
+  n=8 n³*P(disconn)=0.0184827606, exact probability 558137/15461226301
+  n=9 n³*P(disconn)=0.0172421823, exact probability 115696637/4891657372865
+  n=10 n³*P(disconn)=0.0159865712, exact probability 598664113/37447937212558
+  n=11 n³*P(disconn)=0.0148611139, exact probability 16411194609051/1469829257339096539
+R1 leading factor (illustrative): 3.4903429574618414
+R2 leading factor (illustrative): 0.005316279661180676
+RUN discovery/A3_assembly_check.py
+literal fixture enumeration: k=1, n=1..5; recurrence and feasibility PASS
+literal fixture enumeration: k=2, n=1..4; recurrence and feasibility PASS
+R= 1 minimum component= 2
+n, A_n, C_n, disconnected_count, probability, scaled disconnect
+4 108 96 12 1/9 0.111111111
+5 1088 768 320 5/17 0.294117647
+6 13240 7680 5560 139/331 0.419939577
+7 184896 92160 92736 161/321 0.501557632
+8 2956688 1290240 1666448 14879/26399 0.563619834
+9 53231104 20643840 32587264 63647/103967 0.612184636
+10 1064630304 371589120 693041184 267377/410737 0.650968868
+11 23421635840 7431782400 15989853440 12492073/18298153 0.682695844
+12 562119540928 163499212800 398620328128 566222057/798465257 0.709138002
+R= 2 minimum component= 3
+n, A_n, C_n, disconnected_count, probability, scaled disconnect
+4 822 822 0 0 0
+5 97304 97304 0 0 0
+6 18855520 18854520 1000 25/471388 0.0114555313
+7 5489254740 5488967040 287700 4795/91487579 0.0179771398
+8 2164571682140 2164493542960 78139180 558137/15461226301 0.0184827606
+9 1095731251521760 1095705335475072 25916046688 115696637/4891657372865 0.0172421823
+10 690240378701869056 690229344124938240 11034576930816 598664113/37447937212558 0.0159865712
+11 529138532642074754040 529132624612015495680 5908030059258360 16411194609051/1469829257339096539 0.0148611139
+12 484975117503418379523400 484971238954399285313280 3878549019094210120 8814884134305023/1102216176144132680735 0.0138195393
+R= 3 minimum component= 4
+n, A_n, C_n, disconnected_count, probability, scaled disconnect
+4 152 152 0 0 0
+5 189952 189952 0 0 0
+6 487516160 487516160 0 0 0
+7 2288639155200 2288639155200 0 0 0
+8 15362315297194432 15362315296385792 808640 1805/34290882359809 0.0008831174
+9 140771973870352448512 140771973866714487808 3637960704 507528/19638947247538009 0.00111245353
+10 1718462764101930309249024 1718462764081822491371520 20107817877504 467536688/39956816501625983753 0.00117010495
+11 27398785734612801550041169920 27398785734455220052649902080 157581497391267840 641200754359/111485944558157558390467 0.00123286462
+12 560336145649204321861479815078400 560336145647594349376498446213120 1609972484981368865280 19057439452904461/6632766875582437522034562205 0.00123543467
+PASS actual n=4..12 stored histograms, exact component recurrence and constraints.
+RUN discovery/A4_theta_check.py
+Exact rational phase sanity: 5898 primitive scoring/leg parameter triples checked; all pass.
+Rational inequalities for k=1 and k>=3: PASS.
+k=1 +0.585429995  -0.237776983  -0.204798984
+k=2 -0.005914079  -0.011883958  +0.065483016
+k=3 +0.007527409  +0.007527409  +0.007527409
+k=4 +0.008538824  +0.007596296  +0.007674404
+k=5 +0.006319979  +0.006311261  +0.006416379
+k=6 +0.005286772  +0.005286772  +0.005286772
+k=7 +0.004535983  +0.004534675  +0.004534784
+k=8 +0.003968213  +0.003968201  +0.003968347
+RUN final_extension/A1/check_fragmentation.py
+direct labeled n=3, k=R=2: A_n=10 PASS
+direct labeled n=4, k=R=2: A_n=822 PASS
+n=6: fragmentation types {(3, 3): 1000, (6,): 18854520}; given disconnected P(no3)=0 (n×P=0)
+n=7: fragmentation types {(3, 4): 287700, (7,): 5488967040}; given disconnected P(no3)=0 (n×P=0)
+n=8: fragmentation types {(3, 5): 54490240, (4, 4): 23648940, (8,): 2164493542960}; given disconnected P(no3)=168921/558137 (n×P=2.42121)
+n=9: fragmentation types {(3, 3, 3): 280000, (3, 6): 15837796800, (4, 5): 10077969888, (9,): 1095705335475072}; given disconnected P(no3)=328401/844501 (n×P=3.49983)
+n=10: fragmentation types {(3, 3, 4): 172620000, (3, 7): 6586760448000, (4, 6): 3254667242400, (5, 5): 1192976620416, (10,): 690229344124938240}; given disconnected P(no3)=15443207857/38314503232 (n×P=4.03064)
+n=11: fragmentation types {(3, 3, 5): 44954448000, (3, 4, 4): 39020751000, (3, 8): 3571414345884000, (4, 7): 1488937199270400, (5, 6): 847594538904960, (11,): 529132624612015495680}; given disconnected P(no3)=590033267216/1491926782641 (n×P=4.35032)
+144 direct partition-law vs mixed binomial moment identities PASS
+n=9, three independent labeled 3-team islands count 280000 PASS
+Illustration only: lambda3=0.00531627966118, lambda4=0.0160819732254, ratio=3.02504274612, lambda3²/2=1.41314147179e-05
+RUN final_extension/A1/check_theta_round2.py
+Independent exact rational bounds PASS
+Direct Fourier curvature (not Jacobi product), 90 phase/leg/g classes: endpoint, monotonicity, worst phase sanity PASS
+R=1 t*=1.3512949957 near-balance residual=None
+R=3 t*=2.3188063026 near-balance residual=0.45716700201999294
+R=10 t*=3.5427731790 near-balance residual=0.24584980402459422
+R=100 t*=5.8650556342 near-balance residual=0.15238921819625784
+R=1e+06 t*=14.6821923363 near-balance residual=0.06979548757471221
+R=1e+20 t*=44.5845157132 near-balance residual=0.02729156179876213
+R=1e+80 t*=171.1802623017 near-balance residual=0.008614303266995194
+R=3 strict positivity threshold 3, near-balance illustrations stable; not a proof from floating evaluations
+RUN final_extension/A2/certify_upper_s2.py
+lambda: [4.02166736175, 4.02166736177]
+xi: [0.05410618449, 0.05410618452]
+giant_fraction: [0.9883051395, 0.9883051397]
+same_component_probability: [0.9767470487, 0.9767470491]
+isolated_pair_count_divided_by_n: [0.0058349006, 0.0058349008]
+PASS: exact fractions, positive-series tails, bracketed unique interior solution.
+These enclose limiting constants, not finite-n probabilities.
+RUN final_extension/A3/check_directed_constants.py
+R2 pi(1) lossless interval [0.2144750513, 0.2144750709]
+R2 pi(2) exponential base interval [0.5888160526, 0.5888161599]
+R2 v interval [0.4658524041, 0.4658524995]
+R3 q interval [0.1810905888, 0.1810905945]
+R3 k2 mean source cycle count interval [0.0104927711, 0.0104927719]
+R3 k2 probability at least one source cycle (%) interval [1.0437914066, 1.0437915288]
+PASS exact rational bracketing; numerical estimates are limits, not finite-n errors.
+RUN final_extension/A3/strong_regular_count.py
+1 0 0
+2 0 0
+3 10 10
+4 822 822
+5 88344 88344
+6 12663520 12662520
+7 2453288100 2453000400
+8 616555927260 616482805680
+9 195340696431328 195320909669760
+10 76263036438681216 76256923473924480
+11 36002228155331864760 36000028658136211200
+12 20226547299125856521800 20225621007958407148800
+literal small cases + assembly PASS CacheInfo(hits=2379, misses=581, maxsize=None, currsize=581)
+n12 fixed R2 total 484975117503418379523400 strong count 20225621007958407148800 probability 0.041704450966633035
+RUN final_extension/A3/regular_labelled_reference.py
+1 0 0
+2 0 0
+3 10 10
+4 822 822
+5 88344 88344
+6 12663520 12662520
+7 2453288100 2453000400
+8 616555927260 616482805680
+9 195340696431328 195320909669760
+10 76263036438681216 76256923473924480
+11 36002228155331864760 36000028658136211200
+12 20226547299125856521800 20225621007958407148800
+PASS indexed-opponent regular recurrence; same integer and connectivity count, shared state symmetry.
+RUN final_extension/A3/check_A5_spectrum.py
+n 4 k 1 scoring (2, 1, 0) P None N 15 cross 0 spectrum PASS
+balanced conditional net -1/2 PASS
+n 4 k 1 scoring (2, 1, 0) P 3 N 15 cross 0 spectrum PASS
+balanced conditional net -1/2 PASS
+n 4 k 2 scoring (3, 1, 0) P None N 1083 cross 0 spectrum PASS
+n 4 k 2 scoring (3, 1, 0) P 6 N 1 cross 0 spectrum PASS
+n 4 k 2 scoring (3, 1, 0) P 7 N 108 cross 0 spectrum PASS
+n 4 k 2 scoring (3, 1, 0) P 8 N 822 cross 0 spectrum PASS
+n 4 k 2 scoring (3, 1, 0) P 9 N 152 cross 0 spectrum PASS
+n5 constructed legal orbit: nonzero cross compensation 1/40, conditional net 1/20 PASS
+RUN final_extension/A4/phase_threshold.py
+9 exact rational proof-side inequalities: PASS
+Illustrative phase thresholds (unvalidated float, not proof values):
+1 1 ['all negative', 0.10904649282563575, 'all positive']
+1 2 [0.1439752422907331, 0.15106058122520338, 'all positive']
+1 3 [0.1635101475631086, 0.16371144780704439, 'all positive']
+1 4 [0.16621142140098083, 0.16621588389208597, 'all positive']
+2 1 ['all positive', 0.16576127633445054, 'all positive']
+3 1 ['all positive', 0.16666664906396705, 0.16666664906398726]
+g=1 worst phase, critical score ratio R=w/b for selected k:
+2 2.13618331
+3 5.90484427
+4 15.61202571
+5 41.92748261
+6 114.64020745
+Near-balance examples R, continuous critical t, integer K, asymptotic t approximation:
+1 1.351294996 2 -
+2 1.940840970 2 1.281908938
+3 2.318806303 3 1.861639301
+5 2.829576548 3 2.501553284
+10 3.542773179 4 3.296923375
+100 5.865055634 6 5.712666416
+10000 10.322130565 11 10.228115281
+1000000 14.682192336 15 14.612396849
+Worst phase floating sanity 1960 primitive scoring/leg triples: PASS
+RUN final_extension/A6/check_n12.py
+P=23 A=562119540928 C=163499212800 disconnected=398620328128
+  Pr connected=232243200/798465257 (29.0861998019%)
+  draw covariance=83912822/96614296097; before=10/11; after=3633201751/3992326285; change=+0.0955387639 pp
+  spectral team-mode fraction=0 (0.0000000000%, threshold 10%)
+P=24 A=484975117503418379523400 C=484971238954399285313280 disconnected=3878549019094210120
+  Pr connected=1102207361259998375712/1102216176144132680735 (99.9992002581%)
+  draw covariance=-721902310582639393186/666840786567200271844675; before=9/11; after=40515968093435554209499/49599727926485970633075; change=-0.1323141991 pp
+  spectral team-mode fraction=455185301443136727738/2747097237974768794415 (16.5696829057%, threshold 10%)
+PASS formal logarithm / direct partitions / two covariance representations; stored counts not recomputed.
+RUN final_extension/A6/check_upper_enclosures.py
+PASS giant fraction: [0.9883051395, 0.9883051397]
+PASS same component probability: [0.9767470487, 0.9767470491]
+PASS isolated pair count per vertex: [0.0058349006, 0.0058349008]
+PASS saddle and interior branch-point brackets with independent full-exponential tail through degree 45.
+PASS 13/13 structural verification scripts; exact small tests and stored count reuse.

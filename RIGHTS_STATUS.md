@@ -1,0 +1,5 @@
+# Rights and attribution
+
+Ozan TATAR initiated, coordinated and led this human-directed, AI-assisted mathematical research project. Original code is offered under the MIT License (LICENSE-CODE), and original written and visual material under CC BY 4.0 (LICENSE-CONTENT.md), **only to the extent that relevant rights exist and are held by the licensor**. This does not claim exclusive ownership of mathematical facts, AI-generated material that lacks protectable rights, or the work of third parties. Publication and license choices for these materials were authorized by the project organizer.
+
+The external numerical comparison is an attributed transcription of mathematical facts from the pinned public source described in evidence/external/SOURCES.md; no third-party code is included or executed for that comparison. Classical techniques and literature are cited. Private AI conversations and unrelated archives are not published. No claim of world priority, human peer review, scholarly endorsement or formal verification of the entire research is made.

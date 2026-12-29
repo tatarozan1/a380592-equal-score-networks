@@ -1,0 +1,182 @@
+\section{Correction-free arithmetic and reduced character grids}\label{sec:v4exact}
+The historical hybrid calculation was exact but both arithmetic paths subtracted a shared list of 40 coefficients. We removed that dependence. In the full twisted filter of Section 3, take $r=n$ and any $L>3(n-1)$. The same orthogonality proof applies, and the two-level profile condition follows from $2L>6(n-1)$. Every nonconstant two-level profile has $0<h<n$ and is annihilated. In particular $n=12,L=34$ is exact without any coefficient correction.
+
+To efficiently enumerate the $n$ twists, let $g=\gcd(n,L)$ and partition the twist index into $g$ classes. For $j_0=0,\ldots,g-1$ use exponents $j_0+hL+nt_i$ of a primitive $nL$-th root, for $0\le h<n/g$ and $\sum t_i\equiv-j_0\pmod L$. The exponent classes $j_0+hL\pmod n$ are disjoint and exhaustive; the remaining integral shifts of the $t_i$ are bijections. Thus each ordered base phase tuple serves $n/g$ twists. Sorted multisets use weight $n!/\prod_j c_j!$. A new modular vector kernel evaluates many small independent fields and twists together; the last three sorted coordinates are factored analytically. Nothing from the old raw total or its correction table is input to this evaluation.
+
+\begin{center}\small
+\begin{tabular}{l r}
+\toprule
+$n=12$, direct $r=12$, $L=34$ & Observed / exact \\
+\midrule
+Base sector 0 sorted multisets & 845,885,187\\
+Base sector 1 sorted multisets & 845,880,798\\
+Each sector's labeled weight & 70,188,843,638,032,384\\
+Independently verified shards & 365/365\\
+New distinct prime fields & 16\\
+CRT modulus bit length & 227\\
+Observed wall time, 3 workers & 48.808 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An independent auditor computes the exact unlabeled count of every shard from complete homogeneous polynomials and its exact labeled weight as a difference of ordinary polynomial powers imposing the minimum phase; it verifies all rows, prime congruences and primality and reconstructs the integer by a direct CRT weighted sum. Every shard's weight, not merely its aggregate sector sum, matches. This gives
+\begin{center}\small\texttt{22118931088839191026886066750466929317175259380715}.\end{center}
+The 16 primes differ from the earlier two CRT prime families. Separately the two-club cut algorithm, using a different coefficient decomposition, recomputes all 40 old numerical correction entries exactly and agrees term by term. Its subtotal is
+\begin{center}\small\texttt{2585750914580570845644506274552290018328}.\end{center}
+ That check shares the mathematical alias classification, but the new direct calculation does not need that classification to be subtracted. The direct calculation, old hybrid calculation and independent modular orbit checks agree. The new measured runtime is not a hardware-normalized benchmark against prior researchers.
+
+\paragraph{An exact smaller upper bound for reconstruction.} Let $m_j=\max_x [X^x](1+X+X^3)^{2j}$. Reveal all fixtures incident to one team. Its score then fixes the desired common $P$. Each successive team has $2j$ unrevealed fixtures, and at most $m_j$ outcome sequences give the required residual points. Thus the following integer is an upper bound on $a(n)$,
+\[
+ U_n=3^{2(n-1)}\prod_{j=1}^{n-2}m_j.
+\]
+For $n=13$ this is a 211-bit integer, considerably smaller than the trivial bound $3^{156}$. It may be used instead of the trivial bound in a uniqueness certificate. The coefficient maxima and resulting bound are obtained by integer convolution, not by asymptotic estimates. This is a football-specific successive-exposure bound of the type McKay used in Section 2(b) of his 1983 enumeration paper~\cite{mckay1983}.
+
+\input{computation.tex}
+
+\subsection{A sharp obstruction for the smaller two-level filter}
+Consider $L=3n-2$ and $n\ge5$. Suppose one replaces the outer cyclic filter by a secondary additive checksum valued in a finite abelian group $G$ of size $r<n$, with weights $z_i$ satisfying $\sum_i z_i=0$. It keeps a congruent profile if and only if $\sum_i z_i(s_i-s_{\rm ref})/L=0$ (integer quotients multiply group elements). This may be implemented by averaging over the full dual character group; a single character alone is not a zero-one projector. The $n$ partial sums of the first $0,1,\ldots,n-1$ labels include a repetition. Hence a nonempty proper subset has weight zero; its complement also has weight zero, and at least one of these subsets has size $h\ge3$. For any such subset the actual football schedule realizing precisely two levels separated by $L$ exists: its members win both fixtures against all other teams; within each group every pair starts by sharing one win apiece. In the upper group choose a cycle through its $h$ vertices and change both games on each cycle edge to draws. Every upper team loses two points and every lower team remains unchanged. The gap is $3n-2$, and the extra weighted character cannot distinguish the profile because the high-label subset sums to zero. For $n=4$ with a two-element upper set, start with split internal pairs and cross sweeps, match high to low and change one high home win per matched pair to a draw, then make both internal low fixtures draws. Scores are 13 versus 3, so the same lower bound holds also for $n=4$. For $n=2,3$ this filter has no attainable aliases. The construction gives an obstruction for this specific class of linear filters, not all possible algorithms. The uniform cyclic weight modulo $n$ is sharp for that class. A quantitative version counts the distinct schedules in the cycle construction. For $h\ge3$ set $W_n(h)=(h-1)!\,2^{\binom h2-h+\binom{n-h}2}/2$ and set it zero otherwise. Choosing the undirected high cycle and either fixture labeling of each remaining split pair gives this many distinct false assignments for that particular set. The zero-sum subset and its complement yield disjoint false schedules; hence at least $\min_{1\le h<n}(W_n(h)+W_n(n-h))$ pass every undersized additive checksum. This bound is $2{,}013{,}265{,}920$ for $n=12$ and $257{,}698{,}037{,}760$ for $n=13$. It is a lower bound on erroneous assignments, not a running-time bound. Six Lean 4.8.0 modules check the labeled polynomial identity, finite-field character orthogonality and signed-reference reduction, and canonical legal schedule existence for the $n\ge5$ obstruction. The $n=12,13$ family minima are checked by kernel reduction. The $n=4$ witness, multiplicity family count, analytic theorems, production code and CRT totals remain ordinary proofs or computations, not Lean certificates.
+
+\subsection{Odd common scores: a stronger divisibility check}
+In the pair polynomial of Section 2, the three types with at least one odd endpoint have weight 2, and the other three types have even scores at both endpoints and weight 1. If $P$ is odd, every one of $n$ teams must receive an odd endpoint at least once. Thus at least $m_0=\lceil n/2\rceil$ weight-2 types are necessary. For odd $n$ and exactly $m_0$ such types the number of odd endpoints must have the parity of $n$, so it is exactly $n$, one per team. There is exactly one asymmetric $(1,4)$ or $(4,1)$ type, and the remaining types form a matching of the $n-1$ other teams with $(3,3)$ scores. All $n(n-2)!!(n-1)$ patterns are related by relabeling; the number of their completions is the same. This number of patterns is even. Therefore
+\[
+ 2^{\lceil n/2\rceil+\mathbf1_{n\text{ odd}}}\mid A_n(P)\qquad(P\text{ odd},\ n\ge2).
+\]
+The $n=2$ value $A_2(3)=2$ illustrates sharpness of the even-$n$ exponent as a uniform statement. In particular, for $n=13$ each odd score coefficient is divisible by 256.
+
+\section{Fixed numbers of legs and general integer scoring}\label{sec:general}
+We now give a quantitative theorem whose scope includes, but is not restricted to, the 3--1--0 double round robin. Let $k\ge1$ fixed, each unordered pair have $k$ distinguishable fixtures, and the outcomes be $(w,0),(d,d),(0,w)$, where $w>d\ge0$ are integers. Divide by the greatest common divisor of $w,d$ when nonzero. It suffices to consider $w>2d$ or $w=2d$: for $d<w<2d$, map every endpoint score to $w$ minus itself (reverse the decisive outcome). This transforms $d$ to $w-d$ and $P$ to $k(n-1)w-P$ exactly. Thus the nonbalanced theorem applies by reflection. Write $M=k\binom n2$, $b=w-2d>0$, and
+\begin{align*}
+ V&=2(w^2-wd+d^2)/9,& C&=(2d^2-w^2-2wd)/9,\\
+ D&=b(9w^2-b^2)/108,& E&=-b(b^2+3w^2)/36,\\
+ \lambda_n&=k(nV-b^2/9),& \mu_n&=k(n-1)b^2/9,\\
+ \eta_n&=k(n-1)(w+d)/3,& G_n&=[\sqrt n(2\pi\lambda_n)^{(n-1)/2}]^{-1}.
+\end{align*}
+Define
+\begin{align*}
+ \beta&=\frac{b(3w^2-b^2)}{24(w^2-wd+d^2)},&\sigma^2&=kb^2/9,\\
+ K&=\exp\left[-\frac{2V^2+C^2}{8kV^2}-\frac{D^2}{12kV^3}\right],&
+ f_\sigma(y)&=\frac{e^{-y^2/(2\sigma^2)}}{\sqrt{2\pi\sigma^2}}.
+\end{align*}
+The possible lattice and normalizer are
+\[\mathcal L_n=k(n-1)d+(b/\gcd(n,b))\mathbb Z,\qquad\mathcal C_n=bK\sum_{P\in\mathcal L_n} f_\sigma(P-\eta_n+\beta).\]
+\begin{theorem}[Quantitative lattice local limit]\label{thm:general}
+For fixed coprime $w,d$ with $w>2d\ge0$, and fixed $k$, there are $c,C_*>0$ depending on these parameters, such that for all $n\ge2$ and integer $P$,
+\[
+ \left|\frac{A(n,P)}{3^M G_n}-\mathbf1_{P\in\mathcal L_n}\,bK f_\sigma(P-\eta_n+\beta)\right|
+ \le\frac{C_*}{n}e^{-c(P-\eta_n)^2}.
+\]
+In particular $a(n)=3^M G_n\mathcal C_n(1+O(1/n))$, where $\mathcal C_n>0$ is periodic of period dividing $\mathrm{lcm}(3,b)$. Along each residue class modulo $\mathrm{lcm}(3,b)$, the conditional law of $P-\eta_n$ converges to the Gaussian lattice mass proportional to $f_\sigma(x+\beta)$, with $O(1/n)$ error in total variation and even in an $\ell^1$ norm weighted by $e^{c'x^2}$ for some $c'>0$. All fixed polynomial moments and the moment-generating functions on compact subsets of the complex plane converge at the same rate. These are absolute rates with unspecified constants, not a numerical error band at a specific $n$ or a uniform relative rate in the far tails.
+\end{theorem}
+For $k=2,w=3,d=1$, the constants are exactly those of Theorem~\ref{thm:full}: $\beta=13/84$, $K=e^{-12181/65856}$, $\sigma^2=2/9$. More generally with 3--1--0 scoring and $k$ legs, $K=e^{-12181/(32928k)}$ and the variance parameter is $k/9$. The support condition follows from $nP=2dM+bQ$, where $Q$ counts decisive matches; it is not an assertion that every lattice point is attainable at small $n$.
+
+\subsection{All saddle neighborhoods and quadratic normalization}
+Put $\phi(x,y)=(e^{iwx}+e^{id(x+y)}+e^{iwy})/3$. On the torus, the equality $|\phi|=1$ is equivalent to $wx\equiv wy,(w-d)x\equiv dy\pmod {2\pi}$. Given one phase its partner is unique if it exists because $\gcd(w,d)=1$. The equations have finitely many solutions since their determinant has magnitude $wb$. Three mutually compatible phases must coincide at $\theta_j=2\pi j/b$, $0\le j<b$. All $b$ neighborhoods matter, including those whose center is not on the equality subtorus. At a diagonal center each pair factor is multiplied by exactly $e^{iw\theta_j}$ after shifting both coordinates.
+
+For one match with $v=(x+y)/2,z=(x-y)/2$, the centered projection is uniform on $bv/3+wz,-2bv/3,bv/3-wz$. Its variance is $2b^2v^2/9+2w^2z^2/3=V(x^2+y^2)+2Cxy$. Its third cumulant is $D(x^3+y^3)+E(x^2y+xy^2)$. The fourth cumulant is $-3/2$ times the squared variance (use $\sum x_i^4=(\sum x_i^2)^2/2$ for three centered values). It is strictly negative off zero, so choose small neighborhoods with a local Gaussian upper bound on the characteristic modulus. The covariance eigenvalues for the sum-zero and constant directions are respectively $\lambda_n,\mu_n$.
+
+Choose disjoint small neighborhoods of the $b$ centers avoiding all non-diagonal compatible pair coordinates. A bad-good pair is uniformly contracted, and a triple not entirely in the same neighborhood has pair-product modulus uniformly below one, by compactness. If no neighborhood contains more than $n/2$ coordinates, a fixed positive fraction of triples contract, and the full integrand is $e^{-\Omega(n^2)}$. Otherwise, let $j$ coordinates be outside the majority neighborhood; for $1\le j<n/2$, cross-pair contraction costs $\rho^{kj(n-j)}$, while Gaussian extension of the $m=n-j$ inside coordinates has mass
+\[
+ J_m=(2\pi)^{-m/2}\lambda_m^{-(m-1)/2}\mu_m^{-1/2}.
+\]
+The ratio $J_m/G_n\le C_0^{j+1}n^{j/2}$ follows by direct division, using $\log(\lambda_n/\lambda_m)=O(j/m)$. Sum over label sets and $b$ centers. The relative outside error is $O(e^{-c_0n})$, for both full-torus inversion and equality-subtorus inversion (in the latter choose an outside coordinate as dependent). All bounds survive multiplication by an arbitrary unit-modulus coefficient phase.
+
+After shifting a center, let $t=u+(s/n)\mathbf1$ with $u\perp\mathbf1$. The restricted quadratic density has $u=(Z-\bar Z\mathbf1)/\sqrt{\lambda_n}$ for independent standard normals. On each slice the Haar factor is $1/\sqrt n$ times Euclidean hyperplane measure, giving $G_n$; full inversion adds $ds/(2\pi)$. The remaining scalar Gaussian factor is $e^{-\sigma^2(1-1/n)s^2/2}$, and the mean phase is $e^{i\eta_n s}$. Summation on the equality subtorus uses shifted winding lattices $s=2\pi(m-nj/b)$ at center $j$. Poisson summation gives the same periodized normalizer as summing the limiting local density on the permitted lattice: the character sum $\sum_j e^{2\pi i j(wM-nP)/b}$ is $b$ if $P\in\mathcal L_n$, zero otherwise. This derives the $b$ factor without dropping shifted sectors. Periodicity follows since $b/\gcd(n,b)$ and $\eta_n-k(n-1)d=kb(n-1)/3$ modulo this lattice spacing repeat after $\mathrm{lcm}(3,b)$.
+\subsection{Hermite cancellation and the quantitative kernel error}
+Here are details of the quantitative step, including the estimates needed for an exponential tilt below. They apply uniformly when probabilities are $(p,1-2p,p)$ for $p$ in a sufficiently small fixed interval around $1/3$: covariance remains positive, the fourth cumulant uniformly negative on the unit circle, the compatible-pair set unchanged, and the analytic and localization constants can be chosen uniformly.
+
+Write $S_j=\sum_i t_i^j$ and $U_j=\sum_i u_i^j$. A symmetric homogeneous single-pair cumulant expands into pure and mixed monomials. Summing over all pairs and legs gives forms
+\begin{align*}
+ K_3&=(na+a')S_3+b'S_1 S_2,\\
+ K_4&=(nd_4+d_4')S_4+e'S_1S_3+f'S_2^2,\\
+ K_5&=(nl+l')S_5+l''S_1S_4+l'''S_2S_3.
+\end{align*}
+All coefficients are smooth bounded functions of $p$. At $p=1/3$, $a=kD$, $b'=kE$, $d_4=-3kV^2/2$, and $f'=-k(3V^2+6C^2)/2$. For each fixed $L^q$ norm, centered Gaussian power sums obey $U_2=O(1)$, $U_3,U_4=O(1/n)$ and $U_5=O(1/n^2)$. Indeed the odd empirical sums center, and binomial expansion around $\bar Z$ shows their unscaled norms are $O(\sqrt n)$; even sums follow by triangle inequality. The shift $s/n$ therefore gives $\|K_5\|_1=O((1+|s|^5)/n)$. The absolute sixth-order remainder has expected size $O(n^2(n^{-3}+|s/n|^6))=O((1+|s|^6)/n)$. The probability of missing the fixed local box is $O((1+|s|^6)/n^2)$ by the sixth moment and union bound. The exact residual log and its fourth-order approximation both have nonpositive real parts; hence the exponential difference is bounded by the log difference on their straight segment. It is legitimate to discard the fifth and higher terms in the expectation at cost $O((1+|s|^6)/n)$; bounding each fifth term separately in absolute value would lose this rate.
+
+Let $c_p=kV_p$, $Y_j=n^{-1/2}\sum_i H_j(Z_i)$ with probabilists' Hermite polynomials. All their fixed moments are uniformly bounded by expanding even powers and noting that a singly occurring summation index gives zero. For $W_i=Z_i-\bar Z$, the exact identities include
+\begin{align*}
+ \sum_i W_i^2&=n+\sqrt nY_2-Y_1^2,\\
+ \sum_i W_i^3&=\sqrt nY_3-3Y_1Y_2+2Y_1^3/\sqrt n,\\
+ \sum_i W_i^4&=3n+\sqrt n(Y_4+6Y_2)-6Y_1^2-4Y_1Y_3\\
+ &\qquad+6Y_1^2Y_2/\sqrt n-3Y_1^4/n.
+\end{align*}
+As $\lambda_n/n=c_p+O(1/n)$, substituting into the cumulants yields
+\begin{align*}
+ K_3/6 &=\alpha_pY_3+\beta_p s+n^{-1/2}(\beta_p sY_2-3\alpha_pY_1Y_2)
+          +O_{L^2}((1+|s|^3)/n),\\
+ K_4/24 &=q_p+n^{-1/2}(g_{4,p}Y_4+g_{2,p}Y_2)
+          +O_{L^2}((1+|s|^4)/n),
+\end{align*}
+where $\alpha_p=a/(6c_p^{3/2})$, $\beta_p=(3a+b')/(6c_p)$ and $q_p=(3d_4+f')/(24c_p^2)$; the $g$ coefficients are bounded. These expansions follow from $S_3=U_3+3sU_2/n+s^3/n^2$ and $n(S_4-U_4)=4sU_3+6s^2U_2/n+s^4/n^2$. The estimates use the uniform fixed Gaussian moments above. In particular at $p=1/3$, $\beta_p=\beta$ and $e^{q_p-3\alpha_p^2}=K$ by direct substitution.
+
+Both quartic real parts, including the limiting constant, are nonpositive. Taylor's formula along a segment of nonpositive real part bounds the quadratic error of the exponential by half the squared distance. Thus it suffices to control the first-order expectations against $e^{-i\alpha_pY_3}$. Put $X=H_3(Z)$, $h=\alpha_p/\sqrt n$, $\varphi=\mathbb E e^{-ihX}$. Symmetry, $\mathbb E X^2=6$ and finite fourth moment give $\varphi=1-3\alpha_p^2/n+O(n^{-2})$, so $\varphi^n=e^{-3\alpha_p^2}+O(n^{-1})$. For $j=1,2,4$, Hermite orthogonality cancels the constant and linear terms in $\mathbb E[H_j(Z)e^{-ihX}]$, making this $O(n^{-1})$. Independence then gives $\mathbb E[Y_j e^{-i\alpha_pY_3}]=O(n^{-1/2})$. Separating equal and unequal indices shows
+\begin{align*}
+ \mathbb E[Y_1Y_2e^{-i\alpha_pY_3}]&=\mathbb E[H_1H_2e^{-ihX}]\varphi^{n-1}\\
+ &\quad +(n-1)\mathbb E[H_1e^{-ihX}]\mathbb E[H_2e^{-ihX}]\varphi^{n-2}
+ =O(n^{-1/2}).
+\end{align*}
+The first term uses $\mathbb E H_1H_2=0$ and $|e^{ix}-1|\le|x|$. Therefore the entire linear fluctuation contribution is $O((1+|s|)/n)$. Combining these estimates proves that the centered slice kernel equals
+\[
+ e^{q_p-3\alpha_p^2-i\beta_p s}+O((1+|s|^8)/n),
+\]
+uniformly in $s\in\mathbb R$ and in the compact probability interval. The Gaussian scalar factor bounds this error by an integrable and summable Gaussian envelope times a polynomial. All winding sums and the full Fourier inversion consequently have $O(1/n)$ normalized absolute error, including uniformity in the integer target score. In particular the full local inversion on permitted scores in the tilted model below is
+\begin{equation}\label{eq:tilted-local}
+ \Pr_h(\text{all score }P)/G_h=bK_h f_{\sigma_h}(P-\eta_h+\beta_h)+O(1/n).
+\end{equation}
+Here $K_h,\beta_h$ are the smooth functions just derived with $p=p_h$, and the error is uniform.
+
+\subsection{Exponential tilt supplies a Gaussian error envelope}
+Tilt every independent fixture by $e^{h\,\text{(total points)}}$. Then $p_h=e^{bh}/(1+2e^{bh})$, the mean score $\eta_h=k(n-1)(d+bp_h)$, and
+\begin{align*}
+ V_h&=\tfrac12(w^2+b^2)p_h-b^2p_h^2,&
+ \sigma_h^2&=kb^2p_h(1-2p_h),\\
+ \lambda_h&=k[nV_h-(V_h+C_h)],&
+ G_h&=[\sqrt n(2\pi\lambda_h)^{(n-1)/2}]^{-1},
+\end{align*}
+where $V_h+C_h=b^2p_h(1-2p_h)$. All functions are smooth near $h=0$ and their positive variance scales stay uniformly bounded away from zero. Let $S$ be total points, $x=P-\eta_n$, $h=t/n$, $m_n(t)=\mathbb E_0\exp(t(S/n-\eta_n))$ and $L=\log m_n(t)+\log(G_h/G_n)$. Exact change of probability gives
+\[
+ e^{tx}\frac{A(n,P)}{3^M G_n}=e^{L}\frac{\Pr_h(\text{all score }P)}{G_h} .
+\]
+Since $S=2dM+bB$ with $B\sim\mathrm{Bin}(M,2/3)$, Taylor expansion uniformly for $|t|\le h_0n$ yields
+\begin{align*}
+ \log m_n(t)&=\sigma^2t^2/2+O((t^2+|t|^3)/n),&&\log m_n(t)\le kb^2 t^2/16,\\
+ \log(G_h/G_n)&=-\beta t+O((|t|+t^2)/n),&&|\log(G_h/G_n)|\le C_1|t|,\\
+ \eta_h-\eta_n&=\sigma^2t+O((|t|+t^2)/n).
+\end{align*}
+The inequality is the centered Bernoulli log-mgf bound from its variance at most $1/4$. The derivative $V'_0/(2V_0)=\beta$ follows from $p'_0=b/9$. The remaining $K_h,\beta_h,\sigma_h^2$ differ from their initial values by $O(|t|/n)$. The Gaussian density and its first derivatives in argument and variance are globally bounded over the compact variance interval. Apply~\eqref{eq:tilted-local} and compare using $|e^u-e^v|\le |u-v|e^{\max(u,v)}$ for real exponents. Completing the square,
+\[
+ e^{\sigma^2t^2/2-\beta t} f_\sigma(x+\beta-\sigma^2t)=e^{tx}f_\sigma(x+\beta).
+\]
+Therefore $e^{tx}$ times the desired normalized local absolute error is at most
+\[ C n^{-1}(1+|t|^3)e^{C_2 t^2+C_3|t|}. \] The score support has $|x|\le kb(n-1)/3$. Choose $t=\epsilon x$, with fixed small $\epsilon>0$ so the tilt range holds and $C_2\epsilon<1/2$. The residual factor is a polynomial times $e^{-\epsilon x^2/2+C_3\epsilon|x|}$, bounded by a wider Gaussian. Outside a fixed multiple of $n$ the exact mass vanishes and the limiting Gaussian is superpolynomially small. For excluded lattice scores both masses vanish identically. This proves the first assertion of Theorem~\ref{thm:general}. Summing the error on the lattice gives $O(1/n)$ total normalized error. Divide by the positive periodic normalizers and sum a possibly wider Gaussian envelope times $e^{c'x^2}$; all the stated weighted, moment and mgf conclusions follow. The result for the reflected scoring case follows by the exact score transformation, not by changing the probability weights.
+
+\section{Balanced scoring and a finite-size correction}\label{sec:balanced}
+For $w=2d>0$, points per fixture are constant; equality forces $P=kd(n-1)$. After dividing by $d$ and centering, the outcome of each leg is $(1,-1),(0,0),(-1,1)$. Write $B_{n,k}$ for its count. The leading equivalent for $k=1$ is the classical labeled Eulerian oriented graph result of McKay~\cite{mckay}, distinct from Eulerian digraphs with both directions permitted. For fixed $k$ we derive the explicit finite-size expansion
+\begin{theorem}[Balanced case]\label{thm:balanced}
+\[
+ B_{n,k}=3^{k\binom n2}\sqrt n (4\pi kn/3)^{-(n-1)/2}e^{-3/(8k)}
+ \left(1+\frac{24k-13}{64k^2 n}+O_k(n^{-3/2})\right).
+\]
+\end{theorem}
+\begin{proof}
+The centered pair factor is $\psi(t_i-t_j)=(1+2\cos(t_i-t_j))/3$. The integrand is invariant under simultaneous phase rotation; fix one phase to zero. The modulus is strictly below one outside any zero arc, and on a small box it satisfies $|\psi(z)|\le e^{-z^2/3}$. If no coordinate is within circular distance $\delta/2$ of at least $n/2$ coordinates, then $\Omega(n^2)$ pairs contract. Otherwise choose such a coordinate as anchor, calling the phases within $\delta$ good. Each outside phase has at least $n/2$ cross pairs with distance at least $\delta/2$; all good-good differences are at most $2\delta$. The good Gaussian integral after fixing the chosen anchor is $H_m=\sqrt m(4\pi km/3)^{-(m-1)/2}$ by the reduced Laplacian determinant. Outside the fixed final gauge box with all phases within $2\delta$ of team $n$, at least one phase is outside the chosen good cluster. The bound $n\sum_{l\ge1}\binom nl\rho^{kln/2}H_{n-l}/H_n=O(e^{-c n})$ follows from $H_{n-l}/H_n\le C^{l+1}n^{l/2}$ for $n-l\ge n/2$. This avoids treating an isolated phase as the only possible anchor.
+
+On the gauge box all differences in the normalized Gaussian have representation $D_{ij}=(Z_i-Z_j)/\sqrt\lambda$, $\lambda=2kn/3$. The log expansion is $\log\psi(z)=-z^2/3-z^4/36-13z^6/3240+O(z^8)$. Set $J=-(k/36)\sum D_{ij}^4$, $U=-(13k/3240)\sum D_{ij}^6$. Both are nonpositive, and the exact residual log is nonpositive on the box. By the exponential comparison the eighth-order remainder costs $O(n^{-2})$, and the Gaussian complement of the box is exponentially negligible. The exact moments are
+\[
+ \mathbb EJ=-\frac3{8k}(1-1/n),\quad \mathbb E U=-\frac{13}{16k^2 n}(1-1/n),\quad
+ \mathrm{Var}\,J=\frac{39}{32k^2 n}+O(n^{-2}).
+\]
+For the variance, disjoint edges are independent; adjacent edge differences have correlation $\pm1/2$. For standard Gaussian $Z,W$ with correlation $r$, $\mathrm{Cov}(Z^4,W^4)=72r^2+24r^4$; multiplying by $(2/\lambda)^4$ and counting intersecting ordered edge pairs gives the displayed value. The norm $\|U\|_2=O(1/n)$ by triangle inequality. Also $\|J-\mathbb EJ\|_3=O(n^{-1/2})$ by the fourth moment: only overlap patterns in which no edge position is independent of all others survive, involving at most six vertices among four edge positions; each moment is bounded. Thus the unscaled fourth moment is $O(n^6)$ and scaling by $\lambda^{-8}$ gives $O(n^{-2})$. Taylor on nonpositive real intervals, plus Cauchy--Schwarz for the cross term, gives
+\[
+ \mathbb E e^{J+U}=e^{\mathbb EJ}\{1+\tfrac12\mathrm{Var}\,J+\mathbb E U\}+O(n^{-3/2}).
+\]
+The coefficient is $3/(8k)+39/(64k^2)-13/(16k^2)=(24k-13)/(64k^2)$, proving the expansion.
+\end{proof}
+The classical Schur bialternant identity also gives an exact representation-theoretic interpretation. For $\delta_n=(n-1,n-2,\dots,0)$,
+\[
+ \prod_{i<j}(1+x_i/x_j+x_j/x_i)=(\prod_i x_i)^{-(n-1)}s_{2\delta_n}(x).
+\]
+Thus $B_{n,k}$ is the central monomial coefficient of $s_{2\delta_n}^k$, equivalently the zero-weight multiplicity of $V(2\rho)^{\otimes k}$ for $\mathrm{SL}_n$. At $k=1$ it is the Kostka number $K_{2\delta_n,(n-1)^n}$ and OEIS A007081~\cite{balancedoeis}. McKay's leading equivalent (1990) and Wang's bounded-multiplicity extension (1997)~\cite{wang} are prior art; the latter uses an unweighted range of edge multiplicities, unlike $k$ labeled ternary fixtures. We make no priority claim for this finite-size correction or its classical algebraic identity. The balanced case is singular in the general covariance formula and cannot be obtained by inserting $b=0$ in Theorem~\ref{thm:general}.
+
+\input{correction-series.tex}
+\input{asymptotic-extensions.tex}
+\input{additional-results.tex}

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="921.6pt" height="590.4pt" viewBox="0 0 921.6 590.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>One point, opposite dependence</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>One point, opposite dependence</dc:title>
+    <dc:description>Exact example conditioned on every team finishing on 13 or 14 points in the uniform seven-team double-league model. Before and after observing a disjoint draw: 83.33 to 84.07 percent, or 66.67 to 66.35 percent, respectively.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 590.4 
+L 921.6 590.4 
+L 921.6 0 
+L 0 0 
+z
+" style="fill: #f9fafb"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 52.5312 181.2528 
+L 869.0688 181.2528 
+Q 881.9712 181.2528 881.9712 172.9872 
+L 881.9712 127.5264 
+Q 881.9712 119.2608 869.0688 119.2608 
+L 52.5312 119.2608 
+Q 39.6288 119.2608 39.6288 127.5264 
+L 39.6288 172.9872 
+Q 39.6288 181.2528 52.5312 181.2528 
+z
+" style="fill: #ffffff; stroke: #d7e0e7; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 52.5312 546.12 
+L 869.0688 546.12 
+Q 881.9712 546.12 881.9712 537.8544 
+L 881.9712 484.128 
+Q 881.9712 475.8624 869.0688 475.8624 
+L 52.5312 475.8624 
+Q 39.6288 475.8624 39.6288 484.128 
+L 39.6288 537.8544 
+Q 39.6288 546.12 52.5312 546.12 
+z
+" style="fill: #ffffff; stroke: #d7e0e7; stroke-linejoin: miter"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_4">
+    <path d="M 460.8 432.7632 
+L 870.912 432.7632 
+L 870.912 226.1232 
+L 460.8 226.1232 
+z
+" style="fill: #f9fafb"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 665.856 432.7632 
+L 665.856 226.1232 
+" clip-path="url(#p5e2c8213f0)" style="fill: none; stroke: #14263c; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_2">
+      <path d="M 472.406943 432.7632 
+L 472.406943 226.1232 
+" clip-path="url(#p5e2c8213f0)" style="fill: none; stroke: #d7e0e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_3"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #50647a" x="472.406943" y="450.881325" transform="rotate(-0 472.406943 450.881325)">−1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_4">
+      <path d="M 569.131472 432.7632 
+L 569.131472 226.1232 
+" clip-path="url(#p5e2c8213f0)" style="fill: none; stroke: #d7e0e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #50647a" x="569.131472" y="450.881325" transform="rotate(-0 569.131472 450.881325)">−0.5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_6">
+      <path d="M 665.856 432.7632 
+L 665.856 226.1232 
+" clip-path="url(#p5e2c8213f0)" style="fill: none; stroke: #d7e0e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #50647a" x="665.856" y="450.881325" transform="rotate(-0 665.856 450.881325)">0</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_8">
+      <path d="M 762.580528 432.7632 
+L 762.580528 226.1232 
+" clip-path="url(#p5e2c8213f0)" style="fill: none; stroke: #d7e0e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #50647a" x="762.580528" y="450.881325" transform="rotate(-0 762.580528 450.881325)">+0.5</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_10">
+      <path d="M 859.305057 432.7632 
+L 859.305057 226.1232 
+" clip-path="url(#p5e2c8213f0)" style="fill: none; stroke: #d7e0e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #50647a" x="859.305057" y="450.881325" transform="rotate(-0 859.305057 450.881325)">+1</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_12">
+    <path d="M 665.856 269.705455 
+L 808.481992 269.705455 
+" clip-path="url(#p5e2c8213f0)" style="fill: none; stroke: #176e87; stroke-width: 5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 665.856 371.773091 
+L 605.111762 371.773091 
+" clip-path="url(#p5e2c8213f0)" style="fill: none; stroke: #ae5729; stroke-width: 5; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #176e87" x="808.481992" y="249.667636" transform="rotate(-0 808.481992 249.667636)">+0.737</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ae5729" x="605.111762" y="351.735273" transform="rotate(-0 605.111762 351.735273)">−0.314</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mc4b9716224" d="M 0 6.324555 
+C 1.677292 6.324555 3.286112 5.65816 4.472136 4.472136 
+C 5.65816 3.286112 6.324555 1.677292 6.324555 0 
+C 6.324555 -1.677292 5.65816 -3.286112 4.472136 -4.472136 
+C 3.286112 -5.65816 1.677292 -6.324555 0 -6.324555 
+C -1.677292 -6.324555 -3.286112 -5.65816 -4.472136 -4.472136 
+C -5.65816 -3.286112 -6.324555 -1.677292 -6.324555 0 
+C -6.324555 1.677292 -5.65816 3.286112 -4.472136 4.472136 
+C -3.286112 5.65816 -1.677292 6.324555 0 6.324555 
+z
+" style="stroke: #f9fafb; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#p5e2c8213f0)">
+     <use xlink:href="#mc4b9716224" x="808.481992" y="269.705455" style="fill: #176e87; stroke: #f9fafb; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m21c886b696" d="M 0 6.324555 
+C 1.677292 6.324555 3.286112 5.65816 4.472136 4.472136 
+C 5.65816 3.286112 6.324555 1.677292 6.324555 0 
+C 6.324555 -1.677292 5.65816 -3.286112 4.472136 -4.472136 
+C 3.286112 -5.65816 1.677292 -6.324555 0 -6.324555 
+C -1.677292 -6.324555 -3.286112 -5.65816 -4.472136 -4.472136 
+C -5.65816 -3.286112 -6.324555 -1.677292 -6.324555 0 
+C -6.324555 1.677292 -5.65816 3.286112 -4.472136 4.472136 
+C -3.286112 5.65816 -1.677292 6.324555 0 6.324555 
+z
+" style="stroke: #f9fafb; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#p5e2c8213f0)">
+     <use xlink:href="#m21c886b696" x="605.111762" y="371.773091" style="fill: #ae5729; stroke: #f9fafb; stroke-width: 1.5"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #176e87" x="50.688" y="36.37365" transform="rotate(-0 50.688 36.37365)">EQUAL-SCORE LEAGUES  /  EXACT EXAMPLE</text>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 30px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #14263c" x="50.688" y="76.764525" transform="rotate(-0 50.688 76.764525)">One point, opposite dependence</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #50647a" x="50.688" y="104.231125" transform="rotate(-0 50.688 104.231125)">Uniform result sequences  ·  3–1–0 scoring  ·  7 teams  ·  2 matches per pair</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #14263c" x="67.2768" y="153.7862" transform="rotate(-0 67.2768 153.7862)">Observe a draw in  A–B</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #176e87" x="373.248" y="155.441825" transform="rotate(-0 373.248 155.441825)">→</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #14263c" x="446.976" y="153.510263" transform="rotate(-0 446.976 153.510263)">Does a draw in  C–D  become more likely?</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #50647a" x="50.688" y="208.808975" transform="rotate(-0 50.688 208.808975)">EVERY TEAM FINISHES ON</text>
+  </g>
+  <g id="text_15">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #50647a" x="460.8" y="208.808975" transform="rotate(-0 460.8 208.808975)">CHANGE IN P(C–D DRAWS)  ·  PERCENTAGE POINTS</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #14263c" x="50.688" y="248.410562" transform="rotate(-0 50.688 248.410562)">13 points</text>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #176e87" x="50.688" y="284.18755" transform="rotate(-0 50.688 284.18755)">83.33%  →  84.07%</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #50647a" x="50.688" y="308.862512" transform="rotate(-0 50.688 308.862512)">Before vs. after learning A–B drew</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #14263c" x="50.688" y="350.549763" transform="rotate(-0 50.688 350.549763)">14 points</text>
+  </g>
+  <g id="text_20">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ae5729" x="50.688" y="386.32675" transform="rotate(-0 50.688 386.32675)">66.67%  →  66.35%</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #50647a" x="50.688" y="411.001712" transform="rotate(-0 50.688 411.001712)">Before vs. after learning A–B drew</text>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #176e87" x="67.2768" y="502.828175" transform="rotate(-0 67.2768 502.828175)">PROVED BEYOND THIS EXAMPLE</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #14263c" x="67.2768" y="527.862387" transform="rotate(-0 67.2768 527.862387)">For n ≥ 500: positive at P = 2n − 1, negative at P = 2n (a sufficient bound).</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #50647a" x="50.688" y="571.000113" transform="rotate(-0 50.688 571.000113)">Four different teams. Two different conditioning events. A mathematical model, not a match forecast.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5e2c8213f0">
+   <rect x="460.8" y="226.1232" width="410.112" height="206.64"/>
+  </clipPath>
+ </defs>
+</svg>

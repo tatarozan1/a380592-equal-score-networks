@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you cite this unrefereed AI-assisted research project, please use the following information and disclose its AI-assisted nature."
+title: "One point changes the network of an equal-score league"
+type: software
+authors:
+  - name: "A380592 research project (led by Ozan TATAR)"
+contact:
+  - given-names: Ozan
+    family-names: TATAR
+version: 1.0.0
+date-released: 2026-12-29
+repository-code: "https://github.com/tatarozan1/a380592-equal-score-networks"
+keywords:
+  - enumerative combinatorics
+  - random graphs
+  - round robin
+  - OEIS A380592
+  - AI-assisted research
+abstract: "Unrefereed AI-assisted mathematical research on exact counts, connectivity, and conditional covariance in equal-score round-robin leagues. Ozan TATAR initiated, directed and coordinated the project; AI agents contributed mathematical derivations, computations, code, and technical reviews under his direction. No human peer review is claimed."

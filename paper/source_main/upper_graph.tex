@@ -1,0 +1,261 @@
+\section{The upper-score draw network: cycles to a giant component}
+\label{sec:upper-graph}
+Here we fix the original double league with $3,1,0$ scoring and
+condition on the exact common score $P=3(n-1)-s$, for a fixed
+integer $s\ge2$ as $n\to\infty$. Let $F$ be the multigraph of
+drawn fixtures with two available distinguished slots per opponent
+pair. Put $r\in\{0,1,2\}$ with $r\equiv-s\pmod3$, $\mu=2s$, and
+\[
+ f_r(z)=\sum_{j\ge0}\frac{z^{r+3j}}{(r+3j)!},\quad
+ \frac{\lambda f_r'(\lambda)}{f_r(\lambda)}=\mu,\qquad
+ p_h=\frac{\lambda^h}{h!\,f_r(\lambda)}\quad(h\equiv r\bmod3).
+\]
+Other $p_h$ are zero. Write $H\sim p$, $g(x)=f_r(\lambda x)/f_r(\lambda)$,
+$\sigma^2=\Var H$, $\nu=\E[H(H-1)]$, and
+$H_n=\sqrt n(\pi n)^{-(n-1)/2}$. The saddle exists uniquely:
+the mean increases strictly with $\log\lambda$ (derivative the
+positive variance), from $r$ to infinity by the positive series.
+
+\begin{theorem}[Upper fixed-defect graph law]
+\label{thm:upper-graph}
+Sample iid degrees of law $p$ conditioned on their sum being $2sn$,
+pair their stubs uniformly and color each edge independently and
+uniformly with one of the two fixture labels. Condition on
+having no loops and no two edges using the same pair and color.
+The resulting graph law $Q_n$ and the actual league draw-graph law
+differ by $o(1)$ in total variation. In particular, writing $C_1,C_2$
+for the largest two draw components,
+\[
+ |C_1|/n\longrightarrow\eta_s,\qquad |C_2|/n\longrightarrow0
+ \quad\text{in probability},
+\]
+where
+\[
+ \eta_s=\begin{cases}
+ 1-p_0,&s\equiv0\pmod3,\\
+ 1,&s\equiv1\pmod3,\\
+ 1-g(\xi),&s\equiv2\pmod3,
+ \end{cases}
+\]
+and in the last case $\xi\in(0,1)$ is the unique interior root
+$g'(\xi)=\mu\xi$. In that case the number of isolated two-club
+one-draw components divided by $n$ tends to $p_1^2/(4s)$ in probability.
+For $M=n(n-1)$ the same proof gives the leading count
+\begin{align*}
+ A(n,3(n-1)-s)\sim{}&
+ 2^{M-ns}H_n(2sn-1)!!\,2^{ns}
+ \left[\frac{f_r(\lambda)}{\lambda^{2s}}\right]^n
+ \frac{3}{\sqrt{2\pi n\sigma^2}}\\
+ &{}\times\exp\left(\frac s2-\frac14-\frac{\sigma^2}{36}
+              -\frac{\nu}{4s}-\frac{\nu^2}{32s^2}\right).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+\emph{Comparison measure.}
+There are exactly $ns$ draws by total points. If $h_i$ is a club's
+draw degree, its required number of wins is $n-1-(s+h_i)/3$, so
+$h_i\equiv-s\pmod3$. Conversely, for a colored draw multigraph $F$
+satisfying the congruences and total, valid completions are
+orientations of $G=2K_n-F$ with these prescribed win counts.
+For a degree vector in $Q_n$ there are $(2sn-1)!!$ pairings and
+$2^{ns}$ color assignments. Each valid $F$ has
+$\prod_i h_i!$ marked-stub preimages, cancelling the reciprocal
+factorials in the conditioned degree probabilities. Thus $Q_n$
+is uniform over valid draw graphs; the true draw-graph law is
+weighted by the number $W(F)$ of decisive orientations, with
+impossible win vectors assigned weight zero.
+
+The integer variable $(H-r)/3$ has span one and variance
+$\sigma^2/9$, finite exponential moments, and integer mean.
+The local central limit theorem (or Fourier inversion at the mean,
+using the quadratic characteristic expansion and strict contraction
+off zero) gives
+$\Prob(\sum H_i=2sn)\sim3/\sqrt{2\pi n\sigma^2}$.
+Conditioning costs $O(\sqrt n)$ in probability bounds;
+Chebyshev for any fixed empirical moment or frequency and
+factorial tails therefore imply convergence of those moments and
+frequencies in probability, maximum degree $\Delta\le\log^2 n$
+with probability tending to one, and
+$\Prob(\Delta>n/4)\le e^{-c_s n\log n}$ for large $n$.
+
+The expected number of loops in the pairing is
+$\sum_i\binom{h_i}{2}/(2sn-1)\to\nu/(4s)$ on typical profiles.
+The expected number of same-color double edges is
+$\sum_{i<j}2\binom{h_i}{2}\binom{h_j}{2}
+/[2(2sn-1)(2sn-3)]\to\nu^2/(32s^2)$.
+Their fixed mixed factorial moments tend uniformly to those of
+independent Poisson variables: vertex-disjoint defects give the
+products of the means, whereas compatible overlapping distinct
+loops or double-edge defects contain at least two cycles in
+a component. They therefore prescribe more edges than vertices
+in at least one component. For a fixed such pattern on $v$
+vertices with $e$ prescribed edges, the contribution is
+$O(n^{v-e}\log^{O(1)} n)=o(1)$, using the maximum-degree bound;
+incompatible patterns contribute zero. The validity probability
+tends to $\exp[-\nu/(4s)-\nu^2/(32s^2)]>0$ by Poisson convergence.
+Consequently the degree bounds, including the extreme factorial tail,
+still hold in $Q_n$.
+
+\emph{A uniform orientation majorant.}
+The displacement of the required win vector from half the
+residual degree is $b_i=(h_i-2s)/6$, $\sum_i b_i=0$.
+The prescribed orientation probability is the normalized
+torus integral of
+\[
+ e^{-i b\cdot\theta}
+ \prod_{ij\in G}\cos((\theta_i-\theta_j)/2).
+\]
+This is the ordinary integer-coefficient characteristic integral
+(the whole product is periodic even at odd degrees).
+Common rotation is immaterial; fix one angle to zero.
+
+We first bound the probability of \emph{any} prescribed integer
+outdegree vector on a retained graph on $m=n-O_s(1)$ vertices,
+with at most $sn$ slots deleted from $2K_m$ and maximum deleted
+degree $\le n/4$. Choose $0<\delta<\pi/8$. If no anchor has at least
+$m/2$ angles within circular distance $\delta/2$, then
+$\Omega(m^2)$ pairs are far: removing $O(n)$ slots leaves
+exponential contraction $e^{-\Omega(n^2)}$. Otherwise choose an
+anchor and retain the $u=m-j\ge m/2$ angles within distance $\delta$.
+Each outsider has at least $m-n/4-2$ surviving slots to the
+inner $\delta/2$ core, at circular distance $\ge\delta/2$.
+These slot sets for different outsiders are disjoint, giving a
+factor $e^{-cnj}$ for some $c>0$. The absolute integrand is invariant
+under a change of gauge. The retained angles, after gauging their
+anchor, have real differences bounded by $2\delta$ and their cosine
+modulus is bounded by the Gaussian with exponent
+$-\theta^\top L_{G[u]}\theta/8$. Writing $L_{\rm del}$ for the
+deleted-slot Laplacian on these vertices,
+$\|L_{\rm del}\|\le n/2$ and $\operatorname{tr}L_{\rm del}\le2sn$;
+on $\mathbf1^\perp$ the eigenvalues of $L_{\rm del}/(2u)$ are
+bounded by a constant less than one. Thus the Gaussian determinant
+inflation is
+$\det_{\mathbf1^\perp}(I-L_{\rm del}/(2u))^{-1/2}\le e^{O_s(1)}$.
+The Gaussian integral is at most this factor times $H_u$:
+indeed a reduced Laplacian determinant is $1/u$ times its
+nonzero-eigenvalue product, and the normalized Gaussian integral
+for $2K_u$ equals $H_u$.
+
+Outside the original anchored cube of radius $2\delta$, necessarily
+$j\ge1$. The ratio $H_{m-j}/H_m\le C^{j+1}m^{j/2}$,
+the $m$ choices of anchor and $\binom mj$ choices of outsider set
+show relative exterior error $O(e^{-c'n})$ for some $c'>0$.
+Here the no-majority contribution is even smaller.
+Within the original cube all differences are $\le4\delta<\pi/2$,
+and the Gaussian majorant applies there as well. This proves the
+bound $C_s H_m$ on arbitrary prescribed-vector probabilities.
+
+For an arbitrary deleted graph on $n$ vertices remove
+$U=\{i:h_i>n/4\}$, at most $8s$ vertices. Condition on all
+orientations touching $U$; apply the preceding prescribed-vector
+bound to the remaining low-degree induced graph and average.
+It follows that
+\[
+ Y(F):=\frac{W(F)}{2^{M-ns}H_n}
+ \le C_s H_{n-|U|}/H_n=O_s(n^{4s}),
+\]
+and $Y=O_s(1)$ if $\Delta\le n/4$.
+This global bound is what permits the comparison measure transfer.
+
+\emph{Typical orientation asymptotic.}
+For $\Delta\le\log^2n$ and
+$n^{-1}\sum_i(h_i-2s)^2\to\sigma^2$, the reduced Gaussian
+normalizer relative to $H_n$ is
+$\det_{\mathbf1^\perp}(I-L_F/(2n))^{-1/2}=\exp(s/2+o(1))$,
+since $\operatorname{tr}L_F=2sn$ and
+$\operatorname{tr}L_F^2\le2\Delta\operatorname{tr}L_F$.
+The centered Gaussian has covariance $4(L_G|_{\mathbf1^\perp})^{-1}$,
+where $L_G=2nI-L_F$ on $\mathbf1^\perp$.
+Its phase expectation equals
+\[
+ \E_G e^{-i b\cdot\theta}
+ =\exp(-2b^\top L_G^{-1}b)=\exp(-\sigma^2/36+o(1)),
+\]
+because $L_G^{-1}=(2n)^{-1}I+O(\Delta/n^2)$ there.
+The fourth log term is $J=-\sum_{ij\in G}(\theta_i-\theta_j)^4/192$.
+All difference variances equal $4/n+O(\Delta/n^2)$, so
+$\E_G J=-1/4+o(1)$. For jointly centered Gaussian differences
+$X,Z$, $\operatorname{Cov}(X^4,Z^4)=
+72\Var X\,\Var Z\,\operatorname{Cov}(X,Z)^2+
+24\operatorname{Cov}(X,Z)^4$.
+Their covariance is $O(\Delta/n^2)$ on disjoint pairs and
+$O(1/n)$ on pairs sharing an endpoint. Summing over the
+$O(n^4)$ and $O(n^3)$ such ordered pairs gives
+$\Var_G J=O(1/n+\Delta^2/n^2+\Delta^4/n^4)=o(1)$.
+The expected total absolute sixth powers is $O(1/n)$.
+On the cube the exact postquadratic log and $J$ are nonpositive,
+so the exponential difference is bounded by the log remainder.
+The Gaussian complement is exponentially small; hence the
+quartic multiplier converges in $L^1$ to $e^{-1/4}$, and the
+bounded complex phase can multiply this estimate without any
+independence assumption. Together with the outer bound,
+\[
+ Y(F)=\exp(s/2-1/4-\sigma^2/36)+o(1)
+\]
+uniformly on typical profiles with prescribed vanishing
+empirical second-moment tolerance.
+
+Under $Q_n$, convergence in probability, the uniform bound when
+$\Delta\le n/4$, and the polynomial bound times factorial tail
+on its complement give convergence in $L^1$ to this positive
+constant. The actual law has density $Y/\E_{Q_n}Y$ relative to
+$Q_n$, proving total variation convergence. Multiplying the
+valid-graph count
+\[
+ (2sn-1)!!\,2^{ns}
+ \left[f_r(\lambda)/\lambda^{2s}\right]^n
+ \Prob\Big(\sum H_i=2sn\Big)
+ \Prob(\text{valid}\mid\sum H_i=2sn)
+\]
+by $\E_{Q_n} W$ gives the claimed asymptotic count.
+
+\emph{Graph limits.}
+The classical Janson--\L uczak configuration-model theorem
+\cite[Condition 2.1, Theorem 2.3(i), Remark 2.7]{jlgiant}
+applies before color validity. The empirical degree law has positive
+finite mean and bounded empirical second moment, the sum is even,
+and $\E H(H-2)=\sigma^2+4s^2-4s>0$.
+For random profiles, from any subsequence extract a further one
+with these convergences almost sure and apply the deterministic
+theorem conditionally on each realization; average the bounded
+failure probabilities. For $r=1$ the degree-one mass is positive,
+so there is one giant of fraction $1-g(\xi)$ and a sublinear
+second component. At $r=0$ remove isolates before applying the
+no-degree-one version, since mass at a degree at least three
+is positive; the retained fraction is $1-p_0$. At $r=2$ the
+same version applies with no isolates. The colors do not change
+connectivity, and subsequent validity has nonvanishing probability,
+so these probability limits survive both conditionings and the
+TV transfer. Given a typical profile with $N_1$ degree-one stubs,
+the number of pairs of such stubs has mean
+$\binom{N_1}{2}/(2sn-1)$ and variance $O(n)$:
+disjoint candidate pairs have joint probability
+$1/[(2sn-1)(2sn-3)]$, and overlapping candidates are incompatible.
+Each such pair is an isolated two-club one-draw component.
+Dividing by $n$ gives the stated limit, transferred as above.
+\end{proof}
+
+Exchangeability shows that the probability of two specified clubs
+sharing a draw component tends to $\eta_s^2$, since the sum of
+squared non-giant component sizes is at most $n|C_2|=o_p(n^2)$.
+At $s=2$, positive-series rational interval computation
+(with the saddle and interior root bracketed) gives
+\[
+\begin{aligned}
+ \eta_2&\in[0.9883051395,0.9883051397],\\
+ \eta_2^2&\in[0.9767470487,0.9767470491],\\
+ p_1^2/8&\in[0.0058349006,0.0058349008].
+\end{aligned}
+\]
+Thus at one point below the maximum the previously established
+draw-cycle law has same-component probability tending to $2/3$,
+whereas two points below the maximum this tends to about $97.67\%$.
+This is a statement about the \emph{draw} network at the upper
+boundary, distinct from the \emph{decisive} network at the lower
+boundary. Both are separately conditioned mathematical ensembles.
+The classical giant-component theorem is not new here; the
+heterogeneous score-constrained orientation weighting and its
+uniform majorant are the additional steps. The intervals enclose
+limit constants, not finite-league error bars or a threshold;
+all results fix $s$ first.

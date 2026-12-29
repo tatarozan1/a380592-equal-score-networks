@@ -1,0 +1,8 @@
+k=1: exclusion, weighted high pairs, inverse, and endpoint inequalities PASS
+k=2: exclusion, weighted high pairs, inverse, and endpoint inequalities PASS
+k=3: exclusion, weighted high pairs, inverse, and endpoint inequalities PASS
+k=4: exclusion, weighted high pairs, inverse, and endpoint inequalities PASS
+k=5: exclusion, weighted high pairs, inverse, and endpoint inequalities PASS
+k=8: exclusion, weighted high pairs, inverse, and endpoint inequalities PASS
+664 exact A2-policy inverse replays, including 366 on m>=3
+2048k^2 and single-round n=72 rational arithmetic PASS

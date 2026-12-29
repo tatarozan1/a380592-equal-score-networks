@@ -1,0 +1,7 @@
+R2 pi(1) lossless interval [0.2144750513, 0.2144750709]
+R2 pi(2) exponential base interval [0.5888160526, 0.5888161599]
+R2 v interval [0.4658524041, 0.4658524995]
+R3 q interval [0.1810905888, 0.1810905945]
+R3 k2 mean source cycle count interval [0.0104927711, 0.0104927719]
+R3 k2 probability at least one source cycle (%) interval [1.0437914066, 1.0437915288]
+PASS exact rational bracketing; numerical estimates are limits, not finite-n errors.

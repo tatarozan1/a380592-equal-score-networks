@@ -1,0 +1,48 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+df668f00e6c08cb63661aacc43d0e83388e2c60d
+checking Foundations.lean
+'A380592.fixture_product' depends on axioms: [propext]
+'A380592.two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A380592.full_modulus_rejects_aliases' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Polynomial.lean
+'A380592.coeff_is_history_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+checking Characters.lean
+'A380592.cyclic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A380592.twisted_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A380592.large_zero_support' depends on axioms: [propext, Quot.sound, Classical.choice]
+checking Box.lean
+'A380592.eliminate_last_phase' depends on axioms: [propext, Quot.sound]
+'A380592.box_orthogonal' depends on axioms: [propext, Quot.sound, Classical.choice]
+checking Certificate.lean
+'A380592.Certificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A380592.Certificate.cast_residue' depends on axioms: [propext, Quot.sound]
+checking ScoreModel.lean
+'A380592.Certificate.every_score_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A380592.Certificate.count_upper' depends on axioms: [propext, Quot.sound, Classical.choice]
+'A380592.Certificate.direct2' depends on axioms: [propext, Quot.sound]
+'A380592.Certificate.direct3' depends on axioms: [propext, Quot.sound]
+checking Projection.lean
+'A380592.Certificate.eval_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A380592.Certificate.project_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking FullChecksum.lean
+'A380592.Certificate.checksum_iff_equal' depends on axioms: [propext, Quot.sound, Classical.choice]
+checking Small.lean
+'A380592.Certificate.projectResidue_sound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'A380592.Certificate.w29_root' depends on axioms: [propext, Quot.sound, Classical.choice]
+checking TwistedProjection.lean
+'A380592.Certificate.twistedProject_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A380592.Certificate.twistedResidue_sound' depends on axioms: [propext, Quot.sound, Classical.choice]
+checking ReducedProjection.lean
+'A380592.Certificate.reducedProject_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A380592.Certificate.reducedResidue_sound' depends on axioms: [propext, Quot.sound, Classical.choice]
+checking PolynomialLink.lean
+'A380592.Certificate.literal_coefficient_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+checking CertifiedRows.lean
+'A380592.Certificate.accepted12' depends on axioms: [propext]
+'A380592.Certificate.conditional12' depends on axioms: [propext, Quot.sound, Classical.choice]
+'A380592.Certificate.accepted13' depends on axioms: [propext]
+'A380592.Certificate.conditional13' depends on axioms: [propext, Quot.sound, Classical.choice]
+checking SmallEvaluation.lean
+'A380592.Certificate.eval2_reduced' depends on axioms: [propext, Quot.sound, Classical.choice]
+'A380592.Certificate.fft2' depends on axioms: [propext, Quot.sound, Classical.choice]
+PASS: 4 prerequisite modules + 10 new modules, actual reduced n2 Fourier and CRT theorem, direct n2/n3 counts, conditional n12/n13 CRT certificates.

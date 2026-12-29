@@ -1,0 +1,201 @@
+\subsection{The fragmentation hierarchy}
+Let $K_n$ be the number of weak components, $X_j$ the number
+of components on $j$ clubs, and retain the hypotheses $R\ge2$
+of Theorem~\ref{thm:connectivity}. Put
+$B=(LR^R)^{-1}$ and $\lambda_j=C_jB^j/j!$ for $j\ge m$.
+Define the exact moment $M_j(n)=\E X_j$.
+\begin{theorem}[Rare islands at every fixed order]\label{thm:fragmentation}
+For $R\ge2$ and fixed $k,R$, the disconnection probability satisfies
+\[
+ \Prob(K_n\ge2)=M_m(n)+M_{m+1}(n)+O(n^{-a(m+2)}),\qquad
+ \Prob(K_n\ge2)-M_m(n)\sim\lambda_{m+1}n^{-a(m+1)}.
+\]
+For every fixed integer $r\ge1$,
+\[
+ \boxed{\Prob(K_n\ge r+1)\sim\frac{\lambda_m^r}{r!}n^{-arm}.}
+\]
+Conditional on the latter event, with probability $1-O(n^{-a})$
+the graph consists of exactly $r$ islands of size $m$ and one
+connected block of size $n-rm$. On that good event, their vertex blocks are uniform
+and, conditional on this partition, the internal schedules are
+independent uniform connected schedules on the corresponding blocks.
+For each fixed $s\ge m$, the probability of disconnection with
+no component smaller than $s$ is asymptotic to $\lambda_s n^{-as}$;
+conditional on this event, the two sizes are $s,n-s$ with
+probability $1-O(n^{-a})$.
+\end{theorem}
+\begin{proof}
+The proof of Theorem~\ref{thm:connectivity} established that
+the probability $U_b$ of some separated set with both it
+and its complement of size at least fixed $b$ is $O(n^{-ab})$.
+Exact assembly yields, for any fixed nonnegative integers $r_j$,
+$t=\sum_j jr_j$ fixed,
+\[
+ \E\prod_j\binom{X_j}{r_j}
+ =\frac{(n)_t A_{n-t}}{A_n}
+ \prod_j\frac{(C_j/j!)^{r_j}}{r_j!}
+ =O(n^{-at}),
+\]
+where $(n)_t$ is the falling factorial. In particular
+$M_j(n)\sim\lambda_j n^{-aj}$. The event $X_m+X_{m+1}\ge1$
+implies disconnection for large $n$, and if disconnection occurs
+outside it then $U_{m+2}$ occurs. Bonferroni gives the first two
+assertions about the exact moments, because the second binomial
+moment of $X_m+X_{m+1}$ is $O(n^{-2am})$ and $m\ge2$.
+
+If $K_n\ge r+1$ but $X_m<r$, the union of its $r$ smallest
+components has size at least $rm+1$ and at most $rn/(r+1)$.
+Both it and its complement have size at least $rm+1$ for
+sufficiently large $n$, so $U_{rm+1}$ occurs.
+Conversely $X_m\ge r$ implies $K_n\ge r+1$ for $n>rm$.
+The difference between $\E\binom{X_m}r$ and $\Prob(X_m\ge r)$
+is bounded by $(r+1)\E\binom{X_m}{r+1}$.
+The exact assembly formula with $t=rm$ gives the boxed asymptotic;
+both error probabilities are $O(n^{-a(rm+1)})$.
+If there are at least $r+2$ components the same closed-set argument
+gives probability $O(n^{-a(r+1)m})$. On the remaining good event,
+every choice of unordered $r$ disjoint $m$-sets has exactly
+$A_m^r C_{n-rm}$ realizations, factorizing the schedule counts
+as claimed.
+
+Finally the exact two-block probability for sizes $s,n-s$ is
+$\binom n s C_sC_{n-s}/A_n$ for $n>2s$, asymptotic to
+$\lambda_s n^{-as}$ by the first theorem.
+If a disconnected league with minimum size at least $s$ is not
+of that shape, either its minimum size is at least $s+1$,
+giving $U_{s+1}$, or there are at least three components.
+The union of the two smallest then has size between $2s$ and
+$2n/3$, giving $U_{2s}$ for sufficiently large $n$.
+The two error bounds yield the relative $O(n^{-a})$ statement.
+\end{proof}
+This second term is relative to the exact $M_m(n)$, not a
+two-term power series replacing $M_m(n)$ with its leading
+equivalent. In the original second layer, $C_4=A_4=822$,
+$\lambda_3\simeq0.00531628$, $\lambda_4\simeq0.01608197$.
+Asymptotically the conditional probability of no three-club
+island given a disconnected graph is $\sim3.02504/n$.
+This is the exact next-size mechanism rather than a balanced
+split; the coefficients are illustrative approximations.
+A separate exact component-partition checker verifies the
+finite mixed moments on preserved totals.
+
+\subsection{Keeping orientations reverses the connectivity story}
+Orient each decisive fixture from winner to loser. A directed
+graph is strongly connected if every ordered pair of clubs is
+connected by a directed path. Reversing all arcs does not affect
+either weak or strong connectedness, so either convention in
+the colored pairing construction may be used. At $R=1$, every
+component is a cycle, hence weak and strong connectedness coincide.
+
+\begin{theorem}[Strong connectedness is exponentially rare at $R=2$]
+\label{thm:strong}
+For $3,1,0$ scoring, every fixed $k\ge1$, and $R=2$, let
+$\pi$ and $v$ be the nondegenerate record law and win variance
+in Theorem~\ref{thm:fixed}, and let $\Lambda$ be its collision
+constant. Then
+\[
+ \boxed{\Prob(G\text{ strongly connected})\sim
+ \sqrt{2\pi n v}\,e^{\Lambda-2-5/(2k)}\,\pi(2)^n.}
+\]
+Here $0<\pi(2)<1$ does not depend on $k$.
+For every even fixed $R\ge2$, the strong-connectedness probability
+tends to zero, while weak connectedness tends to one.
+\end{theorem}
+\begin{proof}
+At $R=2$, a club with $W_i=1$ has no losses and thus no incoming
+arcs. Strong connectedness requires $W_i\ge2$ for all $i$;
+since $\sum_i W_i=2n$, this forces $W_i=L_i=2$ for every club.
+Conversely in every balanced directed graph weak connectedness
+implies strong connectedness: the condensation into strongly
+connected components is acyclic; a source of this condensation
+has zero entering arcs and balance forces zero leaving arcs.
+Thus a weak component cannot contain more than one strong component.
+
+The number $B_n$ of schedules with $W_i=L_i=2$ is the regular
+colored directed configuration count. The regular version of the
+collision lemma in Section~4 (its loop and double-slot means at
+the constant profile) gives
+\[
+ B_n\sim\frac{(2n)!k^{2n}}{4^n}\,e^{-2-5/(2k)}.
+\]
+Indeed $\rho=2$, $A=B=2$, $C=4$ in the collision formula, so
+$\Lambda_{\rm reg}=2+(4+16)/(8k)=2+5/(2k)$.
+With these constant records the uncolored pairing probability
+that a specified $j$-set is separated is $1/\binom{2n}{2j}$.
+After validity conditioning, whose probability tends to the
+strictly positive $e^{-2-5/(2k)}$, the probability of
+disconnection is bounded by a constant times
+$\sum_{j=1}^{\lfloor n/2\rfloor}\binom n j^{-1}=O(1/n)$.
+Consequently the strongly connected count is $B_n(1-o(1))$.
+Dividing by Theorem~\ref{thm:fixed}'s full fixed-score count and
+using $\pi(2)=\tau^2/(4F(\tau))$ proves the claim.
+For even $R$ the limiting positive proportion
+$\pi(R/2)>0$ of clubs with $W_i=R/2$ and $L_i=0$ forbids
+strong connectedness with probability tending to one, by the
+same record law. Weak connectedness follows from
+Theorem~\ref{thm:connectivity}.
+\end{proof}
+
+\paragraph{The same twelve-team example, now oriented.}
+For the exact score 24, strong connectedness forces the regular
+two-win, two-loss profile. A fresh exact labeled residual-record
+recurrence counts this profile; applying the component recurrence
+gives $20225621007958407148800$ strongly connected schedules.
+It agrees with literal enumeration at small sizes.
+The full score-24 denominator is the one in
+Section~\ref{sec:network-transition}. Thus:
+\begin{center}
+\begin{tabular}{@{}r r r@{}}\toprule
+Common score & Weakly connected & Strongly connected\\\midrule
+23 & $29.0861998\%$ & $29.0861998\%$\\
+24 & $99.9992003\%$ & $4.1704451\%$\\\bottomrule
+\end{tabular}
+\end{center}
+These are exact conditional probabilities displayed to seven
+decimal places. One point changes the network from mostly
+disconnected directed cycles to an overwhelmingly likely to be weakly joined
+structure with lossless source clubs, while genuine mutual
+directed reachability becomes exponentially rare as $n$ grows.
+No causal intervention in a real sports league is implied.
+
+\paragraph{Odd excess: a different obstruction.}
+For fixed odd $R\ge3$, the minimum win count
+$x_0=(R+1)/2$ has exactly one loss. Set
+$q_0=x_0\pi(x_0)/R<1$. In the colored pairing model, the
+numbers of proper source cycles of such clubs converge jointly,
+at every finite set of lengths, to independent Poisson variables
+with means $q_0^j/j$ for $j\ge3$ and
+$(1-1/k)q_0^2/2$ for $j=2$. Hence, with
+\[
+ \mu_0=-\log(1-q_0)-q_0-q_0^2/(2k)>0,
+\]
+\[
+ \limsup_{n\to\infty}\Prob(G\text{ strongly connected})
+ \le e^{-\mu_0}<1.
+\]
+To see this, under a typical conditioned profile let $d_0$ be the
+number of minimum-win clubs. For a specified length $j$ the
+number of cyclic stub choices is $(d_0)_j x_0^j/j$ and
+their pairing probability is $1/(Rn)_j$.
+For $j=2$ the two opposed arcs must have distinct slot colors;
+loops are forbidden. For any fixed list of cycle lengths,
+distinct source cycles must be vertex-disjoint since each
+head has only one incoming stub. Their disjoint factorial
+moments thus factorize asymptotically using $d_0/n\to\pi(x_0)$.
+Prescribing these finitely many cycles removes their incoming stubs
+and only finitely many outgoing stubs, preserving all empirical
+collision moments in the fixed-profile collision lemma. No
+remaining arc can use the unordered slot of a prescribed cycle
+edge: both endpoints are inside the cycle and their incoming
+stubs are exhausted. Thus the positive validity probability
+has the same limiting factor, which cancels when conditioning
+on validity. The typical-profile estimates hold with probability
+tending to one; exceptional profiles contribute at most a uniform
+bound on each fixed-length moment by $(d_0)_j/(Rn)_j\le (d_0/(Rn))^j$
+and $x_0/R<1$. The same inequality and the positive validity
+probability give a geometrically summable upper bound on all
+long-cycle expectations. This proves the Poisson limit of their
+total. Any such cycle is a proper source component (not all
+clubs can have the minimum record, because the average is $R$);
+a strongly connected graph cannot contain one. This is an
+obstruction bound, not an exact strong-connectivity limit.

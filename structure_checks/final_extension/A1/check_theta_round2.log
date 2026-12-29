@@ -1,0 +1,10 @@
+Independent exact rational bounds PASS
+Direct Fourier curvature (not Jacobi product), 90 phase/leg/g classes: endpoint, monotonicity, worst phase sanity PASS
+R=1 t*=1.3512949957 near-balance residual=None
+R=3 t*=2.3188063026 near-balance residual=0.45716700201999294
+R=10 t*=3.5427731790 near-balance residual=0.24584980402459422
+R=100 t*=5.8650556342 near-balance residual=0.15238921819625784
+R=1e+06 t*=14.6821923363 near-balance residual=0.06979548757471221
+R=1e+20 t*=44.5845157132 near-balance residual=0.02729156179876213
+R=1e+80 t*=171.1802623017 near-balance residual=0.008614303266995194
+R=3 strict positivity threshold 3, near-balance illustrations stable; not a proof from floating evaluations

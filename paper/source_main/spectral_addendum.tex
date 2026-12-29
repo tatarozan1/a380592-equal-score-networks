@@ -1,0 +1,124 @@
+\section{One draw compensates through directed outcomes}
+\label{sec:outcome-spectrum}
+A distinct finite phenomenon is visible when wins and losses are
+kept separate. Let $n\ge4$, with $k$ distinguishable fixtures per
+opponent pair and scoring $(w,d,0)$, $w>d\ge0$; put $b=w-2d$.
+The law may be uniform on the equal-score schedules or on a
+feasible fixed-common-score slice, or any law supported there
+that is invariant under team permutations and independent slot
+permutations. At fixture $(i,j,a)$ write $X_{ij,a}$ for its
+draw indicator and $Y_{ij,a}=1,-1,0$ for a win by $i$, win by
+$j$, and draw respectively. Put $Y_{ji,a}=-Y_{ij,a}$, and write
+$x_{ij}=\sum_a X_{ij,a}$, $y_{ij}=\sum_a Y_{ij,a}$,
+$h_i=\sum_{j\ne i}x_{ij}$, $s_i=\sum_{j\ne i}y_{ij}$,
+and $T=\sum_{i<j}x_{ij}$. With $M=\binom n2$, denote
+\[
+q=\frac{\E T}{kM},\qquad t=\Var(T),\qquad
+U=\Var(h_i-2T/n)=\Var(h_i)-4t/n^2.
+\]
+The score formula
+$P_i=[kw(n-1)-b h_i+w s_i]/2$ and antisymmetry give the
+pathwise constraint $w s_i=b(h_i-2T/n)$.
+
+\begin{theorem}[Exact draw--orientation compensation and joint covariance]
+\label{thm:score-outcome-spectrum}
+For fixtures $e=(i,j,a)$ and $f=(i,l,c)$ on three distinct clubs,
+\[
+ \boxed{\Cov(X_e,Y_f)=
+ \frac{bU}{w k^2(n-1)(n-2)}.}
+\]
+If $q>0$, the conditional difference between the probabilities
+that $i$ wins and loses $f$, given that $e$ is drawn, is
+$bU/[wq k^2(n-1)(n-2)]$. Thus it favors a win over a loss
+strictly when $b>0$ and $U>0$; the sign reverses when $b<0$ and $U>0$.
+
+The covariance matrix of the $3kM$ one-hot outcome coordinates
+also has an exact finite spectral reduction. Define
+\[
+\begin{gathered}
+ v_X=\Var(x_{12}),\quad v_Y=\Var(y_{12}),\quad
+ \rho_0=t/M,\quad \rho_1=\frac{nU}{(n-1)(n-2)},\\
+ \rho_2=\frac{Mv_X-\rho_0-(n-1)\rho_1}{M-n},\qquad
+ \alpha=\frac bw\sqrt{\frac{n-2}{n}},\\
+ \eta_1=\alpha^2\rho_1,\qquad
+ \eta_2=\frac{Mv_Y-(n-1)\eta_1}{M-n+1}.
+\end{gathered}
+\]
+For $k>1$ set $L_X=(k^2q(1-q)-v_X)/(k(k-1))$ and
+$L_Y=(k^2(1-q)-v_Y)/(k(k-1))$. The eigenvalues, counted
+with multiplicities (coincident values add), are
+\[
+\begin{array}{c|r}
+\text{eigenvalue}&\text{multiplicity}\\\hline
+0& kM+n-1\\
+3L_X/2&(k-1)M\\
+L_Y/2&(k-1)M\\
+3\rho_0/(2k)&1\\
+3\rho_2/(2k)&M-n\\
+\eta_2/(2k)&M-n+1\\
+(3+\alpha^2)\rho_1/(2k)&n-1 .
+\end{array}
+\]
+For $k=1$ omit the two slot-contrast rows. Extra zero
+eigenvalues are possible; for $b\ne0$ and a fixed score,
+$T$ is fixed so $\rho_0=0$. Balanced scoring need not fix $T$.
+\end{theorem}
+\begin{proof}
+Invariance makes $\E Y_f=0$. A team transposition reverses the
+margin but preserves the draw coordinate on the same or a
+disjoint pair, so these cross covariances vanish. For a shared
+team take both fixtures' viewpoints outward from the club;
+their cross covariance is a common value $\gamma/k^2$.
+Summing over the ordered adjacent pairs at club $i$ gives
+$\Cov(h_i,s_i)=(n-1)(n-2)\gamma=(b/w)U$, where
+$\Cov(h_i,T)=2t/n$ follows by symmetry from $\sum_i h_i=2T$.
+This proves the first claim and, on division by $q$, the
+conditional difference.
+
+For the spectral claim use unsigned and signed vertex--pair
+incidence matrices $B$ and $A$, with $A$ signed according to the
+chosen win viewpoint, so $BB^{\mathsf T}=(n-2)I+J$ and
+$AA^{\mathsf T}=nI-J$ ($J$ is the all-ones matrix).
+Draw-pair covariance depends only on whether two pairs are equal,
+adjacent or disjoint. It lies in the span of $I,B^{\mathsf T}B,J$
+and hence has the three orthogonal spaces: constants, additive
+zero-sum team directions $B^{\mathsf T}z$, and $\ker B$.
+Their dimensions are $1,n-1,M-n$. The total-draw variance,
+centered team-draw variance and trace $Mv_X$ give respectively
+$\rho_0$, $\rho_1$ and $\rho_2$ as above. The directed-margin
+covariance is $v_Y I+\theta(A^{\mathsf T}A-2I)$ for some
+$\theta$: disjoint terms vanish and shared-team signs are
+those of the incidence matrix. Its gradient and cycle spaces
+$\operatorname{im} A^{\mathsf T}$ and $\ker A$ have dimensions
+$n-1,M-n+1$. The pathwise constraint gives $A C_Y A^{\mathsf T}=(b/w)^2\Cov(g)$, where $g_i=h_i-2T/n$ and $C_Y$ is the pair-margin covariance. On zero-sum team vectors this has eigenvalue $(b/w)^2(n-2)\rho_1$; dividing by $n$ gives $\eta_1$. The trace gives $\eta_2$.
+The cross matrix is $\gamma B^{\mathsf T}A$ with
+$\gamma=(b/w)\rho_1/n$. For unit zero-sum $z$ the normalized
+directions $B^{\mathsf T}z/\sqrt{n-2}$ and
+$A^{\mathsf T}z/\sqrt n$ consequently have the common block
+$\rho_1\left(\begin{smallmatrix}1&\alpha\\\alpha&\alpha^2\end{smallmatrix}\right)$,
+with rank at most one. All other pair-space cross terms vanish.
+
+The normalized slot-constant coordinates divide this pair-sum
+covariance by $k$. Independent slot permutations isolate the
+within-pair contrast spaces, whose eigenvalues are $L_X,L_Y$
+from their traces and pair-sum variances; their cross terms
+vanish by endpoint reversal. Finally orthogonal one-hot
+coordinates are the zero direction (sum of outcome indicators),
+$\sqrt{3/2}(X-q)$, and $Y/\sqrt2$. Scaling the preceding blocks
+gives precisely the displayed spectrum, with dimensions summing
+to $3kM$.
+\end{proof}
+
+For example, the preserved exact seven-team double-league data
+at score 14 give $U=138884040/91487579$ and $q=2/3$.
+The conditional win-minus-loss probability in a second fixture
+sharing one club with the observed draw is
+$1157367/182975158\simeq0.00632527$ (about $0.633$ percentage
+points). It is inferred from the identity and exact recorded
+moments; it does not imply that the absolute win probability
+increases. A disjoint draw--margin covariance is zero, distinct
+from the disjoint draw--draw covariance considered earlier.
+The incidence-space decompositions are classical; here they
+yield a joint score-constrained covariance reduction. The
+displayed spectrum was checked by literal small-league
+enumeration of the full one-hot covariance matrix.

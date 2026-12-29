@@ -1,0 +1,138 @@
+\section{A one-point transition in the connectedness of the league}
+\label{sec:network-transition}
+We now specialize to $3,1,0$ scoring. For fixed positive integers $k,R$,
+write $A_n=A(n,k(n-1)+R)$ for the exact fixed-score count.
+Let $G$ be the graph of decisive fixtures, with parallel fixtures
+retained and directions forgotten for connectedness. Denote by $C_n$
+the count with $G$ connected, and set $A_0=1$. All probabilities below
+refer to uniformly selected labeled schedules in this fixed-score slice.
+
+\begin{theorem}[Weak connectivity and its sharp complement]
+\label{thm:connectivity}
+Put $m_*=\lceil 2R/k\rceil+1$. Both the slice and its connected
+subclass are nonempty exactly for $n\ge m_*$, for positive $n$.
+At $R=1$ and fixed $k$, as $n\to\infty$,
+\[
+ \Prob(G\text{ connected})\sim e^{1+1/(2k)}/n.
+\]
+At every fixed $R\ge2$ and fixed $k$, put
+\[
+ F(t)=\sum_{w\ge\lceil R/2\rceil}\frac{t^w}{w!(2w-R)!},\quad
+ \tau F'(\tau)/F(\tau)=R,\quad
+ L=\frac{k^R F(\tau)}{\tau^R}.
+\]
+Then with $a=R-1$ and $m=m_*$,
+\[
+ \boxed{\Prob(G\text{ disconnected})\sim
+ \frac{A_m}{m! (LR^R)^m}\,n^{-am}.}
+\]
+Conditional on disconnection there are exactly two components of
+sizes $m,n-m$ with probability $1-O(n^{-a})$.
+\end{theorem}
+\begin{proof}
+The records satisfy $2W_i-L_i=R$; on a set of $j$ clubs with no
+decisive cross fixture, wins and losses sum to the same number,
+which must be $Rj$. Capacity $Rj\le k\binom j2$ gives $j\ge m_*$.
+For $j\ge m_*$ take cyclic distances $1,\ldots,\lfloor(j-1)/2\rfloor$
+on $\mathbb Z/j\mathbb Z$. Each distance in each slot gives one win
+and one loss per club in a directed cyclic layer, with no reused
+unordered slot. For even $j$, additional layers come from pairs
+of slots on antipodal opponent pairs, orienting the two slots
+oppositely. There are $\lfloor k(j-1)/2\rfloor\ge R$ layers.
+Choose $R$, including a distance-one layer when $j\ge3$; for $j=2$
+the antipodal pairs suffice. All remaining fixtures are draws.
+This gives a connected schedule, including at $j=m_*$. In particular
+$C_m=A_m>0$.
+
+Removing the clubs outside a component of size $j$ subtracts
+$k(n-j)$ points from each member, preserving the excess $R$.
+Conversely arbitrary internal schedules at the same excess assemble
+uniquely by filling all cross games with draws. The component of
+one specified club therefore yields the exact recurrence
+\[
+ C_n=A_n-\sum_{j=1}^{n-1}\binom{n-1}{j-1}C_j A_{n-j}.
+\]
+Equivalently, for formal labeled exponential generating functions,
+\[\sum_{n\ge0}\frac{A_nz^n}{n!}=\exp\left(\sum_{n\ge1}\frac{C_nz^n}{n!}\right).\]
+This is the classical labeled assembly identity applied to
+score-preserving components, not a convergent power-series claim.
+
+For $R=1$, positivity $W_i\ge1$ and $\sum_i W_i=n$ force
+$W_i=L_i=1$. Thus the decisive arcs form permutation cycles:
+$C_1=0$, $C_2=k(k-1)$ and $C_j=(j-1)!k^j$ for $j\ge3$.
+The formal series for the full count is
+\[
+ A_n=n!k^n[z^n]\frac{e^{-z-z^2/(2k)}}{1-z}.
+\]
+The coefficient tends to $e^{-1-1/(2k)}$ by absolute
+convergence of the numerator's Taylor series at $1$.
+The connected count gives the claimed ratio.
+
+For $R\ge2$, the fixed-excess theorem (Theorem~\ref{thm:fixed})
+gives $A_n\sim D(Rn)!L^n/\sqrt n$ for a constant $D>0$.
+The span is one in the present scoring and $R>\lceil R/2\rceil$.
+Hence for every fixed $j$,
+\[
+ A_{n-j}/A_n\sim (LR^R)^{-j} n^{-Rj}.
+\]
+Let $X$ count components on $m$ clubs. Exact assembly gives
+$\E X=\binom n m A_m A_{n-m}/A_n$ and
+$\E\binom X2=\frac12\binom n m\binom{n-m}m A_m^2 A_{n-2m}/A_n
+=O(n^{-2am})$.
+The first two Bonferroni inequalities determine
+$\Prob(X\ge1)\sim\E X$.
+
+For completeness, all other splitting sizes must be controlled.
+The fixed-excess asymptotic and finitely many small sizes give
+$A_j\le C(Rj)!L^j/\sqrt j$ for every $j\ge1$, and
+$A_n\ge c(Rn)!L^n/\sqrt n$ for all sufficiently large $n$,
+where $C,c>0$ depend on the fixed parameters. For $j\le n/2$
+the probability that there exists a separated $j$-set is at most
+\[
+ \binom n j\frac{A_jA_{n-j}}{A_n}
+ \le \frac{\sqrt2 C^2}{c}\frac{\binom n j}{\binom{Rn}{Rj}}
+ \le \frac{\sqrt2 C^2}{c}\bigl(\binom n j\bigr)^{-a}.
+\]
+In the last inequality select $j$ positions in each of $R$
+blocks of $n$ positions. For each fixed $b\ge1$ the sum from
+$j=b$ to $\lfloor n/2\rfloor$ of this last binomial power is
+$O(n^{-ab})$: take the first term separately and bound the others
+by $n\bigl(\binom n{b+1}\bigr)^{-a}$. A disconnected graph has a component
+of size at most $n/2$; if no size-$m$ component occurs, this is
+at least $m+1$. Thus the other cases contribute $O(n^{-a(m+1)})$.
+The same bound and the second factorial moment exclude more
+than two components, except for conditional probability $O(n^{-a})$.
+\end{proof}
+
+In the double league at $R=2$, $m=3$ and $A_3=10$:
+all six fixtures internal to the triple must be decisive.
+Each team has two wins and two losses. Either the three opponent
+pairs split their two games (eight choices), or all pairs are swept
+around a directed triangle (two choices). This gives the leading
+disconnection constant $10/[6(L2^2)^3]\simeq0.00531628$.
+Under disconnection the small component is asymptotically a
+uniform one of these ten possibilities, since each internal
+schedule has the same number of completions in the complement.
+Thus disconnection at the second layer usually leaves a single
+three-team island, not two comparable-sized halves.
+
+\paragraph{Exact twelve-team contrast.}
+The following table uses the recurrence above and preserved
+score-resolved counts, not a simulation or a fitted asymptotic.
+\begin{center}\small
+\begin{tabular}{@{}r r r@{}}\toprule
+Common score & Total schedules & Schedules with connected $G$\\\midrule
+23 & $562119540928$ & $163499212800$\\
+24 & $484975117503418379523400$ & $484971238954399285313280$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The respective connected probabilities are about $29.0862\%$
+and $99.9992003\%$. This one-point contrast is exact at $n=12$.
+The theorem explains the opposite large-$n$ limits; the displayed
+asymptotic constants are not effective probability error bars at
+$n=12$. Connectivity here is weak connectivity, not directed
+reachability. The fixed-$R$ and fixed-$k$ order of limits matters.
+The recurrence and exact counts are checked by the bundled
+\texttt{structure\_checks/discovery/A3\_assembly\_check.py},
+which also enumerates small leagues independently.

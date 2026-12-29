@@ -1,0 +1,46 @@
+\subsection{Thirteen teams: exact reconstruction}
+For $n=13,L=38$ the full $r=n$ character filter is correction-free. The single base class (since $\gcd(13,38)=1$) uses 13 global twists. The exact result is
+\begin{center}\scriptsize\texttt{246478335656030570227917943621370868718143697123978627108521}.\end{center}
+There are 60 digits. All 223 shards are independently verified (coverage and mass, with separate CRT aggregation; not an independent reevaluation of every modular integrand) in both unlabeled and labeled mass: 9,338,434,700 sorted multisets and $38^{12}=9,065,737,908,494,995,456$ labeled base words. The 16-prime product has 225 bits, exceeding the stated integer upper bound of 211 bits; an independently computed 211-bit tightening is also supplied. Reconstruction by three separate CRT implementations (including direct weighted sum and balanced-tree combination) agrees. The observed wall time was 441.27 seconds with five concurrent workers. Prime tests and exact quotient computations precommitted before the large count give $a(13)\equiv89961\pmod{180180}$, matched by the final integer. A supplementary calculation with the distinct correction-free $L=37$ grid covers 217/217 shards, 7,097,210,372 base multisets and $37^{12}$ labeled weight; two new moduli give $a(13)\equiv5215\pmod{25013}$ and $a(13)\equiv791\pmod{17317}$. This was a separate 134.41-second, two-worker run. These two residues are additional exact witnesses, not a full second reconstruction. The independent narrower-grid sum below is not an input to the correction-free result.
+
+\subsection{Even smaller exact grids with bounded boundary corrections}
+The full $n$-character projection for any $L$ retains congruent profiles $s_i=P+L j_i$ with integer nonnegative $j_i$ and $n\mid\sum_i j_i$. If $n\ge4$ and $2(n-1)<L\le3(n-1)$, every false surviving profile has three levels: $h$ lower teams at $p$, $n-2h$ middle teams at $q=p+L$, and $h$ upper teams at $p+2L$. In fact $3L>6(n-1)$, and the sum of the level indices is strictly between zero and $2n$, hence is $n$; equal upper and lower counts follow. The score bounds on the upper and lower groups then imply
+\begin{align*}
+ 1\le h&\le \lfloor(6n-1-2L)/5\rfloor,\\
+ p&=2(h-1)+b',\qquad p+2L=3(h-1)+6(n-h)-a',\\
+ a',b'&\ge0,\quad a'+b'=6n-1-5h-2L,\quad 2(n-1)\le q\le3(n-1).
+\end{align*}
+For fixed $t=3(n-1)-L$, both the extreme sizes and these two budgets are bounded independently of $n$. Default each inter-class pair to a sweep by its higher team. A nondefault pair has higher-side loss, lower-side gain, and coefficient from the list
+\[ (0,0,1),\ (2,1,2),\ (3,3,2),\ (4,2,1),\ (5,4,2),\ (6,6,1). \]
+ Enumerate these exterior pairs: total losses for the upper teams are at most $ha'$, total gains for the lower teams at most $hb'$, since internal points obey their respective bounds. Residual coefficients of three smaller disjoint leagues then multiply; label-set choices contribute $n!/(h!h!(n-2h)!)$. Each nondefault cross pair spends at least one of the two budgets, so only boundedly many middle scores differ from their uniform baseline. Sorted deviation lists merge the residual requests into $O_t(1)$ distinct coefficient profiles (not a constant-time evaluation bound). Distinct exterior assignments and labeled extreme sets partition the false profiles, so this is exact.
+
+For $t=2$, $L=3(n-1)-2$, only $h=1$ is possible. Put $m=n-2$, $u=3(m-1)$, and let $C(c;d_1,\ldots,d_j)$ denote the $m$-team coefficient at $c+d_1,\ldots,c+d_j,c,\ldots,c$. The exact correction is $n(n-1)$ times
+\[
+ m C(u-2;-2)+4\binom m2 C(u-2;-1,-1)+4m C(u-1;-1)+4m(m-1) C(u-1;+2,-3).
+\]
+To see this, the low team's score is 0, 1 or 2. Score 2 entails mean maximum and no draws, impossible. Score 0 entails the low team loses every fixture and the high team drops four points by two draws against the middle teams. Its two fixtures can share an opponent or use distinct opponents. Score 1 entails one low draw and one high loss, at distinct fixtures not between the extreme teams, either against the same middle team or different ones. Counting the two labeled legs and the middle-team choices gives the displayed four coefficients with no overcount. For $n=13,L=34$ their exact weighted sum is
+\begin{center}\small\texttt{8224424941227836451211990570123292499380160}.\end{center}
+The smaller grid uses 2,993,124,435 base multisets; the correction-free L38 grid uses 9,338,434,700. Both use 13 twists. The compact correction uses four separately computed eleven-team coefficients. The physical L34 run covers 34/34 shards, exactly $34^{12}$ labeled base phase mass, and a second set of 16 prime fields disjoint from the L38 set. After subtracting the four-term correction in every field, their product exceeds the same 211-bit bound on the corrected count; independent CRT reconstructs the identical 60-digit answer. A separate auditor verifies the unlabeled and labeled mass of every shard and corrects their field sums using the four coefficient values. This is a second complete exact computation with different code, grid and primes; it shares the general mathematical Fourier character framework but no numerical correction with the first correction-free computation. Small complete-grid tests check this subtraction against exact counts for $n=4,\ldots,11$, including direct four-team fixture enumeration. The general bounded-edge formula was also tested across 28 small $(n,L)$ combinations. It is a complementary trade-off between grid size and correction cost, not a proof of polynomial time or a measured speedup relative to another researcher.
+
+\subsection{Twelve-score histogram: exact interpolation}
+The original direct projection annihilates all nonconstant profiles. Multiplying every phase by a nonzero field element $u$ before evaluation turns the result into $H(u^n)=\sum_{P=2(n-1)}^{3(n-1)}A_n(P)(u^n)^P$. In each of the sixteen prime fields, choose $u$ successively as $n$ powers of a primitive $nL$th root; then the $n$ evaluation nodes $u^n$ are distinct since $L\ge n$. Divide by the known minimum-score power, interpolate the resulting degree-at-most-$n-1$ polynomial, and recover each coefficient by CRT. For $n=12$ eleven fresh evaluations and the already verified direct total (the node $u=1$) determine all twelve coefficients without using the seven previously known per-score integers as input. Every one of the 2,794 fresh shards has separately verified unlabeled and labeled mass; all 192 field-node equations match the recovered coefficient vector, which is unique by polynomial interpolation and the CRT product bound. All twelve prelocked mod-13860 score residues, three independent endpoints and seven previous full integer strata coincide. Fresh weighted evaluations took 517.75 seconds wall time with varying 1--5 workers; summed kernel elapsed time is not CPU time. The full exact histogram is in the evidence package.
+\begin{center}\scriptsize
+\begin{tabular}{r l r}
+\toprule
+Common $P$ & Exact count & Conditional mass (approx.)\\\midrule
+22 & \texttt{1} & 4.52101 $\times 10^{-50}$\\
+23 & \texttt{562119540928} & 2.54135 $\times 10^{-38}$\\
+24 & \texttt{484975117503418379523400} & 2.19258 $\times 10^{-26}$\\
+25 & \texttt{560336145649204321861479815078400} & 2.53329 $\times 10^{-17}$\\
+26 & \texttt{4610524758693244946820743214785695875360} & 2.08442 $\times 10^{-10}$\\
+27 & \texttt{477277980159634917931547402336293053091584000} & 2.15778 $\times 10^{-05}$\\
+28 & \texttt{758993166414954727285913310300872489126744871840} & 0.0343142\\
+29 & \texttt{17365792181671767818092294295278128445498182297600} & 0.78511\\
+30 & \texttt{3989741747375491136403102044032582680520896106290} & 0.180377\\
+31 & \texttt{3926708655728893924038723373323182101908080000} & 0.000177527\\
+32 & \texttt{2130563465291988056231745445324701916784} & 9.63231 $\times 10^{-11}$\\
+33 & \texttt{31941407692847758201303724506112} & 1.44408 $\times 10^{-18}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact conditional mean and variance are approximately 29.1463744980 and 0.1940619050. The most likely common score is 29 with mass about 0.78511. A rational interval calculation using alternating Taylor and an infinite lattice-tail bound encloses the total variation distance to the limiting discrete Gaussian in $[0.0058347732249763,0.0058347732249764]$. This is a certified numerical diagnostic for this particular exact finite distribution, not a universal effective asymptotic error band.

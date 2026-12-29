@@ -1,0 +1,22 @@
+100 minimum-size circulant/matching witnesses, exact capacity and connectedness PASS
+3-team R2 tally all 3^6 outcomes: A_3 = 10 PASS
+R=1, exact assembly from preserved histograms
+  n=4 n*P(conn)=3.5555555556, exact probability 8/9
+  n=5 n*P(conn)=3.5294117647, exact probability 12/17
+  n=6 n*P(conn)=3.4803625378, exact probability 192/331
+  n=7 n*P(conn)=3.4890965732, exact probability 160/321
+  n=8 n*P(conn)=3.4910413273, exact probability 11520/26399
+  n=9 n*P(conn)=3.4903382804, exact probability 40320/103967
+  n=10 n*P(conn)=3.4903113184, exact probability 143360/410737
+  n=11 n*P(conn)=3.4903457196, exact probability 5806080/18298153
+R=2, exact assembly from preserved histograms
+  n=4 n³*P(disconn)=0.0000000000, exact probability 0
+  n=5 n³*P(disconn)=0.0000000000, exact probability 0
+  n=6 n³*P(disconn)=0.0114555313, exact probability 25/471388
+  n=7 n³*P(disconn)=0.0179771398, exact probability 4795/91487579
+  n=8 n³*P(disconn)=0.0184827606, exact probability 558137/15461226301
+  n=9 n³*P(disconn)=0.0172421823, exact probability 115696637/4891657372865
+  n=10 n³*P(disconn)=0.0159865712, exact probability 598664113/37447937212558
+  n=11 n³*P(disconn)=0.0148611139, exact probability 16411194609051/1469829257339096539
+R1 leading factor (illustrative): 3.4903429574618414
+R2 leading factor (illustrative): 0.005316279661180676

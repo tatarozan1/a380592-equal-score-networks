@@ -1,0 +1,121 @@
+\section{Finite arithmetic support and constructive saturation}\label{sec:support}
+The lattice constraint $b\mid n(P-P_0)$ alone is not a finite-$n$ feasibility theorem. For example, with $n=3,k=2,w=5,d=1$ its coarse interval permits $P=4,\dots,10$ but the actual support is $\{4,7,10\}$. Even globally compatible win/draw/loss totals need not be pairwise realizable: with $n=2,k=5,w=4,d=1,P=8$, team records $(1,4,0),(2,0,3)$ have balanced aggregate wins and losses but cannot share their only opponent's fixture draw count. Actual equal-score support is $\{5,7,9\}$ in that example.
+
+Let primitive scoring units be $u,v$ (win, draw), $p$ the reduced target score, $m=k(n-1)$ matches per team. An exact finite criterion: there must exist integer draw totals $h_i$, a symmetric loopless integer decided multiplicity matrix $C$ with $0\le C_{ij}\le k$, $\sum_j C_{ij}=m-h_i$, and integers $x_i\in[0,m-h_i]$ with $u x_i+v h_i=p$, $\sum_i x_i=\sum_{i<j}C_{ij}$. For every team subset $S$ require $\sum_{i\in S}x_i\ge\sum_{i<j\in S}C_{ij}$. Necessity follows because each internal decided match assigns its winner inside $S$. Sufficiency: assign each decided labeled fixture to one of its endpoints' $x_i$ win slots; any subset of fixtures with endpoint set $S$ has size at most the internal edge count, so Hall's condition holds. Saturate them all, exhaust all slots by the total condition, and declare every remaining fixture drawn. Finding $C$ and the records is an exact finite existence test, not claimed polynomial time; with those data fixed, the orientation is a flow problem.
+
+For $\Delta=u-2v\ne0$, the mean wins and losses both equal $X=(p-vm)/\Delta$, and mean draws $H=m-2X$. Necessarily $0\le X\le m/2$, $nX\in\mathbb Z$. Integral $X$ is always attainable: construct a regular decided submultigraph of degree $2X$ inside $kK_n$ and Euler-orient each component, using for even $n$ any $2X$ matchings from $k$ copies of a 1-factorization, and for odd $n$ $X$ circulant 2-factors from $k$ copies. Hence for $\gcd(n,|\Delta|)=1$ the coarse lattice is exact even at the edges; the 3--1--0 case has this property for every $n,k$. For $u>0,v=0$, scores divided by $u$ are precisely integers $0,\ldots,\lfloor m/2\rfloor$. The balanced case has the unique common-score value $vm$; when $\Delta\ne0$ the maximal decisive endpoint requires $m$ even. These facts describe possible common scores, not their multiplicities.
+
+\begin{theorem}[Finite constructive interior support]\label{thm:support}
+For coprime positive $u,v$ with $\Delta\ne0$ write $D=|\Delta|$, $J=2\max(v,|u-v|)$. All candidate scores satisfying $0\le X\le m/2$, $nX\in\mathbb Z$ and
+\[
+ n\ge2D,\qquad X\ge JD,\qquad H\ge2D(J+2D)
+\]
+are feasible. The margins are explicit sufficient conditions, independent of $n,k$; they are not necessary.
+\end{theorem}
+\begin{proof}
+For nonintegral $X$ let $x_0<X<x_1=x_0+v$ be adjacent admissible integer win totals with $ux_i\equiv p\pmod v$. Put $z_i=(p-ux_i)/v$, $y_i=m-x_i-z_i$. Interpolation gives mean $(X,H,X)$ and deviations bounded by $v,u,|u-v|$, respectively; the margins ensure nonnegative records. The multiplicities of the types are $b'=n(X-x_0)/v$ and $a'=n-b'$. They are positive integers: $\Delta(nX-nx_0)=n(p-vm-\Delta x_0)\equiv0\pmod v$, and $\gcd(\Delta,v)=1$. Their win-minus-loss skews are $b'\Delta/n$ and $-a'\Delta/n$. Write $a'=As,b'=Bs$ with $s=\gcd(a',b')$; then $A+B\mid\Delta$, and $\tau=D/(A+B)$ is integral.
+
+The bipartite cross graph $kK_{a',b'}$ decomposes into $ks$ disjoint factors of degrees $(B,A)$ by partitioning into $s$ clusters on each side and cycling their alignments. Orient $\tau$ factors from the positive-skew class to the other, consuming precisely the surplus wins and losses. Remaining equal win/loss degrees are $R_i=2\min(x_i,y_i)$ and $|R_i-2X|\le J$. For balanced cross play select $t$ additional disjoint factors such that $sABt$ is even and
+\[
+ \max(0,\lceil(R_0-k(a'-1))/B\rceil,\lceil(R_1-k(b'-1))/A\rceil)
+ \le t\le \min(ks-\tau,\lfloor R_0/B\rfloor,\lfloor R_1/A\rfloor).
+\]
+The remaining within-class degree requirements $R_0-Bt,R_1-At$ are within each capacity and their degree sums even. Build regular within-class graphs as above, and Euler-orient the entire remaining even-degree graph. This fills the prescribed records.
+
+To guarantee such a $t$, put $\lambda=2X/(n-1)$ and choose the largest parity-compatible integer $t\le\lambda s$, with $0\le\lambda s-t<2$. In a class of size $c$ the resulting internal degree is in $[\lambda(c-1)-J,\lambda(c-1)+J+2D]$. Because $c-1\ge s/2\ge n/(2D)$, the lower endpoint is nonnegative from $X\ge JD$ and the upper endpoint is at most $k(c-1)$ from $H\ge2D(J+2D)$. Also $(k-\lambda)s\ge H/(2D)\ge\tau$, so the reserved directed factors do not conflict. This proves the sufficient construction for either sign of $\Delta$.
+\end{proof}
+This constructive theorem complements the asymptotic interior positivity: it applies with explicit finite margins and even variable $k$, without any Gaussian argument. A separate exact all-cuts decision procedure handles the edges. Small exhaustive fixtures and thousands of generated concrete witnesses test the arithmetic and the actual match capacities; the sufficient two-type method deliberately does not promise to decide every feasible boundary case. Full witness data and the independent test reports accompany the paper.
+
+
+\subsection{An eventual complete arithmetic classification, including both edges}
+The remaining boundary strips can also be handled once the team count exceeds an explicit constant. Retain the positive coprime $u,v$, $D=|\Delta|>0$, $J=2\max(v,|u-v|)$ above. Put
+\[
+ N_0=D\left[2+\max(2JD+J,\,2D(J+2D)+u,\,D)\right].
+\]
+\begin{theorem}[Every score beyond an explicit threshold]\label{thm:eventualsupport}
+For every $n\ge N_0$ and $k\ge1$, a common score is feasible if and only if the coarse conditions $0\le X\le m/2$, $nX\in\mathbb Z$ hold and $X$ belongs to the convex hull of the individually admissible integer win totals $x$ satisfying $ux\equiv p\pmod v$ and all three records $(x,z=(p-ux)/v,y=m-x-z)$ nonnegative. For nonintegral $X$, equivalently the two adjacent residue points $x_0<X<x_1=x_0+v$ must give nonnegative records. Integral $X$ needs only the coarse conditions. This is an elementary arithmetic support decision, not a polynomial-time multiplicity count.
+\end{theorem}
+\begin{proof}
+Necessity follows from averaging the individual win totals, and linear inequalities restrict their residue class to an interval. The integral case was constructed above. For the two types with nonintegral average retain the cross-factor orientation from Theorem~\ref{thm:support}. Write $J_0=\max(2JD+J,2D(J+2D)+u,D)$. At $n\ge N_0$, both class sizes are at least $s\ge n/D\ge J_0+2$; the forced cross orientation occupies $\tau\le D<ks$ factors. If $X<JD$, use no additional balanced cross factors: both residual even decided degrees are at most $2JD+J$, so they fit within their respective classes. If the stated interior bounds hold, apply the theorem above.
+
+If instead $H<2D(J+2D)$, every type's required draw degree $z_i<H+u\le J_0$. The two class draw totals add to $nm-2nX$, even. If both class totals are even, choose simple regular draw graphs of the required degree within each class. If both are odd, use one common cross draw outside the forced surplus factors. In each class of odd size $c$ and odd required $z$, construct a draw graph with degree $z$ everywhere except degree $z-1$ at the distinguished endpoint: use $(z-1)/2$ of the circulant offset 2-factors other than offset 1, and a perfect matching of the even path obtained by deleting that endpoint from the offset-1 cycle. There are enough factors since $z\le c-2$. The shared cross draw supplies each missing degree.
+
+Declare every remaining unassigned match decisive. Its degree at each vertex is $m-z_i-|e_i|=2\min(x_i,y_i)$ after removing forced surplus edges, hence the remaining even-degree graph admits Eulerian orientations meeting the quotas. This covers all regimes, including the sparse-edge boundaries. The threshold is sufficient, not claimed minimal.
+\end{proof}
+The general finite all-cuts criterion remains valid for $n<N_0$; the eventual test does not make every coarse lattice point feasible if a required individual residue total is outside its allowed interval. For example $n=94,k=2,u=4,v=1,p=187$ lies above the explicit threshold $N_0=92$ and satisfies the coarse lattice, with $X=1/2$, yet a zero-win club would require 187 draws in 186 fixtures. It is impossible. This is a concrete reason to distinguish lattice membership from support. This distinction is important near both endpoints. The attached independent witness generator and small exact oracle verify the constraints; its explicit threshold proof, rather than experimental support guesses, is the justification.
+
+\section{Orbit counts, bit complexity, and support geometry}\label{sec:complexity}
+The supplied exact orbit identity makes the complexity distinction precise. Let $M(n,L;s)$ be the number of nondecreasing length-$n$ phase lists modulo $L$ with sum congruent to $s$. A character of order $d$ assumes each $d$th root $L/d$ times, and the generating product for multisets reduces to $(1-z^d)^{-L/d}$; hence
+\[
+ M(n,L;s)=\frac1L\sum_{d\mid\gcd(n,L)} c_d(s)\binom{(n+L)/d-1}{n/d},\qquad
+ c_d(s)=\sum_{e\mid\gcd(d,s)}e\mu(d/e).
+\]
+For $T_{r,L}$, $r\mid n$, put $g'=\gcd(r,L)$. There are $\sum_{j=0}^{g'-1}M(n,L;-(n/r)j)$ base multisets and $r/g'$ global phases per base. Distinguish these from the labeled mass $L^{n-1}$ per base sector. The formula is independently tested against a multiset dynamic program for 17,850 residues and divisor cases.
+
+For $L=cn+\delta_n$, $c>0$ fixed, with bounded $\delta_n$, the principal binomial has asymptotic
+\[
+ \binom{n+L-1}{n}=\frac{((c+1)/c)^{\delta_n-1/2}}{\sqrt{2\pi n}}\left(\frac{(c+1)^{c+1}}{c^c}\right)^n(1+O(n^{-1})).
+\]
+The $d\ge2$ terms have exponentially smaller magnitude by the entropy bound on their binomials. Thus $M(n,L;s)\sim \binom{n+L-1}{n}/L$ uniformly in $s$. With $B(c)=(c+1)^{c+1}/c^c$, the range-only grid has limiting base $B(6)\simeq17.65$, the safe $r=1$ two-level filter has $B(4)=12.20703125$, and the correction-free full-twist grid has $B(3)=9.48148148$. Fixed bounded reductions of $L$ change the prefactor, not the exponential base. This compares specific choices of grids, not the entire historical implementation by McKay. The current vectorized implementation reduces actual traversals by phase batching; its bit operations and wall speed are not identical to the combinatorial orbit counts.
+
+The score convex hull is exactly the Minkowski sum of doubled triangles with vertices $3e_i$, $3e_j$, and $e_i+e_j$, since fixture choices are independent. Its support function is $2\sum_{i<j}\max(3v_i,3v_j,v_i+v_j)$. This is not integral feasibility (the integer vector $(2,3)$ lies in the $n=2$ convex hull and is unattainable). For disjoint upper and lower sets of sizes $h,\ell$, the exact maximum difference of group-average scores is $6n-3h-2\ell-1$: take internal high splits, internal low draws, high sweeps outside, and middle sweeps low. For complementary groups this recovers $4n-h-1$. If $r<n$ divides $n$ and $L>3(n-1)$, the smallest guaranteed upper safe gap threshold is $4n-r$, since with $h=r$ high teams the witness has gap $4n-r-1$ and passes the extra character. For $r=n$ the boundary $L=3(n-1)$ is likewise unsafe: one upper team sweeps all, one lower team loses all, all middle pairs split. This is about the largest unsafe value of these particular filters; there is no lower bound for every possible counting algorithm.
+
+An exact draw-count marker can further isolate a specified coefficient. Let
+\begin{gather*}
+ G_m(x;y)=\prod_{i<j}(x_i^3+x_j^3+y x_i x_j)^2,\\
+ L'=1+\max_i v_i,\qquad D'=3m(m-1)-\sum_i v_i.
+\end{gather*}
+Then the coefficient at a target nonnegative score vector $v$ equals $[y^{D'}]$ of the coordinate-root projection modulo $L'$. Every surviving exponent vector satisfies $s_i=v_i+L'k_i$, $k_i\ge0$, and its total is fixed by the draw marker, forcing all $k_i=0$. This is a football-specific form of McKay's classical degree marker~\cite{mckay1983}, not a new general projection idea. For a near-constant target with $d$ exceptional labeled entries, the orbit character weight uses the symmetric polynomial
+\[
+ \frac{m!}{\prod c_j!}\frac{\prod z_i^{-v_0}}{(m)_d}[u_1\cdots u_d]
+ \prod_{i=1}^m\left(1+\sum_{j=1}^d u_j z_i^{-\Delta_j}\right).
+\]
+It follows by averaging distinct slots for the exceptional entries, rather than treating sorted phase values as distinct team schedules. Multilinear subset DP costs $O(md2^d)$ ring operations; truncated draw-polynomial multiplication has polynomial overhead since $D'=O(m^2)$. Thus bounded-exception near-maximum correction profiles can be evaluated on $L'=3m+O(1)$ grids, and low-score strata near $2(m-1)$ on grids with limiting base $B(2)=6.75$ (the no-draw wins-variable grid has base $B(1)=4$). With fixed $t$ in the compact-grid theorem, only $O_t(1)$ such profiles are needed, so the full algorithm can use polynomial overhead on $B(3)^n$. No growing-$t$ improvement in the entire exponential base is established.
+
+For a complete bit bound without assuming enough convenient small primes, work modulo $Q=p^h>3^{n(n-1)}$ where a prime $p>\max(n,rL)$ of polynomial size exists by Bertrand's postulate. Use the ring $(\mathbb Z/Q\mathbb Z)[z]/\Phi_{rL}(z)$ with monic cyclotomic polynomial. All primitive-root geometric character cancellations are integer polynomial identities divisible by the cyclotomic polynomial, so they hold in this ring; the normalization is invertible. Degree and coefficient bit sizes are polynomial in $n$ for $r,L=O(n)$, as is a naive ring product and reduction. The result is a scalar residue with a unique lift below the bound. This gives a deterministic bit-time bound $\mathrm{poly}(n)B(3)^n$ and polynomial working memory for the correction-free and fixed-budget Fourier implementations in principle. It is not an implementation timing, a polynomial-time algorithm, or a claimed lower bound. Finite field implementations additionally need enough prime-product bits, a prime-order test and suitable word arithmetic; the actual output requires $\Theta(n^2)$ bits (at least $2^{\binom n2}$ distinct all-split schedules). The source supplement spells out field-operation, memory and bit costs, actual limits, and portability. Its alternative scalar evaluator was tested on complete small grids and ten n13 tail shards, not the full large grid.
+
+\section{Evidence boundaries and independent replay}\label{sec:certificate}
+\paragraph{Exact-total certificate and its trust boundary.}
+For each admissible finite field, the certificate supplies the prime
+$p$, a primitive $nL$-th root, the complete set of nonempty
+sorted-multiset shards, and their normalized residues.  A separate
+auditor verifies primality and exact root order by integer arithmetic,
+the strict condition $2L>6(n-1)$, and the number and labelled mass of
+each shard.  For a shard with least phase $a$ and sum $S$, the latter is
+\[
+ [x^S]\left((x^a+\cdots+x^{L-1})^n
+                -(x^{a+1}+\cdots+x^{L-1})^n\right),
+\]
+computed independently by inclusion--exclusion.  A multiset
+coefficient table verifies the representative counts.  This establishes
+the disjoint coverage and the CRT arithmetic, not the numerical
+residues themselves.  If each offered residue is the actual normalized
+sum on its shard, completeness and character orthogonality imply that
+the aggregate field residue equals $a(n)\bmod p$.  The independently
+computed upper bound
+$B_n=n\prod_{r=1}^{n-1}\max_k[x^k](1+x+x^3)^{2r}$
+and $\prod p>B_n$ then make the representative uniquely equal to $a(n)$.
+This is an explicit conditional soundness statement; a hash or
+a correct cardinality is not a proof of the residue premise.
+
+An executable independent replay recomputes each field--shard sum
+using ordinary modular arithmetic and integer orbit weights, in
+portable Python or standard scalar C++17.  Fresh full replays at
+$n=2,\ldots,6$ agree with a non-Fourier integer fixture-deficit
+reference, and literal enumeration agrees at $n\leq4$. For the
+archived $n=12,13$ certificates every shard's cardinality and
+mass is audited; bounded additional numerical replays agree on
+102 field--shard jobs across three grids.  A separate scalar full
+rerun of the large grids is available but was not executed in this
+supplement.  Deliberately changing a complete residue matrix
+coherently yields an incorrect small integer that the conditional
+auditor accepts and independent replay rejects, illustrating the
+necessary assumption.  The prior packed full numerical computations
+are preserved as separate evidence; no formal verification of
+their production code or independent human acceptance is asserted.
+
+\input{formal-verification.tex}
+
+\paragraph{Dependency map and review scope.} The retained development archive records a machine-readable dependency graph; the selected release evidence guide identifies the public checks and their limits. The full-twist and compact exact results share the labeled polynomial and the general character orthogonality principle, but use distinct implementations, grids and prime sets; only the latter uses a boundary correction. The 12-score weighted computation uses the full-twist projector and a separate interpolation check. The analytic general theorem uses the probability model, the complete saddle set, a truncated Gaussian envelope, Hermite moments and Gaussian periodization; no computed totals enter it. The central weighted local theorem implies the total variation and moment claims (not independent additional hypotheses). The finite-fixture expansion uses exactly this localization for a fixed number of deletions and exact exchangeability; the disjoint correlation sign uses the conditional variance limit and an independently certified rational comparison. The exact finite score-support construction has no dependence on asymptotics. The all-orders cumulant algorithm and two independent polynomial evaluators, rather than measured integer values, determine the first three signed coefficients. This separation is essential: independent arithmetic implementations do not in themselves certify a shared mathematical lemma, and a Lean CRT checker does not prove arbitrary offered numerical residues are truthful.
+
+The prior art includes McKay's finite character, symmetric orbit and degree-marker methods~\cite{mckay1983}; the classical graph equivalents~\cite{mckay}, and recent higher-order enumeration by Isaev--McKay--Zhang~\cite{cumulant2025}. Our model-specific results concern a score sum that varies with the draw count, its complex odd cumulants and winding/diagonal lattice geometry, conditional laws and their error control. The real-valued residual assumptions of other cumulant frameworks are not silently imported into this proof. We do not claim worldwide priority, general invention of the cited techniques, a polynomial-time method, peer review, or publication. The complete mathematical proofs are in the research note and this companion. Selected source files, evidence and reproducibility instructions accompany the release; the raw development archive is retained separately. A human author must understand and verify the results and comply with the relevant venue's AI-use policy before any submission. The current formal modules cover selected exact finite steps, not the analytic theory, full production evaluator or numerical evidence chain without assumptions.

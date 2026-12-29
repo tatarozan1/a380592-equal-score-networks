@@ -1,0 +1,16 @@
+full labelled brute profiles PASS 1 1
+full labelled brute profiles PASS 2 2
+full labelled brute profiles PASS 3 10
+full labelled brute profiles PASS 4 152
+ 1  1  states=24  elapsed=0.000s
+ 2  2  states=24  elapsed=0.000s
+ 3  10  states=24  elapsed=0.000s
+ 4  152  states=24  elapsed=0.000s
+ 5  7736  states=25  elapsed=0.000s
+ 6  1375952  states=28  elapsed=0.000s
+ 7  877901648  states=41  elapsed=0.000s
+ 8  2046320373120  states=76  elapsed=0.001s
+ 9  17658221702361472  states=173  elapsed=0.008s
+10  569773219836965265152  states=354  elapsed=0.011s
+11  69280070663388783890248448  states=837  elapsed=0.047s
+12  31941407692847758201303724506112  states=1810  elapsed=0.166s

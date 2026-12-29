@@ -1,0 +1,150 @@
+\section{An explicit signed correction for 3--1--0 double leagues}\label{sec:secondorder}
+For the original model, use the notation of Theorem~\ref{thm:full}, put $s_m=2\pi m$, $r=n\bmod3$, and define
+\[
+ R(s)=\frac{47487961}{361417728}+\frac{17099}{230496}is+\frac{45}{784}s^2+\frac{i}{81}s^3,
+\quad
+ B_r=K\sum_{m\in\mathbb Z}e^{-s_m^2/9+i(8(r-1)/3-\beta)s_m}R(s_m).
+\]
+\begin{theorem}[Signed first correction]\label{thm:secondorder}
+\[
+ \boxed{\frac{a(n)}{3^{n(n-1)}G_n}=C_r+\frac{B_r}{n}+O(n^{-3/2})}.
+\]
+Let $g(y)=3e^{-9y^2/4}/(2\sqrt\pi)$ and define
+\[
+ H(y)=\frac{47487961}{361417728}g(y)-\frac{17099}{230496}g'(y)-\frac{45}{784}g''(y)+\frac1{81}g'''(y).
+\]
+Uniformly in integer $P$, $A_n(P)/(3^{n(n-1)}G_n)=K[g(P-\eta_n+\beta)+H(P-\eta_n+\beta)/n]+O(n^{-3/2})$.
+\end{theorem}
+This gives the signed correction, not just an unspecified error bound, without fitting any exact counts. The two independent symbolic calculations give identical four rational coefficients. The approximate $B_r$ are $0.06496085491,\,0.19744871908,\,0.06520741155$ for $r=0,1,2$. Their ratios $B_r/C_r$ are about $0.07732429204,\,0.23428075052,\,0.08045270429$. All big-O constants remain implicit. Theorem~\ref{thm:allorders} below strengthens the remainder of this intermediate first-correction theorem to $O(n^{-2})$.
+
+\paragraph{Derivation.} Let $\epsilon=n^{-1/2}$, $c=28/9$, $\alpha=(40/162)c^{-3/2}$, $q=-561/3136$, $d_2=-561/1568$, $d_4=-1/32$, and $W_j=\epsilon\sum_i H_j(Z_i)$. On a real slice the log after removal of the mean and exact quadratic term is
+\begin{align*}
+ L&=X_0+\epsilon A_1+\epsilon^2 A_2+O_{L^p,D}(\epsilon^3\mathcal P(|s|)),\\
+ X_0&=q-i\beta s-i\alpha W_3,\\
+ A_1&=d_4 W_4+(d_2-i\beta s)W_2+3i\alpha W_1W_2.
+\end{align*}
+Here $D$ is the good cube, the remainder estimate is after multiplying by its indicator, and $\mathcal P$ denotes a fixed polynomial upper bound permitted to enlarge. The expansion follows from the analytic match logarithm through degree six. The omitted terms are bounded in each fixed $L^p$ by $C\sum_{i\ne j}(|t_i|+|t_j|)^7=O(\epsilon^3(1+|s|^7))$. To specify the exact algebra, let $m_j=\mathbb E X^j$ for the centered one-match projection $X$; the cumulants of degrees three through six are
+\[
+ m_3,\quad m_4-3m_2^2,\quad m_5-10m_2m_3,\quad m_6-15m_4m_2-10m_3^2+30m_2^3 .
+\]
+For each pair monomial $a^j b^l$ sum both legs by substituting $S_j S_l-S_{j+l}$ with $S_0=n$. The exact Hermite decomposition of each power sum is
+\[
+ S_j=\sum_{l=0}^j\binom jl a_0^l m_0^{j-l}\left[\epsilon^{-2}\mathbb E Z^l+\epsilon^{-1}\sum_{h=1}^l\frac{\mathbb E[Z^l H_h(Z)]}{h!}W_h\right],
+\]
+where $a_0=\epsilon c^{-1/2}(1-\epsilon^2/14)^{-1/2}$ and $m_0=\epsilon^2s-a_0\epsilon W_1$. This uses the exact covariance $\lambda_n$, not $cn$. The coefficient of $\epsilon^2$ in $i^j K_j/j!$ for $j=3,4,5,6$ is respectively
+\begin{align*}
+ A_{2,3}&=i[-5\sqrt7 W_1^3/147+13W_1^2s/84-11\sqrt7 W_3/4116+s^3/81-9s/392],\\
+ A_{2,4}&=561W_1^2/1568+W_1W_3/8-267W_2^2/3136-\sqrt7 W_3s/168\\
+ &\quad -5s^2/168-135/5488,\\
+ A_{2,5}&=i[-17\sqrt7 W_3/448-5\sqrt7 W_5/1568-559s/3136],\\
+ A_{2,6}&=-31763/175616,
+\end{align*}
+with $A_2$ their sum. These coefficients can be checked by the finite recipe just given and the two source implementations in the evidence package. Fixed $L^p$ moments of all $W_j$ remain bounded as in Section~\ref{sec:general}; the finite polynomial operations and Taylor expansion of $(1-\epsilon^2/14)^{-1/2}$ justify the stated remainder.
+
+On $D$, both $\Re L$ and $\Re X_0$ are nonpositive. Taylor to second degree along their line segment costs at most $|L-X_0|^3/6$; Hölder's inequality and the expansion therefore replace the exponential by $e^{X_0}[1+\epsilon A_1+\epsilon^2(A_2+A_1^2/2)]$ with expected error $O(\epsilon^3\mathcal P(|s|))$. The eighth-coordinate-moment union bound gives $\Pr(D^c)\le C(1+|s|^8)n^{-3}$, so removing the indicator from the polynomial expression costs the same order by Cauchy--Schwarz.
+
+For the one-variable characteristic $\varphi=\mathbb E e^{-i\alpha\epsilon H_3(Z)}$, symmetry and moments $\mathbb E H_3^2=6$, $\mathbb E H_3^4=3348$ give $\varphi^n=e^{-3\alpha^2}[1+135\alpha^4\epsilon^2+O(\epsilon^4)]$. The first nonzero normalized weighted moments of $W_2,W_4,W_1W_2$ against $e^{-i\alpha W_3}$ are respectively $-18\alpha^2\epsilon,-108\alpha^2\epsilon,-6i\alpha\epsilon$, with $O(\epsilon^2)$ remainders, from the equal/distinct index split and $H_3^2=H_6+9H_4+18H_2+6$, $H_1H_2=H_3+2H_1$.
+
+For a fixed polynomial $F(W)$, the normalized oscillatory expectation of $F$ equals $\mathbb E_*F+O_F(\epsilon)$, where $\mathbb E_*$ is Gaussian polynomial evaluation with independent variances $j!$, and with mean $-6i\alpha$ for $W_3$, zero for other coordinates. This is a Wick polynomial rule, not a complex probability distribution. To prove the bound, expand a monomial of degree $v$ by partitions of its sample indices. A partition with $l$ blocks and $l_1$ singletons contributes $\epsilon^v(n)_l\varphi^{n-l}$ times the product of the one-observation expectations. Each singleton is $-i\alpha\epsilon\mathbb E[H_jH_3]+O(\epsilon^2)$, each pair $\mathbb E[H_jH_{j'}]+O(\epsilon)$, larger blocks $O(1)$. The net power is $v+l_1-2l=\sum_{|B|\ge3}(|B|-2)$. Only singleton/pair partitions survive at order one and their error is $O(\epsilon)$; the number of partitions is fixed. This is a quantitative finite-index argument, not a qualitative central limit theorem.
+
+The four contributions to the order-$1/n$ coefficient before restoring the scalar Gaussian are exactly
+\begin{align*}
+ D_{\rm char}&=3125/5647152,\\
+ D_{\rm lin}&=60575/1075648+325is/57624,\\
+ \mathbb E_* A_2&=-173255/3687936-397is/9408-5s^2/168+is^3/81,\\
+ \mathbb E_*(A_1^2/2)&=298733/2458624+2431is/21952-169s^2/7056.
+\end{align*}
+The exact scalar Gaussian $\exp[-(1-1/n)s^2/9]$ contributes $+s^2/9$, giving precisely $R(s)$. The normalized kernel thus equals $K e^{-s^2/9-i\beta s}(1+R(s)/n)$ with error bounded by $C\epsilon^3\mathcal P(|s|)e^{-s^2/18}$. The quadratic factor is restored using the second-order exponential remainder. The outer localization error remains exponentially small. This is summable over every winding sector and integrable on $\mathbb R$. The inverse Fourier transform takes $(is)^j$ to $(-1)^jg^{(j)}(y)$, producing the stated $H$ and uniform absolute error. Conjugate pairing gives real $B_r$.
+
+\paragraph{Diagnostics.} At $n=12$ the leading normalized error $|R_n-C_r|$ is about $0.00441119$; the signed-correction residual is about $0.00100222$. For $n=10$ the figures are about $0.0240483$ and $0.00430340$. These observed discrepancies enter neither derivation; they do not establish a strict finite-$n$ error band. The result parallels the broader use of cumulant expansions in graph enumeration, including Isaev, McKay and Zhang~\cite{cumulant2025}; historical novelty requires a dedicated literature and human review.
+
+\subsection{Constructive expansion to every fixed order}\label{sec:allorders}
+\begin{theorem}[All fixed orders, original scoring model]\label{thm:allorders}
+For each fixed nonnegative integer $m$ there are recursively computable polynomials $R_j(s)$, $0\le j\le m$, with $R_0=1$ and $R_1=R$, such that
+\[
+ \frac{a(n)}{3^M G_n}=\sum_{j=0}^m\frac{C_{r,j}}{n^j}+O_m(n^{-m-1}),\qquad
+ C_{r,j}=K\sum_{l\in\mathbb Z} e^{-s_l^2/9+i(8(r-1)/3-\beta)s_l}R_j(s_l).
+\]
+The local expansion uses the inverse transforms of those same polynomials times the Gaussian. For each fixed $T>0$ its local absolute remainder is $O_{m,T}(e^{-T|P-\eta_n|}n^{-m-1})$ on the $3^M G_n$ scale. Formal division by the positive periodic total gives a conditional expansion in each fixed exponentially weighted $\ell^1$ norm. In particular the remainder after $C_r+B_r/n$ is $O(n^{-2})$. This is a finite-order Poincar\'e expansion, not a claim of convergence of an infinite series or uniformity in growing $m,T$.
+\end{theorem}
+\begin{proof}
+Take the signed bookkeeping variable $\epsilon=\pm n^{-1/2}$ and $W_j=\epsilon\sum_iH_j(Z_i)$ for either sign. In the exact power-sum identity above, $t_i=a_0(Z_i-\bar Z)+s\epsilon^2$ with $a_0=\epsilon c^{-1/2}(1-\epsilon^2/14)^{-1/2}$. The exact kernel, including its real good-box indicator, has the same law for both signs by Gaussian reflection $Z\mapsto-Z$. On a fixed complex strip this remains true, using the real components for the indicator.
+
+Fix $L=2m+1$. Keep match-log cumulants up to phase degree $L+4$ and sum them, applying the finite power-sum substitution from Section~\ref{sec:secondorder}. The per-match Taylor remainder of degree $L+5$ yields $O_{L,p}(|\epsilon|^{L+1}\mathcal P(|s|))$ in fixed $L^p$, since $n^2=\epsilon^{-4}$ factors are summed. The only possible negative power arises from the cubic term; it vanishes because the raw Gaussian third moment is zero and the global cubic form involves $nS_3,S_3,S_1S_2$. The constant is $X_0$ from the first-correction derivation. Finite Taylor expansions of the power-sum formula show $L_{\rm exact}=X_0+\sum_{h=1}^L\epsilon^h A_h(W,s)+O_{L^p,D}(|\epsilon|^{L+1}\mathcal P(|s|))$, where each $A_h$ is a fixed polynomial. Thus Taylor expansion of the exponential along the nonpositive-real segment, at order $L$, validates formal polynomial exponentiation with the same expected order of error. To remove the indicator use Cauchy--Schwarz and a coordinate moment of even order $M_0\ge2L+4$; the union bound gives $\Pr(D^c)^{1/2}=O(|\epsilon|^{(M_0-2)/2}\mathcal P(|s|))$. All polynomial moments needed are bounded.
+
+The exact finite-index partition formula for each polynomial's oscillatory expectation was given above. At any fixed order, each one-observation expectation admits a finite Taylor expansion with absolute Gaussian-moment remainder for real signed $\epsilon$. No analyticity at zero of its infinite Taylor series is assumed. Since $\varphi=1-3\alpha^2\epsilon^2+O(\epsilon^4)>0$ near zero, $\varphi^{n-l}=\exp[(\epsilon^{-2}-l)\log\varphi]$ has the required finite expansion. The falling factorial is a polynomial in $\epsilon^{-2}$; expand all factors sufficiently far to cover that finite Laurent prefactor. Each singleton costs at least one factor $\epsilon$, and the partition count estimate $v+l_1-2l\ge0$ guarantees no surviving negative powers. This gives the same coefficients for either sign, polynomials in $s$, and remainder $O(|\epsilon|^{L+1}\mathcal P(|s|))$. Subtract the positive and negative signed expansions at each fixed real $s$; dividing successively by the first not-yet-eliminated odd power and letting $n\to\infty$ proves all odd coefficients vanish. The polynomial identities extend to complex $s$. Restoration of the exact scalar Gaussian is even in $\epsilon$ and produces the recursion for the polynomials $R_j$; the remaining error has a polynomial-times-Gaussian envelope. Thus summation and inversion are justified at every fixed order.
+
+For the weighted refinement, the full coefficient integral of the periodic entire integrand can be shifted by $iy/n$ in every coordinate with $|y|\le T$. This shifts the scalar slice variable to $s+iy$ and supplies the factor $e^{y(P-\eta_n)}$ after the mean is removed. Outside the real good cube the modulus factors are those of a fixed compact biased-fixture family with parameter $-y/n$, times the scalar normalizer $e^{\eta_n y}Z(-y/n)^M=O_T(1)$ by the centered log-mgf bound; the uniform far-phase localization therefore still applies. Inside the cube, retaining the analytic logarithm, its centered and quadratic-subtracted residual changes in real part by at most $C_T(1+U_2+s^2/n)$ relative to the real configuration. Indeed the derivative of a match residual starts at degree two, and the imaginary displacement is $O_T(1/n)$; sum the pair bounds $C_T n^{-1}(|t_i|+|t_j|+T/n)^2$. Since $U_2$ is $\chi^2_{n-1}/\lambda_n$, its fixed exponential moments are bounded uniformly for large $n$. The reference exponent also has bounded real part on the strip. The Taylor remainders along their complex segment can therefore be bounded by Cauchy--Schwarz with this chi-square envelope and higher fixed polynomial moments. The only extra factor $e^{C_Ts^2/n}$ is absorbed into the scalar Gaussian. Thus the entire kernel expansion has the same order with an integrable polynomial-times-wider-Gaussian strip envelope. The shifted limiting Gaussian times each polynomial can be shifted back exactly. Taking $y=-T\operatorname{sign}(P-\eta_n)$ in the existing coefficient relation (so the contour factor is $e^{-T|P-\eta_n|}$ in the absolute inversion error) yields the weighted local estimate. Division by the finite positive normalizers is permitted term by term, proving the conditional statement.
+\end{proof}
+
+\subsection{Second explicit correction (independent exact symbolic agreement)}
+Exercising the all-orders algorithm at $m=2$ gives the polynomial $R_2(s)=\sum_{j=0}^6 c_j(is)^j$. Two independently implemented symbolic programs agree on all seven rational coefficients, on $R_1$, and on the vanishing odd powers.
+\begin{center}\small
+\begin{tabular}{r r}
+\toprule
+$j$ & $c_j$\\\midrule
+0 & $2249926698799529/29027283136151552$\\
+1 & $5187330361907/83305340633088$\\
+2 & $-26299870823/850054496256$\\
+3 & $-12109591/29274835968$\\
+4 & $-293/124416$\\
+5 & $5/7056$\\
+6 & $1/13122$\\\bottomrule
+\end{tabular}
+\end{center}
+With $D_r=C_{r,2}$, this proves the stronger explicit expansion
+\[
+ \boxed{\frac{a(n)}{3^M G_n}=C_r+\frac{B_r}{n}+\frac{D_r}{n^2}+O(n^{-3}).}
+\]
+The three $D_r$ values are approximately $-0.13747752614,\,0.10920373973,\,0.22153927946$. The finite coefficient recipe and the two independently locked symbolic scripts in the evidence package suffice to reproduce the rational values; neither script uses actual league totals. For $n=12$, the residual absolute discrepancy on the normalized scale decreases from $0.00441119$ using $C_r$, to $0.00100222$ with $B_r/n$, to about $0.0000475113$ with $D_r/n^2$ included. This roughly 93-fold reduction is a single-$n$ diagnostic, not a numerical bound for all finite $n$. At $n=13$, the absolute relative error against the exact count is about $1.82352\%$, $0.054226\%$, and $0.021047\%$ with zero, one, and two correction terms, respectively. Again these are measured diagnostics, not guaranteed finite-size error bars.
+
+\subsection{Third explicit correction}
+The same finite algorithm has also been independently executed to $m=3$. Both exact implementations agree on the ten coefficients of $R_3(s)=\sum_{j=0}^9 d_j(is)^j$:
+\begin{center}\small
+\begin{tabular}{r l}
+\toprule
+$j$ & $d_j$\\\midrule
+0 & $22782115917013276476319561/283256317469176431862874112$\\
+1 & $129763918834455017921/2230224217916796043264$\\
+2 & $-3576513109221873031/614449529426056052736$\\
+3 & $-9899714795896325/2351209934028275712$\\
+4 & $280330070819059/107963721460482048$\\
+5 & $532677115/537925110912$\\
+6 & $2669685439/18970093707264$\\
+7 & $566701/24196548096$\\
+8 & $-5/1143072$\\
+9 & $-1/3188646$\\\bottomrule
+\end{tabular}
+\end{center}
+Writing $E_r=C_{r,3}$, the three approximate values (in residue order) are
+\[(-0.01599540517,\ -0.15389386526,\ 0.37043193978).\] Thus the all-orders theorem gives the fully evaluated expansion through $E_r/n^3$ with remainder $O(n^{-4})$. The zeros of the intermediate odd powers are also recovered by each implementation. At $n=13$, the normalized absolute discrepancy for the three corrections is approximately $0.0001106312$ (about $142$ times smaller than the leading-only discrepancy); such diagnostics are not the proof or a guaranteed rate at $n=13$. At $n=9$ the second correction increases the observed error relative to the first, and at $n=10$ the third slightly increases it relative to the second; improvement is not monotone at small $n$.
+
+\paragraph{Final correction ledger.}
+On the normalized scale $a(n)/(3^M G_n)$, with the same $G_n$ and residue
+$r=n\bmod3$ throughout, the completed terms and guaranteed asymptotic
+remainder orders are:
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Truncation & Remainder \\\midrule
+$C_r$ & $O(n^{-1})$ (Theorem~\ref{thm:general})\\
+$C_r+B_r/n$ & $O(n^{-2})$ (Theorem~\ref{thm:allorders})\\
+$C_r+B_r/n+D_r/n^2$ & $O(n^{-3})$ (Theorem~\ref{thm:allorders})\\
+$C_r+B_r/n+D_r/n^2+E_r/n^3$ & $O(n^{-4})$ (Theorem~\ref{thm:allorders})\\\bottomrule
+\end{tabular}
+\end{center}
+Theorem~\ref{thm:secondorder} is the intermediate $O(n^{-3/2})$ result,
+not an alternative final error order. These 21 rational polynomial
+coefficients (4, 7, 10 for $R_1,R_2,R_3$ in $z=is$) are supported by the
+archived outputs of two symbolic derivations. From the archive root run:
+\begin{center}\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -B A4\_Analysis/edgeworth\_order2.py --depth 3}\\
+\texttt{python3 -B A6\_Independent/edgeworth\_depth.py 3}
+\end{tabular}
+\end{center}
+Compare with \texttt{A4\_Analysis/edgeworth\_order3.log}
+and \texttt{A6\_Independent/edgeworth3.log}. The even powers
+$\epsilon^2,\epsilon^4,\epsilon^6$ contain the 21 coefficients above,
+and odd powers vanish. The programs do not fit league totals.
+All remainder constants are implicit; no effective error bar follows.

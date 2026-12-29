@@ -1,0 +1,9 @@
+n=4, k=1, labeled schedules=6, covariance=2/9: PASS
+n=4, k=2, labeled schedules=108, covariance=2/27: PASS
+n=4, k=3, labeled schedules=594, covariance=34/891: PASS
+n=4, k=8, labeled schedules=33984, covariance=3/472: PASS
+n=5, k=1, labeled schedules=24, covariance=1/12: PASS
+n=5, k=2, labeled schedules=1088, covariance=7/272: PASS
+n=5, k=3, labeled schedules=9072, covariance=1/84: PASS
+n=6, k=1, labeled schedules=160, covariance=1/25: PASS
+n=6, k=2, labeled schedules=13240, covariance=94/8275: PASS

@@ -1,0 +1,215 @@
+\section{An effective finite threshold for the lower sign reversal}
+\label{sec:effective-R2}
+The fixed-excess theorem in Section 4 proves eventual negative
+disjoint-match covariance for every fixed \(R\ge2\) in the original
+model. Here we strengthen only \(R=2\), by a direct finite double
+count; no limiting approximation or effective local limit theorem is
+needed. The least threshold is not asserted.
+
+\begin{theorem}[Explicit sufficient threshold for \(R=2\)]\label{thm:N2}
+In the labeled two-slot \(3,1,0\) model, let \(E_{n,2}\) denote the
+event that all \(n\) teams score \(P_-+2=2n\), under the uniform
+measure on all labeled schedules. For every integer \(n\ge500\),
+\(E_{n,2}\) is nonempty and, for two particular fixture slots \(e,f\)
+with four distinct endpoint teams,
+\[
+ \boxed{\operatorname{Cov}(I_e,I_f\mid E_{n,2})<0,}
+\]
+where \(I_e,I_f\) are draw indicators. More quantitatively,
+\[
+ (n-1)(n-2)(n-3)\operatorname{Cov}(I_e,I_f\mid E_{n,2})
+ < -\frac{5723}{204250}.
+\]
+The bound \(500\) is sufficient, not claimed optimal.
+\end{theorem}
+
+\begin{proof}
+In this section orient each decisive fixture from winner to loser
+and keep its slot label in \(\{1,2\}\). This is the reverse of the
+orientation convention used in Section 4's configuration proof;
+neither convention changes unordered occupancy.
+The records obey \(2W_i-L_i=2\), so \(L_i=2W_i-2\), \(W_i\ge1\),
+and \(\sum_i W_i=2n\) by total-score accounting. A directed cycle
+on all teams with both slots decisive in its direction realizes
+\(W_i=L_i=2\), hence the event is feasible for every \(n\ge3\).
+All expectations below are in the uniform law on this event.
+
+Write \(H_i=W_i+L_i=3W_i-2\),
+\(V=\sum_i(W_i-2)^2\), \(s=\E V/n=\Var(W_1)\), and let \(B\) count
+unordered opponent pairs with both slots decisive.
+In each schedule, \(\sum_i H_i=4n\) and
+\(\sum_i H_i^2=16n+9V\). Denote by \(m_{ij}\in\{0,1,2\}\)
+the decisive occupancy and by \(A\) the number of teams with \(W_i=2\).
+The two-variance identity of Section 2, with
+\(\E m_{12}=4/(n-1)\), \(\Prob(m_{12}=2)=2\E B/[n(n-1)]\)
+and \(\Var(H_1)=9s\), yields
+\begin{equation}
+ (n-1)(n-2)(n-3)c_D=
+  2-\frac8{n-1}+\frac{2\E B}{n}-9s .
+\tag{S.1}\label{eq:v6sign}
+\end{equation}
+Complementing both indicators leaves covariance unchanged. We bound
+the last two terms without invoking an asymptotic error.
+
+\paragraph{Switch I: a lower bound on win dispersion.}
+Take an ordered pair \(a,b\) with \(W_a=W_b=2\).
+Require \(a\ne b\) and that the two have neither a decisive adjacency
+nor a common decisive neighbor. Transfer one of the two wins and
+both losses of \(a\) to \(b\), retaining each transferred fixture's
+slot label and the other endpoint. The old slots become draws.
+The new slots were all draws, because the two teams are nonadjacent
+and have disjoint neighborhoods. Two transferred slots on one
+opponent pair have distinct labels. Other teams retain their
+records. The new two records have win counts \(1,3\) and loss
+counts \(0,4\), hence score \(2n\) as before. Each allowed
+ordered pair gives two forward operations.
+
+Among \(A^2\) ordered pairs, at most \(A\) are diagonal and
+\(4A\) are decisively adjacent. Common-neighbor ordered pairs
+are bounded above by \(\sum_i H_i^2\), which also covers
+overlap in the exclusions. There are therefore at least
+\(2(A^2-5A-\sum_i H_i^2)\) forward operations (a negative lower
+bound causes no problem). The output, the ordered pair of
+one-win and three-win teams, the chosen one of three wins at
+the latter and the two of its four losses determine the inverse
+uniquely, including the slot labels. If \(N_j\) counts teams with
+\(j\) wins, at most \(18N_1N_3\) reverse descriptors are available.
+Every valid forward operation gives one distinct inverse
+descriptor, so summing over the uniform schedule space gives
+\[
+ 2\E[A^2-5A-16n-9V]\le18\E[N_1N_3]
+ \le \frac92\E[(n-A)^2].
+\]
+Use \(A\le n\), \(x=A/n\in[0,1]\) and
+\[
+ x^2-\frac94(1-x)^2\ge\frac{13x-9}{4},
+ \qquad \E x\ge1-s
+\]
+(the latter since each nonregular record contributes at least
+one to \(V\)). This proves
+\begin{equation}
+ s\ge \frac{4n-84}{13n+36}.
+\tag{S.2}\label{eq:v6var}
+\end{equation}
+
+\paragraph{Switch II: an upper bound on double occupancy.}
+Call a team high if \(W_i\ge4\), and low otherwise. For
+\(z_i=W_i-2\) we have \(z_i\ge-1\) and \(\sum z_i=0\);
+thus \(\sum_{z_i>0}(z_i^2+z_i)=V\).
+For \(z_i\ge2\), \(H_i=4+3z_i\le5(z_i^2+z_i)/3\).
+Consequently the high-degree sum is at most \(5V/3\),
+and double pairs incident with a high team number at most
+\(5V/6\) (each uses two incidences at such a team).
+
+Fix the entire labeled win profile for the moment, and suppose
+\(V\le n\), \(n\ge500\). Denote by \(B_{\rm low}\) the double
+pairs with both teams low. For each of them choose a decisive
+slot \(i\to j\) (two choices). Choose a second decisive low-low
+slot \(k\to l\) such that \(i\to l,k\to j\) are nonloops on
+previously entirely drawn opponent pairs. Make the old slots
+drawn and the two new slots decisive with the original
+slot labels, \(i\to l\) receiving the label of \(i\to j\)
+and \(k\to j\) the label of \(k\to l\).
+If \(l=i\) or \(k=j\) a loop would result; if \(l\)
+is a decisive neighbor of \(i\) or \(k\) a decisive neighbor
+of \(j\), a new pair is occupied. Excluding these cases is
+sufficient: \(k=i\) or \(l=j\) would already make a new
+pair occupied, and \(k=l\) is impossible. The new pairs
+are distinct, no other decisive slot changes, and the whole
+win/loss profile is preserved.
+
+There are at least \(2n-5V/3\) low-low decisive slots.
+Since both selected endpoints are low and share a double pair,
+each has at most six distinct decisive neighbors.
+Low teams have at most three wins and four losses. The four
+exclusions above eliminate at most \(4+3+4\cdot6+3\cdot6=49\)
+second slots. Thus at least
+\(2B_{\rm low}(2n-5V/3-49)\) forward operations exist.
+The factor is positive on the stated range.
+
+For the inverse, select the surviving decisive slot on
+the original double pair \(\{u,v\}\) in the output (a low-low
+slot), choose which direction its removed slot had, and pick
+an outgoing decisive slot of its winner and an incoming one of its
+loser to swap heads back. This descriptor reconstructs the entire
+input and chosen operations; it need not always be valid.
+Its count per surviving slot is at most
+\[
+ W_uL_v+W_vL_u
+ \le 2W_u(W_u-1)+2W_v(W_v-1),
+\]
+since \(L_i=2(W_i-1)\) and the difference on the right
+is \(2(W_u-W_v)^2\).
+Summing over low-low decisive slots (each incident at most
+\(H_i\) times per team) bounds the inverse count above by
+\(16A+84N_3\): a one-win team contributes zero, a two-win
+team at most \(4\cdot4=16\), and a three-win team
+at most \(7\cdot12=84\). Now \(N_1=\sum_{z_i>0}z_i\ge N_3\),
+and \(V\ge2N_3\); therefore
+\(16A+84N_3\le16n+52N_3\le16n+26V\).
+Double counting within this fixed-profile class proves
+\[
+ \E[B_{\rm low}\mid(W_i)]\le
+ \frac{8n+13V}{2n-5V/3-49}.
+\]
+Including the high pairs, subtract \(V\) to obtain
+\[
+ \E[B\mid(W_i)]-V
+ \le g_n(V):=-\frac V6+\frac{8n+13V}{2n-5V/3-49}.
+\]
+The fractional term has positive first and second derivatives
+on \(0\le V\le n\), since its numerator and denominator constants
+are positive and its denominator decreases linearly. Thus \(g_n\)
+is convex there, and its maximum occurs at an endpoint.
+Both endpoint functions \(8n/(2n-49)\) and
+\(-n/6+21n/(n/3-49)\) decrease for real \(n\ge500\);
+at \(n=500\) they are \(4000/951<6\) and \(6250/1059<6\).
+For \(V>n\), the deterministic bound \(B\le n<V\) suffices.
+In all cases averaging gives
+\begin{equation}
+ \E B\le ns+6.
+\tag{S.3}\label{eq:v6B}
+\end{equation}
+
+Combine \eqref{eq:v6var} and \eqref{eq:v6B}:
+\[
+ 9s-2\E B/n\ge
+ 7\frac{4n-84}{13n+36}-\frac{12}{n}.
+\]
+The right side increases on \(n\ge500\) (its derivative
+is positive); at \(500\) it equals \(2+5723/204250\).
+Equation \eqref{eq:v6sign} therefore proves the asserted
+strict negative bound. All steps are finite counting or
+rational inequalities, with no hidden error constant.
+\end{proof}
+
+\paragraph{Interpretation and scope.}
+At the lowest inward common score \(P=2n-1\), the same type
+of disjoint-match covariance is strictly positive for every
+\(n\ge4\) by Section 2. One further point per team yields
+strict negative covariance for every \(n\ge500\) by
+Theorem~\ref{thm:N2}. The finite first negative case at \(n=7\)
+is not a proof for all \(7\le n<500\); we leave the intervening
+unverified range and the least sufficient threshold open.
+The result concerns the uniform schedule model conditioned
+on this exact score, not real match predictions, not the
+mixture over all common scores, not all \(R\ge2\) with
+an effective threshold, and not a growing \(R(n)\).
+The analytic statement for each fixed \(R\ge2\) in Section 4
+is unchanged. The proof uses classical switching as a technique;
+the specific two finite bounds and their application to this
+score slice are the contribution beyond the prior version.
+
+\paragraph{Independent evidence.}
+The exact rational margin, two switching maps and their
+inverse descriptors are separately auditable in the selected evidence tree.
+Small labeled schedule checks exercise the same definitions
+without replacing the proof; an additional elementary
+probability proof gives a much larger sufficient threshold.
+The latter uses conditioned profiles, bounded-variable
+concentration and a defect-repair count rather than the
+two finite switching inequalities. Different switching proof
+variants share the analogous record-transfer idea; they are
+not all mathematically disjoint. No large Fourier count is needed in the proof; we do not claim
+that the new switching theorem has been formalized in Lean.
+

@@ -1,0 +1,6 @@
+n=14 p=2 blocks=(8, 4, 2) P=26..39 residues=[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] total=1 states=16
+n=14 p=3 blocks=(9, 3, 1, 1) P=26..39 residues=[1, 2, 2, 0, 2, 0, 1, 2, 2, 2, 1, 1, 2, 1] total=1 states=93
+n=14 p=5 blocks=(5, 5, 1, 1, 1, 1) P=26..39 residues=[1, 2, 4, 4, 1, 1, 1, 4, 2, 3, 2, 4, 4, 1] total=4 states=1685
+n=14 p=7 blocks=(7, 7) P=26..39 residues=[1, 4, 2, 1, 4, 2, 1, 2, 1, 4, 2, 1, 4, 2] total=3 states=21
+n=14 p=11 blocks=(11, 1, 1, 1) P=26..39 residues=[1, 1, 7, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 3] total=5 states=41
+n=14 p=13 blocks=(13, 1) P=26..39 residues=[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2] total=3 states=15

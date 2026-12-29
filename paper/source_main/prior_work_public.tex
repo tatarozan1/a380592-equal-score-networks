@@ -1,0 +1,35 @@
+% Insert in the current manuscript, after the existing prior-work paragraph.
+% The original bibliography key 'jehn' is retained; use bibliography_public.tex
+% for the four new references. This material supersedes the historical search in Part II.
+\paragraph{Contemporary numerical evidence.}
+Jehn--Habermann--Lavrov~\cite{jehn} computed the sequence through eight
+teams. The OEIS Foundation's export dated 29 December 2026,
+08:00:21 UTC, still lists those eight terms (revision 35)~\cite{numOEIS};
+this is a regression reference, not a record of everything already computed.
+Mete \"Ozg\"ur Polat publicly reported the nine- and ten-team counts
+on 27 December UTC (28 December in Turkey)~\cite{numPolat}.
+Yusuf Ersoy's repository documents matching values through twelve,
+as well as a general coefficient formula, the coarser logarithmic growth
+$\log a(n)=n^2\log 3+O(n\log n)$ and prime congruences~\cite{numErsoy}.
+Eray Zeki Sah's dated repository gives matching values through fourteen,
+using a team-elimination dynamic program and reporting Lean verification
+through thirteen, not fourteen~\cite{numSah}.
+We therefore do not present the numerical values themselves as priority claims.
+
+\paragraph{External numerical comparison.}
+In preparing this release, we compared Sah's pinned published data with
+our frozen outputs: all eleven common-score counts for $n=11$ and all twelve
+for $n=12$ agree exactly (23 of 23); his thirteen score counts for $n=13$
+sum to our independently reconstructed integer, and his published scalar
+for $n=14$ agrees in all 71 decimal digits with our Fourier--CRT result.
+These are comparisons of deposited outputs from different counting approaches,
+not fresh runs of the external programs or proofs. They do not verify all
+individual Fourier residues, the conditional covariance, or the asymptotic theorems.
+The contribution emphasized here is the model-specific conditional structure,
+including the effective sign reversal, alongside the periodic asymptotic analysis.
+
+\paragraph{Technical companion.}
+The periodic-asymptotic proofs and earlier computation history appear
+in the separate Technical Companion. Earlier searches are historical
+snapshots, not claims of current priority. The references here and
+in the updated companion record the contemporary numerical comparison.

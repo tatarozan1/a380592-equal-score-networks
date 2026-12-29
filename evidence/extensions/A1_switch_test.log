@@ -1,0 +1,7 @@
+{"B": 0, "by_original_occupancy": {}, "geometry": "PASS", "k": 1, "marked_inverse_operations": 0, "n": 16, "win_variance": "Fraction(1, 4)"}
+{"B": 4, "by_original_occupancy": {"2": 118}, "geometry": "PASS", "k": 2, "marked_inverse_operations": 118, "n": 16, "win_variance": "Fraction(1, 4)"}
+{"B": 3, "by_original_occupancy": {"3": 78}, "geometry": "PASS", "k": 3, "marked_inverse_operations": 78, "n": 16, "win_variance": "Fraction(1, 4)"}
+{"B": 7, "by_original_occupancy": {"2": 41, "4": 162}, "geometry": "PASS", "k": 4, "marked_inverse_operations": 203, "n": 16, "win_variance": "Fraction(1, 4)"}
+{"B": 9, "by_original_occupancy": {"2": 117, "4": 192}, "geometry": "PASS", "k": 5, "marked_inverse_operations": 309, "n": 16, "win_variance": "Fraction(1, 4)"}
+{"B": 9, "by_original_occupancy": {"2": 124, "4": 174}, "geometry": "PASS", "k": 8, "marked_inverse_operations": 298, "n": 16, "win_variance": "Fraction(1, 4)"}
+rational thresholds: PASS
